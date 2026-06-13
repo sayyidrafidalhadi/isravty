@@ -13,7 +13,6 @@ export default function Navbar() {
     { href: '/events', label: 'Events' },
     { href: '/news', label: 'News' },
     { href: '/admissions', label: 'Admissions' },
-    { href: '/donate', label: 'Donate' },
     { href: '/achievements', label: 'Achievements' },
     { href: '/subscribe', label: 'Subscribe' },
   ];

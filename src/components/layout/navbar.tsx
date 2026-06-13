@@ -9,13 +9,14 @@ import { Button } from '@/components/ui/button';
 
 const links = [
   { href: '/', label: 'Home' },
+  { href: '/about', label: 'About Us' },
   { href: '/programmes', label: 'Programmes' },
   { href: '/events', label: 'Events' },
   { href: '/news', label: 'News' },
   { href: '/admissions', label: 'Admissions' },
   { href: '/donate', label: 'Donate' },
   { href: '/achievements', label: 'Achievements' },
-  { href: '/subscribe', label: 'Subscribe' },
+  { href: '/showcase', label: 'Showcase' },
 ];
 
 export default function Navbar() {

@@ -1,7 +1,7 @@
 'use client';
 
 import { useAuth } from '@/hooks/use-auth';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 interface AdminLayoutProps {
@@ -11,12 +11,14 @@ interface AdminLayoutProps {
 export default function AdminLayout({ children }: AdminLayoutProps) {
   const { user, loading } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+  const isLoginPage = pathname === '/admin/login';
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (!loading && !user && !isLoginPage) {
       router.push('/admin/login');
     }
-  }, [user, loading, router]);
+  }, [user, loading, router, isLoginPage]);
 
   if (loading) {
     return (
@@ -24,6 +26,14 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
         <div className="text-xl text-[#666666]">Loading...</div>
       </div>
     );
+  }
+
+  if (!user && !isLoginPage) {
+    return null;
+  }
+
+  if (isLoginPage) {
+    return <>{children}</>;
   }
 
   if (!user) {

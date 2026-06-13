@@ -1,6 +1,7 @@
 'use client';
 
 import { ScrollReveal } from '@/hooks/use-gsap-animations';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
 export default function AboutSnippet() {
@@ -32,12 +33,14 @@ export default function AboutSnippet() {
           </ScrollReveal>
           <ScrollReveal delay={0.3}>
             <div className="text-center">
-              <Button
-                size="lg"
-                className="bg-[#1B4332] hover:bg-[#145228] text-white px-8 py-6 rounded-full"
-              >
-                Know More About Us
-              </Button>
+              <Link href="/about">
+                <Button
+                  size="lg"
+                  className="bg-[#1B4332] hover:bg-[#145228] text-white px-8 py-6 rounded-full"
+                >
+                  Know More About Us
+                </Button>
+              </Link>
             </div>
           </ScrollReveal>
         </div>
