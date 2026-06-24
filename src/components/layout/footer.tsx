@@ -1,92 +1,109 @@
-'use client';
+import { Link } from 'react-router-dom';
+import {
+  Phone,
+  Mail,
+  MapPin,
+  ArrowUpRight,
+} from 'lucide-react';
 
-import Link from 'next/link';
-import { ScrollReveal } from '@/hooks/use-gsap-animations';
+const footerLinks = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'About ISRA', href: '/about' },
+      { label: 'Programmes', href: '/programmes' },
+      { label: 'Admissions', href: '/admissions' },
+      { label: 'Events', href: '/events' },
+      { label: 'News', href: '/news' },
+    ],
+  },
+  {
+    title: 'Community',
+    links: [
+      { label: 'Achievements', href: '/achievements' },
+      { label: 'Showcase', href: '/showcase' },
+      { label: 'Brainiacs', href: '/brainiacs' },
+      { label: 'Subscribe', href: '/subscribe' },
+    ],
+  },
+  {
+    title: 'Support',
+    links: [
+      { label: 'Donate', href: '/donate' },
+      { label: 'Contact', href: '/contact' },
+      { label: 'Privacy Policy', href: '/privacy' },
+      { label: 'Terms of Use', href: '/terms' },
+    ],
+  },
+];
 
-const usefulLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About Us' },
-  { href: '/programmes', label: 'Academics' },
-  { href: '/events', label: 'Activities' },
-  { href: '/contact', label: 'Contact' },
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/terms', label: 'Terms' },
-  { href: '/dmca', label: 'DMCA' },
-  { href: '/press', label: 'Press' },
+const contactDetails = [
+  { icon: MapPin, label: 'Umarkhadi Nagar, Beach Road, Vatanappally, Thrissur District, Kerala, India – 680614' },
+  { icon: Phone, label: '+91 9645 222 427' },
+  { icon: Phone, label: '+91 487 2600193' },
+  { icon: Phone, label: '+91 9946 134 424' },
+  { icon: Mail, label: 'isravty@gmail.com' },
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1A1A1A] text-white pt-16 pb-8">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          <ScrollReveal delay={0}>
-            <div>
-              <h3 className="text-2xl font-bold font-display mb-4">ISRA</h3>
-              <p className="text-gray-400 text-sm leading-relaxed mb-2">
-                Islamic Service &amp; Research Association
-              </p>
-              <p className="text-gray-400 text-sm font-light">
-                Shaping leaders. Transforming lives.
-              </p>
-            </div>
-          </ScrollReveal>
+    <footer className="relative bg-[#0A0A0A] dark:bg-[#000000] overflow-hidden">
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#000000]/5 dark:bg-white/[0.03] rounded-full blur-[120px]" />
+      <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-[#000000]/3 dark:bg-white/[0.02] rounded-full blur-[80px]" />
 
-          <ScrollReveal delay={0.1}>
-            <div>
-              <h4 className="text-lg font-semibold font-display mb-4">Useful Links</h4>
-              <ul className="space-y-2">
-                {usefulLinks.map((link) => (
+      <div className="premium-container relative z-10 pt-20 pb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-8 mb-16">
+          {/* Brand */}
+          <div className="lg:col-span-2">
+            <div className="mb-5">
+              <span className="text-xl font-bold font-display text-white tracking-tight">ISRA</span>
+            </div>
+            <p className="text-[#666666] text-sm leading-relaxed max-w-sm">
+              Islamic Service and Research Academy — a multi-institutional educational and
+              charitable organization dedicated to shaping leaders and transforming lives
+              through holistic education, social welfare, and community development.
+            </p>
+            <p className="text-[#444444] text-xs mt-4">Reg. No: R-524/09</p>
+          </div>
+
+          {/* Link columns */}
+          {footerLinks.map((group) => (
+            <div key={group.title}>
+              <h4 className="text-white text-xs font-semibold uppercase tracking-[0.12em] mb-4">
+                {group.title}
+              </h4>
+              <ul className="space-y-2.5">
+                {group.links.map((link) => (
                   <li key={link.href}>
                     <Link
-                      href={link.href}
-                      className="text-gray-400 hover:text-white transition-colors text-sm"
+                      to={link.href}
+                      className="text-[#666666] hover:text-white text-sm transition-colors inline-flex items-center gap-1 group"
                     >
                       {link.label}
+                      <ArrowUpRight className="size-3 opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all" />
                     </Link>
                   </li>
                 ))}
               </ul>
             </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.2}>
-            <div>
-              <h4 className="text-lg font-semibold font-display mb-4">Contact Information</h4>
-              <div className="text-gray-400 text-sm space-y-3">
-                <p>
-                  Umarkhadi Nagar, Beach Road,
-                  <br />
-                  Vatanappally, Thrissur Dist,
-                  <br />
-                  Kerala, India &mdash; Pin: 680 614
-                </p>
-                <p>
-                  Phone:{' '}
-                  <a href="tel:+919946134424" className="hover:text-white transition-colors">
-                    +91 99461 34424
-                  </a>
-                </p>
-                <p>
-                  Email:{' '}
-                  <a href="mailto:isravty@gmail.com" className="hover:text-white transition-colors">
-                    isravty@gmail.com
-                  </a>
-                </p>
-                <p>
-                  Web:{' '}
-                  <a href="https://www.isravty.com" className="hover:text-white transition-colors" target="_blank" rel="noopener noreferrer">
-                    www.isravty.com
-                  </a>
-                </p>
-              </div>
-            </div>
-          </ScrollReveal>
+          ))}
         </div>
 
-        <div className="border-t border-gray-800 pt-8 text-center">
-          <p className="text-gray-500 text-sm">
-            &copy; {new Date().getFullYear()} isravty.com. All Rights Reserved.
+        {/* Contact + Copyright row */}
+        <div className="border-t border-white/5 pt-8 flex flex-col lg:flex-row gap-8 lg:gap-0 lg:items-end justify-between">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg">
+            {contactDetails.map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <div key={i} className="flex items-start gap-2.5">
+                  <Icon className="size-3.5 text-[#444444] mt-0.5 shrink-0" />
+                  <span className="text-[#666666] text-xs leading-relaxed">{item.label}</span>
+                </div>
+              );
+            })}
+          </div>
+          <p className="text-[#444444] text-xs shrink-0">
+            &copy; {new Date().getFullYear()} ISRA Educational and Charitable Society.
           </p>
         </div>
       </div>

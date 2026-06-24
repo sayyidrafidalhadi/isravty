@@ -20,7 +20,7 @@ export default function NewsCard({ title, category, date, excerpt }: NewsCardPro
         <p className="text-[#666666] mb-4 line-clamp-3">{excerpt}</p>
         <div className="flex justify-between items-center">
           <span className="text-sm text-[#666666]">📅 {new Date(date).toLocaleDateString()}</span>
-          <button className="text-[#1B4332] hover:text-[#145228] font-semibold">
+          <button className="text-[#000000] hover:text-[#000000] font-semibold">
             Read More →
           </button>
         </div>

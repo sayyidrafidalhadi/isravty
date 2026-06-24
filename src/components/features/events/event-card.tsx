@@ -20,7 +20,7 @@ export default function EventCard({ title, date, location, status }: EventCardPr
           <p>📍 {location}</p>
         </div>
         <div className="mt-4">
-          <button className="text-[#1B4332] hover:text-[#145228] font-semibold">
+          <button className="text-[#000000] hover:text-[#000000] font-semibold">
             View Details →
           </button>
         </div>
