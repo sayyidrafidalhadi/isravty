@@ -2,10 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ISRA - Islamic Service & Research Association</title>
     <meta name="description" content="ISRA is a comprehensive institutional web platform for one of Kerala's most prominent Islamic educational organizations." />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Amiri:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
       (function() {
         var theme = localStorage.getItem('isra-theme');
@@ -16,7 +21,23 @@
     </script>
   </head>
   <body class="font-body">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root">
+      <div id="app-shell">
+        <div id="top-bar-container"></div>
+        <main id="main-content" class="pb-16 md:pb-20"></main>
+        <div id="bottom-dock-container"></div>
+        <div id="footer-container"></div>
+      </div>
+    </div>
+    <script src="js/utils.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/sections.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>
