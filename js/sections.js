@@ -1,128 +1,70 @@
 const Sections = {
-  bgImages: ['public/hero/Hero1.png', 'public/hero/Hero2.png', 'public/hero/Hero3.png'],
-
-  trustIndicators: [
-    { value: '450+', label: 'Students' },
-    { value: '10+', label: 'Institutions' },
-    { value: '15+', label: 'Years of Legacy' },
-    { value: '50K+', label: 'Global Followers' },
+  heroImages: [
+    'public/hero/Hero1.png',
+    'public/hero/Hero2.png',
+    'public/hero/Hero3.png',
+    'public/hero/Hero4.png',
+    'public/hero/Hero5.jpg'
   ],
 
   renderHero() {
     const section = document.createElement('section');
-    section.className = 'relative min-h-[90vh] md:min-h-screen flex items-center overflow-hidden bg-gray-900';
-    section.id = 'hero-section';
+    section.className = 'hero-section-ref';
+    section.id = 'home';
+    section.style.backgroundImage = `url('${this.heroImages[0]}')`;
 
     section.innerHTML = `
-      ${this.bgImages.map((src, i) => `
-        <div class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${i === 0 ? 'opacity-100' : 'opacity-0'}" style="background-image: url('${src}')" data-hero-bg="${i}"></div>
-      `).join('')}
-      <div class="absolute inset-0 hero-overlay"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[var(--navy-900)] via-transparent to-[var(--navy-900)]/30"></div>
-      <div class="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] bg-gradient-to-br from-[var(--emerald-500)]/10 to-transparent rounded-full blur-[120px]"></div>
-      <div class="premium-container relative z-10 pt-24 md:pt-36 pb-12 md:pb-24">
-        <div class="max-w-4xl">
-          <div class="hero-content">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--emerald-500)]/15 text-[var(--emerald-400)] text-xs font-semibold tracking-widest uppercase mb-6 border border-[var(--emerald-500)]/20 backdrop-blur-sm">
-              ${Components.icon('Sparkles', 'size-3').outerHTML}
-              Islamic Service &amp; Research Academy
-            </span>
-            <h1 class="heading-xl text-white text-balance mb-6">
-              Shaping leaders.<br>
-              <span class="text-white">Transforming lives.</span>
-            </h1>
-            <p class="text-lg md:text-xl text-[var(--navy-200)] leading-relaxed max-w-2xl mb-10 text-pretty">
-              A multi-institutional educational and charitable organization committed to
-              producing intellectually capable, spiritually well-rooted, and socially
-              responsible individuals through holistic education and community development.
-            </p>
-            <div class="flex flex-wrap gap-3 mb-16">
-              <a href="#/admissions" class="btn-primary border-2 border-white/30 hover:border-white/60">
-                Begin Your Journey
-                ${Components.icon('ArrowRight', 'size-4').outerHTML}
-              </a>
-              <a href="#/about" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-white border-2 border-white/30 hover:bg-white/10 hover:border-white/60 transition-all">
-                ${Components.icon('BookOpen', 'size-4').outerHTML}
-                Explore Our Mission
-              </a>
-            </div>
-            <div class="flex gap-2 mb-12" id="hero-indicators">
-              ${this.bgImages.map((_, i) => `
-                <button class="h-1 rounded-full transition-all duration-500 ${i === 0 ? 'w-8 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}" data-hero-index="${i}"></button>
-              `).join('')}
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pt-8 border-t border-[var(--emerald-500)]/20">
-              ${this.trustIndicators.map(item => `
-                <div>
-                  <div class="text-2xl md:text-3xl font-bold font-display text-white">${item.value}</div>
-                  <div class="text-xs text-white/40 font-medium uppercase tracking-wider mt-1">${item.label}</div>
-                </div>
-              `).join('')}
-            </div>
+      <div class="container hero-container-ref">
+        <div class="hero-content">
+          <span class="hero-badge">Welcome to Excellence</span>
+          <h1 class="hero-title-ref">ISRA CAMPUS<br><span>VATANAPPALLY</span></h1>
+          <p class="hero-subtitle">Creating leaders of tomorrow</p>
+          <div class="hero-actions">
+            <a href="#/programmes" class="btn-primary-ref">Explore Programmes</a>
+            <a href="#/about" class="btn-outline-light-ref">Our Story</a>
           </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span>Scroll Down</span>
+        <div class="mouse">
+          <div class="wheel"></div>
         </div>
       </div>
     `;
 
-    // Hero background rotation
-    let currentIndex = 0;
-    setInterval(() => {
-      const nextIndex = (currentIndex + 1) % this.bgImages.length;
-      const bgs = section.querySelectorAll('[data-hero-bg]');
-      bgs.forEach((bg, i) => {
-        bg.classList.toggle('opacity-100', i === nextIndex);
-        bg.classList.toggle('opacity-0', i !== nextIndex);
-      });
-      const indicators = section.querySelectorAll('[data-hero-index]');
-      indicators.forEach((ind, i) => {
-        ind.className = `h-1 rounded-full transition-all duration-500 ${i === nextIndex ? 'w-8 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}`;
-      });
-      currentIndex = nextIndex;
-    }, 5000);
-
-    // Manual indicator click
-    section.querySelectorAll('[data-hero-index]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.dataset.heroIndex);
-        currentIndex = idx;
-        const bgs = section.querySelectorAll('[data-hero-bg]');
-        bgs.forEach((bg, i) => {
-          bg.classList.toggle('opacity-100', i === idx);
-          bg.classList.toggle('opacity-0', i !== idx);
-        });
-        section.querySelectorAll('[data-hero-index]').forEach((ind, i) => {
-          ind.className = `h-1 rounded-full transition-all duration-500 ${i === idx ? 'w-8 bg-white' : 'w-3 bg-white/20 hover:bg-white/40'}`;
-        });
-      });
-    });
-
     return section;
   },
 
-  renderPhilosophy() {
-    const items = [
-      { icon: 'Target', title: 'Our Mission', text: 'To produce intellectually capable, spiritually well-rooted, and socially responsible individuals by blending academic excellence with moral values, innovation, and leadership qualities.' },
-      { icon: 'Eye', title: 'Our Vision', text: 'A globally recognized center of educational excellence that sets the benchmark for holistic education, community transformation, and spiritual development worldwide.' },
-      { icon: 'Heart', title: 'Core Values', text: 'Faith, Knowledge, Service, and Excellence — guiding every aspect of our educational philosophy and community engagement.' },
-      { icon: 'BookOpen', title: 'Educational Philosophy', text: 'We believe in nurturing the complete individual — intellectually, spiritually, and socially — creating graduates who excel academically while remaining deeply rooted in their values.' },
+  renderAchievementsCarousel() {
+    const slides = [
+      { img: 'images/portraits/1.webp', link: 'https://www.instagram.com/p/DQ61XfHD5kk/' },
+      { img: 'images/portraits/2.webp', link: 'https://www.instagram.com/p/DQM9nhyErfT/' },
+      { img: 'images/portraits/3.jpg', link: 'https://www.instagram.com/p/DOBr_JqEhgi/' },
+      { img: 'images/portraits/4.webp', link: 'https://www.instagram.com/p/DNQzDP2vmtu/' },
+      { img: 'images/portraits/5.webp', link: 'https://www.instagram.com/p/DNQzjHNPNDb/' },
+      { img: 'images/portraits/6.webp', link: 'https://www.instagram.com/p/DNH3zDsSlis/' },
+      { img: 'images/portraits/7.webp', link: 'https://www.instagram.com/reel/DKQ0eC0yD6t/' },
+      { img: 'images/portraits/8.jpg', link: 'https://www.instagram.com/p/DHFSb6BCZtY/' },
+      { img: 'images/portraits/9.jpg', link: 'https://www.instagram.com/p/DHFSApQCDhZ/' },
+      { img: 'images/portraits/10.webp', link: 'https://www.instagram.com/p/DGpyfZCyhAw/' },
     ];
 
     return `
-      <section class="premium-section bg-white dark:bg-[var(--navy-900)]">
-        <div class="premium-container">
-          <div class="max-w-6xl mx-auto">
-            <div class="max-w-xl mb-16">
-              <span class="section-label mb-4">Our Foundation</span>
-              <h2 class="heading-lg text-balance mb-4">Guided by purpose, driven by values</h2>
-              <p class="text-gray-500 dark:text-[var(--navy-400)] leading-relaxed">Since 2009, ISRA has been dedicated to creating a holistic educational environment that nurtures the complete individual — intellectually, spiritually, and socially.</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              ${items.map((item, i) => `
-                <div class="card-philosophy">
-                  <div class="icon-box">${Components.icon(item.icon, 'size-5').outerHTML}</div>
-                  <h3>${item.title}</h3>
-                  <p class="text-sm text-gray-500 dark:text-[var(--navy-400)] leading-relaxed">${item.text}</p>
-                </div>
+      <section id="achievements" class="achievements-section-ref">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2>Recent <span>Milestones</span></h2>
+            <p>Celebrating excellence across academics and extracurricular activities.</p>
+          </div>
+          <div class="carousel-container-ref" id="achievementCarousel">
+            <div class="carousel-track-ref" id="achievementTrack">
+              ${slides.map(s => `
+                <a href="${s.link}" target="_blank" draggable="false" class="carousel-slide-ref poster-slide">
+                  <div class="achievement-card-ref">
+                    <div class="achievement-img-ref" style="background-image: url('${s.img}');"></div>
+                  </div>
+                </a>
               `).join('')}
             </div>
           </div>
@@ -131,33 +73,114 @@ const Sections = {
     `;
   },
 
-  renderWhyChoose() {
-    const items = [
-      { icon: 'GraduationCap', title: 'Academic Excellence', desc: 'World-class education blending secular knowledge with spiritual values across 10+ specialized institutions.' },
-      { icon: 'Users', title: 'Expert Mentorship', desc: '47 dedicated staff members providing personalized guidance and mentoring to every student.' },
-      { icon: 'Heart', title: 'Women Empowerment', desc: 'Specialized programs for women\'s education including Hadiya, Alima, and Adawiyya courses serving hundreds of scholars.' },
-      { icon: 'Microscope', title: 'Innovation & Research', desc: 'Civil Service Training Centre, Tech at School, and research centres fostering innovation and critical thinking.' },
-      { icon: 'Globe', title: 'Global Perspective', desc: 'Students pursuing studies at Jamia Al Azhar, Egypt, central universities, and international institutions.' },
-      { icon: 'Award', title: 'Proven Outcomes', desc: '450+ students, 52 Nuran scholars, 475 Hadiya women scholars, and 1400+ employment generated through our programs.' },
+  renderAbout() {
+    return `
+      <section id="about" class="about-section-ref">
+        <div class="container about-container-ref">
+          <div class="about-image-wrapper">
+            <div class="image-placeholder isra-about-photo" style="background-image: url('public/hero/Hero1.png'); background-size: cover; background-position: center;"></div>
+            <div class="experience-badge">
+              <span class="number">15+</span>
+              <span class="text">Years of<br>Excellence</span>
+            </div>
+          </div>
+          <div class="about-content">
+            <span class="section-tag">About Us</span>
+            <h2>A Legacy of <span>Knowledge & Wisdom</span></h2>
+            <p class="lead">Isra Vatanappally is a premier educational institution dedicated to fostering intellectual growth, moral integrity, and social responsibility.</p>
+            <p>Inspired by the esteemed ideals of institutions like Jamia Madeenathunnoor, we provide an environment that balances traditional values with contemporary educational needs. Our goal is to nurture students who are not only academically proficient but also ethically grounded.</p>
+            <ul class="feature-list">
+              <li><span class="check">✓</span> Comprehensive Curriculum</li>
+              <li><span class="check">✓</span> Experienced Faculty</li>
+              <li><span class="check">✓</span> Advanced Facilities</li>
+              <li><span class="check">✓</span> Focus on Moral Development</li>
+            </ul>
+            <a href="#/enquiry" class="btn-primary-ref mt-4">Contact Us</a>
+          </div>
+        </div>
+      </section>
+    `;
+  },
+
+  renderStats() {
+    const stats = [
+      { target: 15, label: 'International Institutes' },
+      { target: 11, label: 'Mudarris' },
+      { target: 89, label: 'Faculties' },
+      { target: 743, label: 'Islamic Scholars' },
+      { target: 647, label: 'Social Activists' },
+      { target: 69, label: 'Administrators & HR' },
+      { target: 23, label: 'Post Graduates' },
+      { target: 33, label: 'Hafiz Scholars' },
+      { target: 15, label: 'Technocrats' },
+      { target: 4, label: 'Lawyers' },
+      { target: 200, label: 'Social Workers' },
+      { target: 150, label: 'Current Students' },
     ];
 
     return `
-      <section class="premium-section bg-[var(--navy-50)] dark:bg-[var(--navy-800)]">
-        <div class="premium-container">
-          <div class="max-w-6xl mx-auto">
-            <div class="max-w-xl mb-16">
-              <span class="section-label mb-4">Why ISRA</span>
-              <h2 class="heading-lg text-balance mb-4">A tradition of excellence</h2>
-              <p class="text-[var(--navy-400)] leading-relaxed">What sets ISRA apart is not just our comprehensive academic programs, but our unwavering commitment to developing the complete individual through a unique blend of contemporary and classical education.</p>
+      <section class="stats-section-ref">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2>Our <span>Impact in</span> Numbers</h2>
+            <p>Milestones that reflect our commitment to growth and community impact.</p>
+          </div>
+          <div class="stats-grid-ref">
+            ${stats.map(s => `
+              <div class="stat-card-ref">
+                <div class="stat-number-ref" data-target="${s.target}">0</div>
+                <div class="stat-label-ref">${s.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+    `;
+  },
+
+  renderAlumni() {
+    const staticLogos = [
+      'images/alumni/static/1.jpg', 'images/alumni/static/10.jpg',
+      'images/alumni/static/12.png', 'images/alumni/static/2.png',
+      'images/alumni/static/3.png', 'images/alumni/static/5.jpg',
+      'images/alumni/static/8.png', 'images/alumni/static/9.jpg'
+    ];
+    const dynamicLogos = [
+      ['images/alumni/dynamic/1.ico', 'images/alumni/dynamic/2.png', 'images/alumni/dynamic/3.jpg'],
+      ['images/alumni/dynamic/4.png', 'images/alumni/dynamic/5.jpg', 'images/alumni/dynamic/6.png'],
+      ['images/alumni/dynamic/7.png', 'images/alumni/dynamic/8.jpg', 'images/alumni/dynamic/9.png'],
+      ['images/alumni/dynamic/10.jpg', 'images/alumni/dynamic/11.png', 'images/alumni/dynamic/12.jpg'],
+      ['images/alumni/dynamic/13.jpg', 'images/alumni/dynamic/14.png', 'images/alumni/dynamic/15.jpg'],
+      ['images/alumni/dynamic/16.png', 'images/alumni/dynamic/17.png', 'images/alumni/dynamic/a.png'],
+      ['images/alumni/dynamic/b.png', 'images/alumni/dynamic/c.jpg', 'images/alumni/dynamic/1.ico'],
+    ];
+
+    return `
+      <section id="graduates" class="graduates-section-ref">
+        <div class="container">
+          <div class="section-header text-center" style="margin-bottom: 4rem;">
+            <h2>Alumni <span>Destinations</span></h2>
+          </div>
+          <div class="alumni-split-layout">
+            <div class="alumni-static-side">
+              <div class="static-logos-grid">
+                ${staticLogos.map(src => `
+                  <div class="alumni-logo-wrapper static-logo"><img src="${src}" alt=""></div>
+                `).join('')}
+              </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              ${items.map(item => `
-                <div class="card-why">
-                  <div class="icon-box">${Components.icon(item.icon, 'size-5').outerHTML}</div>
-                  <h3>${item.title}</h3>
-                  <p>${item.desc}</p>
+            <div class="alumni-moving-side">
+              <div class="moving-logos-viewport" id="movingLogosViewport">
+                <div class="moving-logos-track" id="movingLogosTrack">
+                  ${dynamicLogos.map(row => `
+                    <div class="moving-logo-row">
+                      ${row.map(src => `
+                        <div class="alumni-logo-wrapper moving-logo"><img src="${src}" alt=""></div>
+                      `).join('')}
+                    </div>
+                  `).join('')}
                 </div>
-              `).join('')}
+              </div>
             </div>
           </div>
         </div>
@@ -166,60 +189,137 @@ const Sections = {
   },
 
   renderProgramsBanner() {
-    const bg = this.bgImages[0];
     return `
-      <section class="relative overflow-hidden" style="background: linear-gradient(rgba(10,22,40,0.88), rgba(15,40,84,0.88)), url('${bg}') center/cover fixed; padding: 6rem 0;">
-        <div class="absolute inset-0 bg-gradient-to-r from-[var(--emerald-500)]/10 to-transparent"></div>
-        <div class="premium-container relative z-10 text-center">
-          <span class="section-label-dark mb-4">Main Programmes &amp; Campuses</span>
-          <h2 class="heading-xl text-white text-balance mb-4" style="font-size: clamp(1.75rem, 3.5vw, 2.75rem);">Explore Our <span class="gradient-text-emerald">Academic</span> Offerings</h2>
-          <p class="text-base text-white/80 max-w-xl mx-auto mb-8">Discover our comprehensive range of programmes designed to nurture intellectual growth, spiritual development, and professional excellence.</p>
-          <a href="#/programmes" class="btn-primary text-sm" style="padding: 1rem 3rem; font-size: 1.05rem; border-radius: 9999px; box-shadow: 0 10px 30px rgba(37, 158, 85, 0.3);">Discover Our Programmes ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
+      <section id="programmes" class="position-relative overflow-hidden" style="background: linear-gradient(rgba(15,40,84,0.85), rgba(46,80,119,0.85)), url('public/hero/Hero1.png'); background-size: cover; background-position: center; background-attachment: fixed; padding: 120px 0;">
+        <div class="container position-relative z-1 text-center">
+          <div class="section-header text-center" style="margin-bottom: 3rem;">
+            <h2 style="color: var(--clr-white);">Main <span style="color: var(--clr-sand);">Programmes</span> & Campuses</h2>
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Explore our core academic offerings tailored for comprehensive development.</p>
+          </div>
+          <a href="#/programmes" class="btn-primary-ref" style="padding: 1rem 3rem; font-size: 1.15rem; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">Discover Our Programmes</a>
         </div>
       </section>
     `;
   },
 
-  renderPrograms() {
-    const institutions = [
-      { name: "Mazharul Qura'n Academy", type: 'Islamic Academy', category: 'Academic', icon: 'BookOpen', duration: '4 Years', desc: 'Comprehensive Islamic studies programme blending classical scholarship with modern curriculum.' },
-      { name: 'Imam Gazzali Model Academy', type: 'Model Academy', category: 'Academic', icon: 'GraduationCap', duration: '2 Years', desc: 'Integrated academic and Islamic education fostering critical thinking and leadership.' },
-      { name: 'Kulliyya Madeenathunnoor Campus', type: 'Higher Islamic Studies', category: 'Academic', icon: 'Library', duration: '3 Years', desc: 'Advanced Islamic higher education with a focus on jurisprudence, theology, and Arabic.' },
-      { name: "Thanzeelul Quran Hifz College", type: 'Hifz / Memorisation', category: "Women's", icon: 'ScrollText', duration: '3 Years', desc: 'Specialized Quran memorization programme for women in a supportive environment.' },
-      { name: "Khadeejathul Kubra Model Academy", type: "Women's Academy", category: "Women's", icon: 'Heart', duration: '2 Years', desc: 'Holistic education for women combining academic excellence with Islamic values.' },
-      { name: 'Hadiya Higher Secondary Campus', type: 'Higher Secondary', category: "Women's", icon: 'School', duration: '2 Years', desc: 'Higher secondary education with science and humanities streams for women.' },
-      { name: 'Hadiya Diploma Campus', type: 'Diploma Programmes', category: "Women's", icon: 'GraduationCap', duration: '1 Year', desc: 'Specialized diploma programmes tailored for women\'s professional development.' },
-      { name: 'Alima Course with UG', type: 'UG-integrated Islamic Studies', category: "Women's", icon: 'BookOpen', duration: '4 Years', desc: 'Undergraduate degree integrated with advanced Islamic studies for women.' },
-      { name: 'Mubashira Course with PG', type: 'PG-integrated Islamic Studies', category: "Women's", icon: 'Library', duration: '2 Years', desc: 'Postgraduate-level Islamic studies for advanced scholarly development.' },
-      { name: "Adawiyya Course", type: "Specialized Women's Course", category: "Women's", icon: 'Heart', duration: '1 Year', desc: 'Leadership and character development programme for women community leaders.' },
+  renderActivities() {
+    return `
+      <section class="isra-activities-section-ref" id="activities">
+        <div class="container">
+          <div class="section-header text-center">
+            <span class="section-tag">Life at Isra</span>
+            <h2>Why <span>Isra ?</span></h2>
+            <p>Beyond the classroom — vibrant events, celebrations, and experiences that define the Isra spirit.</p>
+          </div>
+          <div class="activities-grid">
+            <div class="activity-card activity-featured">
+              <div class="activity-card-bg">
+                <img src="public/hero/Hero1.png" alt="Brainiacs 3.0">
+              </div>
+              <div class="activity-card-overlay"></div>
+              <div class="activity-card-content">
+                <span class="activity-badge">🔬 Science Fest</span>
+                <h3>Brainiacs 3.0</h3>
+                <p>The most awaited science fest — thrilling competitions, mind-blowing workshops, and endless opportunities to showcase talent in technology, innovation, and creativity.</p>
+                <div class="activity-meta">
+                  <span class="activity-date-chip">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    April 28 – 30, 2026
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="activity-card activity-upcoming">
+              <div class="activity-upcoming-header">
+                <h3>Upcoming Events</h3>
+                <span class="activity-count">3 Events</span>
+              </div>
+              <div class="activity-upcoming-list">
+                <div class="upcoming-item">
+                  <div class="upcoming-date">
+                    <span class="upcoming-month">MAY</span>
+                    <span class="upcoming-day">29</span>
+                  </div>
+                  <div class="upcoming-info">
+                    <h4>Ice Break</h4>
+                    <p>The most thrilling freshers' welcome — games, performances, and bonding moments for the new batch.</p>
+                  </div>
+                  <div class="upcoming-icon">🎉</div>
+                </div>
+                <div class="upcoming-item">
+                  <div class="upcoming-date">
+                    <span class="upcoming-month">AUG</span>
+                    <span class="upcoming-day">14</span>
+                  </div>
+                  <div class="upcoming-info">
+                    <h4>Vulidal Habeeb</h4>
+                    <p>A sacred day to honor and remember the life and teachings of Prophet Muhammad ﷺ through gatherings and remembrance.</p>
+                  </div>
+                  <div class="upcoming-icon">🌙</div>
+                </div>
+                <div class="upcoming-item">
+                  <div class="upcoming-date">
+                    <span class="upcoming-month">SEP</span>
+                    <span class="upcoming-day">22</span>
+                  </div>
+                  <div class="upcoming-info">
+                    <h4>Rendezvous</h4>
+                    <p>The ultimate celebration of talent — arts, debates, sports, and cultural competitions under one grand festival.</p>
+                  </div>
+                  <div class="upcoming-icon">🏆</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="activity-highlights">
+            <div class="highlight-chip"><span class="highlight-icon">📚</span><span class="highlight-text">Academic Expos</span></div>
+            <div class="highlight-chip"><span class="highlight-icon">🎭</span><span class="highlight-text">Cultural Meets</span></div>
+            <div class="highlight-chip"><span class="highlight-icon">⚽</span><span class="highlight-text">Sports Events</span></div>
+            <div class="highlight-chip"><span class="highlight-icon">🤝</span><span class="highlight-text">Community Service</span></div>
+            <div class="highlight-chip"><span class="highlight-icon">🎤</span><span class="highlight-text">Public Speaking</span></div>
+            <div class="highlight-chip"><span class="highlight-icon">💡</span><span class="highlight-text">Innovation Labs</span></div>
+          </div>
+        </div>
+      </section>
+    `;
+  },
+
+  renderNews() {
+    const newsItems = [
+      { img: 'images/BN.png', date: 'April 28, 2026', title: 'Isra Science Festival Brainiacs', desc: 'The upcoming ISRA Science Festival, titled Brainiacs, is set to take place on April 28, 29, and 30, 2026, at ISRA Vatanappally.' },
+      { img: 'images/alumni/AN.png', date: 'January 10, 2026', title: 'Isra Grand Alumni Meet Announced For January 2026', desc: 'ISRA has officially announced its much-anticipated Grand Alumni Meet, scheduled to take place on January 9, 2026, at 2 PM.' },
+      { img: 'images/DN.webp', date: 'October 26, 2025', title: 'ISRA Wins Championship for the Third Consecutive Year at Thrissur Da\'irah Mahrajan', desc: 'ISRA emerged as champions for the third consecutive year at the Mahrajan Academic Fest.' },
+      { img: 'images/RN.jpg', date: 'September 24, 2025', title: 'ISRA Vatanappally Hosts "Rendezvous Silver Edition"', desc: 'ISRA Vatanappally successfully organized the Rendezvous Silver Edition under the theme "Transcending Illusions."' },
     ];
 
     return `
-      <section class="premium-section bg-white dark:bg-[var(--navy-900)]">
-        <div class="premium-container">
-          <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-              <div class="max-w-xl">
-                <span class="section-label mb-4">Academic Offerings</span>
-                <h2 class="heading-lg text-balance mb-4">Explore our institutions &amp; programmes</h2>
-                <p class="text-gray-500 leading-relaxed">From foundational Islamic studies to advanced research, our 10+ institutions offer diverse educational pathways for every stage of learning.</p>
-              </div>
-              <a href="#/programmes" class="btn-ghost shrink-0 text-sm !px-5 !py-2.5">View All Programmes ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
+      <section id="news" class="news-section-ref">
+        <div class="container">
+          <div class="news-header">
+            <h2>Latest <span>News</span></h2>
+            <div class="news-nav">
+              <button class="nav-btn" id="prevNews" aria-label="Previous News">←</button>
+              <button class="nav-btn" id="nextNews" aria-label="Next News">→</button>
             </div>
-            <div class="flex gap-2 mb-8" id="home-programs-filter">
-              <button class="px-4 py-2 rounded-full text-xs font-medium bg-black dark:bg-white text-white dark:text-black" data-cat="All">All Programmes</button>
-              <button class="px-4 py-2 rounded-full text-xs font-medium bg-[var(--navy-50)] text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800" data-cat="Academic">Academic</button>
-              <button class="px-4 py-2 rounded-full text-xs font-medium bg-[var(--navy-50)] text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800" data-cat="Women's">Women's</button>
-            </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="home-programs-grid">
-                ${institutions.map(inst => `
-                  <div class="card-why" data-category="${inst.category}" data-name="${inst.name.toLowerCase()}" data-type="${inst.type.toLowerCase()}" data-desc="${inst.desc.toLowerCase()}">
-                    <div class="icon-box">${Components.icon(inst.icon, 'size-4').outerHTML}</div>
-                    <h3>${inst.name}</h3>
-                    <p style="font-size:0.75rem;color:var(--emerald-500);font-weight:600;margin-bottom:0.25rem;">${inst.type} · ${inst.duration}</p>
-                    <p>${inst.desc}</p>
+          </div>
+          <div class="news-slider-container">
+            <div class="news-track" id="newsTrack">
+              ${newsItems.map(item => `
+                <div class="news-card">
+                  <div class="news-img"><img src="${item.img}" alt="${item.title}"></div>
+                  <div class="news-content">
+                    <span class="news-date">${item.date}</span>
+                    <h4>${item.title}</h4>
+                    <p>${item.desc}</p>
+                    <a href="#" class="read-more">Read More</a>
                   </div>
-                `).join('')}
+                </div>
+              `).join('')}
             </div>
           </div>
         </div>
@@ -227,60 +327,32 @@ const Sections = {
     `;
   },
 
-  renderAdmissions() {
-    const steps = [
-      { icon: 'ClipboardCheck', title: 'Submit Inquiry', desc: 'Reach out through our enquiry form, phone, or email to express your interest.' },
-      { icon: 'FileText', title: 'Application', desc: 'Complete the application form with your academic records and personal details.' },
-      { icon: 'Users', title: 'Interview', desc: 'Attend a personal interview to discuss your academic goals and aspirations.' },
-      { icon: 'Calendar', title: 'Confirmation', desc: 'Receive your admission letter confirming your place and programme details.' },
-      { icon: 'GraduationCap', title: 'Enrolment', desc: 'Complete the enrolment process and begin your educational journey with ISRA.' },
-    ];
-
+  renderDonate() {
     return `
-      <section class="premium-section bg-white dark:bg-[var(--navy-900)]">
-        <div class="premium-container">
-          <div class="max-w-6xl mx-auto">
-            <div class="max-w-xl mb-16">
-              <span class="section-label mb-4">Admissions</span>
-              <h2 class="heading-lg text-balance mb-4">Begin your journey with ISRA</h2>
-              <p class="text-gray-500 leading-relaxed">We welcome students who are eager to pursue excellence in both contemporary and Islamic education. Our admission process is designed to be straightforward and supportive.</p>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-              <div>
-                <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-200 mb-6 uppercase tracking-wider">Admission Process</h3>
-                <div class="space-y-0">
-                  ${steps.map((step, i) => `
-                    <div class="flex gap-5 group">
-                      <div class="flex flex-col items-center">
-                        <div class="size-9 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center group-hover:bg-black/10 dark:group-hover:bg-white/10 transition-colors">
-                          ${Components.icon(step.icon, 'size-4').outerHTML}
-                        </div>
-                        ${i < steps.length - 1 ? '<div class="w-px flex-1 bg-gradient-to-b from-black/10 dark:from-white/10 to-transparent min-h-[24px]"></div>' : ''}
-                      </div>
-                      <div class="pb-6">
-                        <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-200 mb-1">${i + 1}. ${step.title}</h4>
-                        <p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed">${step.desc}</p>
-                      </div>
-                    </div>
-                  `).join('')}
-                </div>
+      <section id="donate" class="donate-section-ref">
+        <div class="container donate-container-ref">
+          <div class="donate-content">
+            <h2>Support Our <span>Mission</span></h2>
+            <p>Your contributions help us provide scholarships, improve infrastructure, and maintain high educational standards. Be a part of our journey to empower the next generation.</p>
+            <div class="donate-options">
+              <div class="donate-box">
+                <h3>Bank Transfer</h3>
+                <p>A/C Name: Islamic Service And Research Association<br>A/C No: 0317073000042431<br>IFSC: SIBL0000317<br>Branch: South Indian Bank, Vatanappally</p>
               </div>
-              <div>
-                <div class="p-6 md:p-8 rounded-2xl bg-white dark:bg-black border border-gray-200">
-                  <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-200 mb-5 uppercase tracking-wider">Required Documents</h3>
-                  <ul class="space-y-3 mb-8">
-                    ${['Completed application form', 'Academic transcripts and certificates', 'Valid identification document', 'Passport-sized photographs (2)', 'Recommendation letter (if applicable)'].map(req => `
-                      <li class="flex items-start gap-3">
-                        <span class="size-1.5 rounded-full bg-black dark:bg-white mt-2 shrink-0"></span>
-                        <span class="text-sm text-gray-500">${req}</span>
-                      </li>
-                    `).join('')}
-                  </ul>
-                  <div class="border-t border-gray-200 pt-5 space-y-3">
-                    <a href="#/admissions" class="btn-primary w-full justify-center text-sm">Start Your Application ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
-                    <a href="#/contact" class="btn-ghost w-full justify-center text-sm">Speak with Admissions</a>
-                  </div>
-                </div>
+              <div class="donate-box">
+                <h3>UPI / Digital</h3>
+                <p>Scan the QR code or use the Mobile Number: 9072202949</p>
+                <a href="#" id="upiBtn" class="btn-outline-ref mt-3">Donate via UPI</a>
+              </div>
+            </div>
+          </div>
+          <div class="donate-image">
+            <div class="image-placeholder isra-donate-photo">
+              <div class="placeholder-text">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <img src="public/hero/Hero1.png" alt="Donate" style="width:100%;height:100%;object-fit:cover;">
               </div>
             </div>
           </div>
@@ -289,98 +361,128 @@ const Sections = {
     `;
   },
 
-  renderAchievements() {
+  renderEnquiry() {
     return `
-      <section class="premium-section bg-white dark:bg-[var(--navy-900)]">
-        <div class="premium-container">
-          <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
-              <div class="max-w-xl">
-                <span class="section-label mb-4">Student Success</span>
-                <h2 class="heading-lg text-balance mb-4">Our graduates, our pride</h2>
-                <p class="text-gray-500 leading-relaxed">ISRA graduates have made significant contributions across academia, management, science, service industry, and the corporate world.</p>
-              </div>
-              <a href="#/achievements" class="btn-ghost shrink-0 text-sm !px-5 !py-2.5">View All Achievements ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-16">
-              <div class="lg:col-span-3">
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  ${[
-                    { label: 'Nuran Scholars', value: 52, icon: 'BookOpen' },
-                    { label: 'Al-Hadi Graduates', value: 65, icon: 'GraduationCap' },
-                    { label: 'Hadiya Women Scholars', value: 475, icon: 'Heart' },
-                    { label: 'Alima Women Scholars', value: 132, icon: 'BookOpen' },
-                    { label: 'Central University Students', value: 10, icon: 'Users' },
-                    { label: 'Administration & HR', value: 52, icon: 'Users' },
-                  ].map(item => `
-                    <div class="p-4 rounded-xl bg-[var(--navy-50)] border border-gray-200/60 dark:border-gray-800/60">
-                      <div class="flex items-center gap-2 mb-2">
-                        ${Components.icon(item.icon, 'size-3.5').outerHTML}
-                        <span class="text-xs text-gray-400 dark:text-gray-500">${item.label}</span>
-                      </div>
-                      <div class="text-2xl font-bold font-display text-black dark:text-white">${item.value}</div>
-                    </div>
-                  `).join('')}
+      <section id="enquiry" class="enquiry-section-ref">
+        <div class="container enquiry-container-ref">
+          <div class="enquiry-info">
+            <span class="section-tag">Contact Us</span>
+            <h2>Have any <span>Questions?</span></h2>
+            <p>Whether you're looking for admission details, programme information, or just want to say hello, we're here to help.</p>
+            <div class="contact-methods">
+              <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div class="contact-text">
+                  <h4>Our Campus</h4>
+                  <p>Isra Campus, Vatanappally, Thrissur</p>
                 </div>
               </div>
-              <div class="lg:col-span-2">
-                <div class="h-full p-6 md:p-8 rounded-2xl bg-black dark:bg-gray-900 text-white flex flex-col justify-between">
-                  ${Components.icon('Quote', 'size-8 text-white/20 mb-4').outerHTML}
-                  <p class="text-sm md:text-base leading-relaxed text-white/80 italic mb-6">&ldquo;ISRA gave me the foundation to pursue my passion for Islamic scholarship. Today, I give back by teaching the next generation of leaders, carrying forward the values instilled in me.&rdquo;</p>
-                  <div>
-                    <p class="text-sm font-semibold">Dr. Sarah Khan</p>
-                    <p class="text-xs text-white/50">Alumna &amp; Professor of Islamic Studies</p>
-                  </div>
+              <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div class="contact-text">
+                  <h4>Phone Number</h4>
+                  <p>+91 90722 02949</p>
                 </div>
               </div>
             </div>
-            <div class="p-6 md:p-8 rounded-2xl bg-[var(--navy-50)] border border-gray-200">
-              <div class="flex flex-col md:flex-row md:items-center gap-6 mb-6">
-                ${Components.icon('Heart', 'size-6').outerHTML}
-                <div>
-                  <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-200">Social Welfare Impact</h3>
-                  <p class="text-xs text-gray-400 dark:text-gray-500">Beyond academics, ISRA's welfare initiatives have touched thousands of lives</p>
-                </div>
+          </div>
+          <div class="enquiry-form-wrapper glass-card">
+            <form id="enquiryForm" class="enquiry-form">
+              <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
               </div>
-              <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                ${[
-                  { value: '1400+', label: 'Employment Generated' },
-                  { value: '13000+', label: 'Food Kits Distributed' },
-                  { value: '8000+', label: 'Ramadan Support Kits' },
-                  { value: '100+', label: 'Medical Support Cases' },
-                ].map(item => `
-                  <div class="text-center p-3 rounded-xl bg-white/60 dark:bg-black/60">
-                    <div class="text-xl font-bold font-display text-black dark:text-white">${item.value}</div>
-                    <div class="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider mt-0.5">${item.label}</div>
-                  </div>
-                `).join('')}
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
               </div>
-            </div>
+              <div class="form-group">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" rows="3" placeholder="Enter your address" required></textarea>
+              </div>
+              <button type="submit" class="btn-primary-ref w-100">Send Enquiry</button>
+              <div id="formStatus" class="form-status"></div>
+            </form>
           </div>
         </div>
       </section>
     `;
   },
 
-  renderCTA() {
+  renderFooter() {
     return `
-      <section class="premium-section bg-gradient-to-br from-[var(--navy-900)] to-[var(--navy-800)]">
-        <div class="absolute inset-0 overflow-hidden pointer-events-none">
-          <div class="absolute top-1/2 left-1/4 w-72 h-72 bg-[var(--emerald-500)]/5 rounded-full blur-[100px]"></div>
-          <div class="absolute bottom-0 right-0 w-96 h-96 bg-[var(--emerald-500)]/3 rounded-full blur-[120px]"></div>
+      <footer class="main-footer-ref" id="contact">
+        <div class="container footer-container-ref">
+          <div class="footer-col brand-col">
+            <a href="#" class="logo footer-logo" style="display:inline-block;margin-bottom:1.5rem;">
+              <span style="font-size:1.5rem;font-weight:800;color:white;font-family:var(--font-heading);">ISRA</span>
+            </a>
+            <p>An institution of excellence nurturing minds and shaping futures with comprehensive learning.</p>
+            <div class="social-links">
+              <a href="https://www.facebook.com/isra.vatanappally" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+              <a href="https://www.instagram.com/isra_vatanappally" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+              <a href="https://www.youtube.com/@isra_media" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+            </div>
+          </div>
+          <div class="footer-col links-col">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#/home">Home</a></li>
+              <li><a href="#/about">About</a></li>
+              <li><a href="#/programmes">Programmes</a></li>
+              <li><a href="#/achievements">Achievements</a></li>
+              <li><a href="#/donate">Support Us</a></li>
+              <li><a href="#/news">News</a></li>
+              <li><a href="#/enquiry">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col contact-col">
+            <h3>Contact Us</h3>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Isra Campus, Vatanappally, Thrissur, Kerala, India - 680614</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> +91 90722 02949</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> info@isravatanappally.com</li>
+            </ul>
+          </div>
         </div>
-        <div class="premium-container relative z-10">
-          <div class="max-w-2xl mx-auto text-center">
-            ${Components.icon('Sparkles', 'size-6 text-white mx-auto mb-6').outerHTML}
-            <h2 class="heading-xl text-white text-balance mb-6">Ready to begin your journey?</h2>
-            <p class="text-base md:text-lg text-white/60 leading-relaxed mb-10 max-w-lg mx-auto">Join a community of scholars and leaders shaping the future through knowledge, faith, and service.</p>
-            <div class="flex flex-wrap justify-center gap-3">
-              <a href="#/admissions" class="btn-primary text-sm">Apply for Admission ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
-              <a href="#/contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-[var(--emerald-400)] hover:text-[var(--emerald-300)] border border-[var(--emerald-500)]/20 hover:border-[var(--emerald-500)]/40 transition-all">Contact Admissions</a>
+        <div class="footer-bottom">
+          <div class="container">
+            <p>&copy; ${new Date().getFullYear()} Isra Vatanappally. All rights reserved.</p>
+            <div class="footer-bottom-links">
+              <a href="#">Privacy Policy</a>
+              <a href="#">Terms of Service</a>
             </div>
           </div>
         </div>
-      </section>
+      </footer>
+    `;
+  },
+
+  renderDonationModal() {
+    return `
+      <div class="donation-modal-overlay" id="upiModal">
+        <div class="donation-modal-content glass-card">
+          <button class="modal-close" id="closeModal">&times;</button>
+          <h3>Scan to Donate</h3>
+          <div class="qr-container">
+            <img src="images/Payment.png" alt="UPI QR Code">
+          </div>
+          <p>Scan this QR code using any UPI app (GPay, PhonePe, Paytm, etc.) to support our mission.</p>
+        </div>
+      </div>
+    `;
+  },
+
+  renderFloatingBtn() {
+    return `
+      <a href="#/showcase" class="floating-btn" title="Student Showcase">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Showcase</span>
+      </a>
     `;
   },
 };

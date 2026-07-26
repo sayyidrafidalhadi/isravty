@@ -3,12 +3,13 @@ const Layout = {
 
   navLinks: [
     { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/programmes', label: 'Programmes' },
-    { href: '/admissions', label: 'Admissions' },
-    { href: '/events', label: 'Events' },
-    { href: '/news', label: 'News' },
+    { href: '/about', label: 'About Us' },
     { href: '/achievements', label: 'Achievements' },
+    { href: '/programmes', label: 'Programmes' },
+    { href: '/graduates', label: 'Alumni' },
+    { href: '/news', label: 'News' },
+    { href: '/donate', label: 'Support Us' },
+    { href: '/enquiry', label: 'Contact' },
   ],
 
   isActive(href) {
@@ -22,86 +23,38 @@ const Layout = {
     if (!container) return;
 
     container.innerHTML = `
-      <header class="fixed top-0 left-0 right-0 z-50 flex justify-center pointer-events-none" id="top-bar-header">
-        <div class="pointer-events-auto w-full max-w-7xl mx-auto px-3 md:px-6 mt-3" id="top-bar-inner">
-          <nav class="relative flex items-center justify-between rounded-2xl px-4 md:px-6 py-2.5 md:py-3 transition-all duration-700 glass-nav" id="main-nav">
-            <a href="#/" class="flex items-center shrink-0">
-              <img src="${this.LOGO_URL}" alt="ISRA" class="h-6 md:h-7 w-auto brightness-0 dark:invert">
-            </a>
-            <div class="hidden lg:flex items-center gap-0.5">
+      <header class="main-header" id="header">
+        <div class="container header-container">
+          <a href="#/" class="logo">
+            <img src="${this.LOGO_URL}" alt="Isra Vatanappally" class="nav-brand-img">
+          </a>
+          <nav class="top-menu">
+            <ul class="nav-links">
               ${this.navLinks.map(l => `
-                <a href="#${l.href}" class="nav-link ${this.isActive(l.href) ? 'active' : ''}" data-href="${l.href}">${l.label}</a>
+                <li><a href="#${l.href}" class="nav-link ${this.isActive(l.href) ? 'active' : ''}">${l.label}</a></li>
               `).join('')}
-            </div>
-            <div class="hidden lg:flex items-center gap-3">
-              <a href="#/donate" class="btn-primary !py-2 !px-5 text-xs">Donate</a>
-              <a href="#/admissions" class="btn-primary !py-2 !px-5 text-xs">Apply Now ${Components.icon('ArrowRight', 'size-3.5').outerHTML}</a>
-            </div>
-            <button id="mobile-menu-toggle" class="lg:hidden relative size-9 rounded-xl flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/10 transition-colors" aria-label="Toggle menu">
-              ${Components.icon('Menu', 'size-4').outerHTML}
-            </button>
+            </ul>
           </nav>
-          <div id="mobile-menu" class="lg:hidden mt-2 rounded-2xl overflow-hidden bg-white/80 dark:bg-black/80 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-lg hidden">
-            <div class="p-2 space-y-0.5">
-              ${this.navLinks.map(l => `
-                <a href="#${l.href}" class="flex items-center px-4 py-3 rounded-xl text-sm font-medium transition-all ${this.isActive(l.href) ? 'text-black bg-black/5 dark:text-white dark:bg-white/10' : 'text-gray-500 hover:text-gray-900 hover:bg-black/3 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/5'}" data-href="${l.href}">
-                  ${l.label}
-                  ${this.isActive(l.href) ? '<span class="ml-auto size-1.5 rounded-full bg-black dark:bg-white"></span>' : ''}
-                </a>
-              `).join('')}
-            </div>
-            <div class="p-3 pt-1 border-t border-black/5 dark:border-white/10 flex gap-2">
-              <a href="#/donate" class="flex-1 btn-primary !py-2.5 !text-xs text-center">Donate</a>
-              <a href="#/admissions" class="flex-1 btn-primary !py-2.5 !text-xs text-center">Apply Now</a>
-            </div>
-          </div>
         </div>
       </header>
     `;
 
-    // Mobile menu toggle
-    const toggleBtn = document.getElementById('mobile-menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    let menuOpen = false;
+    // Scroll effect for header
+    const header = document.getElementById('header');
+    const heroSection = document.querySelector('.hero-section-ref');
 
-    toggleBtn?.addEventListener('click', () => {
-      menuOpen = !menuOpen;
-      mobileMenu?.classList.toggle('hidden', !menuOpen);
-      toggleBtn.innerHTML = menuOpen
-        ? Components.icon('X', 'size-4').outerHTML
-        : Components.icon('Menu', 'size-4').outerHTML;
-    });
-
-    // Close mobile menu on navigation
-    mobileMenu?.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        menuOpen = false;
-        mobileMenu.classList.add('hidden');
-        toggleBtn.innerHTML = Components.icon('Menu', 'size-4').outerHTML;
-      });
-    });
-
-    // Scroll effects
-    let lastScroll = 0;
-    let scrolled = false;
-    let hidden = false;
-
-    window.addEventListener('scroll', () => {
-      const current = window.scrollY;
-      scrolled = current > 20;
-      hidden = current > lastScroll && current > 200;
-      lastScroll = current;
-
-      const nav = document.getElementById('main-nav');
-      const header = document.getElementById('top-bar-inner');
-      if (nav) {
-        nav.className = `relative flex items-center justify-between rounded-2xl px-4 md:px-6 py-2.5 md:py-3 transition-all duration-700 ${scrolled ? 'glass-nav-scrolled' : 'glass-nav'}`;
+    const checkHeaderScroll = () => {
+      if (heroSection) {
+        if (window.scrollY > heroSection.offsetHeight - 50) {
+          header?.classList.add('scrolled');
+        } else {
+          header?.classList.remove('scrolled');
+        }
       }
-      if (header) {
-        header.style.transform = hidden ? 'translateY(-100px)' : 'translateY(0)';
-        header.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
-      }
-    }, { passive: true });
+    };
+
+    window.addEventListener('scroll', checkHeaderScroll);
+    checkHeaderScroll();
   },
 
   renderBottomDock() {

@@ -1,8 +1,6 @@
 function initApp() {
   theme.init();
   Layout.renderTopBar();
-  Layout.renderBottomDock();
-  Layout.renderFooter();
 
   const publicRoutes = {
     '/': 'home',
@@ -16,6 +14,9 @@ function initApp() {
     '/achievements': 'achievements',
     '/showcase': 'showcase',
     '/subscribe': 'subscribe',
+    '/graduates': 'home',
+    '/enquiry': 'home',
+    '/home': 'home',
   };
 
   for (const [path, page] of Object.entries(publicRoutes)) {
@@ -45,10 +46,17 @@ function initApp() {
 
   router.beforeEach((path) => {
     const isAdminRoute = path.startsWith('/admin');
+    const isHome = path === '/';
     const appShell = document.getElementById('app-shell');
 
     if (isAdminRoute) {
       appShell.innerHTML = '<main id="main-content" class="pb-16 md:pb-20"></main>';
+    } else if (isHome) {
+      appShell.innerHTML = `
+        <div id="top-bar-container"></div>
+        <main id="main-content"></main>
+      `;
+      Layout.renderTopBar();
     } else {
       appShell.innerHTML = `
         <div id="top-bar-container"></div>
@@ -67,6 +75,317 @@ function initApp() {
 
   document.addEventListener('click', handleGlobalClick);
   document.addEventListener('input', handleGlobalInput);
+
+  // Initialize home page features after router renders home
+  setTimeout(initHomePageFeatures, 100);
+}
+
+function initHomePageFeatures() {
+  initHeroSection();
+  initCoverflow();
+  initNewsSlider();
+  initStatsCounters();
+  initAlumniMarquee();
+  initDonationModal();
+  initEnquiryForm();
+}
+
+function initHeroSection() {
+  const heroBgSection = document.getElementById('home');
+  if (!heroBgSection) return;
+
+  const heroImages = Sections.heroImages;
+
+  heroBgSection.style.transition = 'none';
+
+  const overlay = document.createElement('div');
+  overlay.style.position = 'absolute';
+  overlay.style.top = '0';
+  overlay.style.left = '0';
+  overlay.style.width = '100%';
+  overlay.style.height = '100%';
+  overlay.style.backgroundSize = 'cover';
+  overlay.style.backgroundPosition = 'center';
+  overlay.style.backgroundAttachment = 'fixed';
+  overlay.style.zIndex = '0';
+  overlay.style.transition = 'opacity 1.5s ease-in-out';
+  overlay.style.opacity = '0';
+  heroBgSection.insertBefore(overlay, heroBgSection.firstChild);
+
+  const heroContainer = heroBgSection.querySelector('.hero-container-ref');
+  if (heroContainer) {
+    heroContainer.style.position = 'relative';
+    heroContainer.style.zIndex = '2';
+  }
+
+  let currentBgIndex = 0;
+
+  setInterval(() => {
+    const nextIndex = (currentBgIndex + 1) % heroImages.length;
+
+    overlay.style.backgroundImage = `url('${heroImages[nextIndex]}')`;
+    overlay.style.opacity = '1';
+
+    setTimeout(() => {
+      heroBgSection.style.backgroundImage = `url('${heroImages[nextIndex]}')`;
+      overlay.style.transition = 'none';
+      overlay.style.opacity = '0';
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          overlay.style.transition = 'opacity 1.5s ease-in-out';
+        });
+      });
+
+      currentBgIndex = nextIndex;
+    }, 1500);
+  }, 5000);
+}
+
+function initCoverflow() {
+  const carouselSection = document.getElementById('achievementCarousel');
+  const achievementTrack = document.getElementById('achievementTrack');
+
+  if (!carouselSection || !achievementTrack) return;
+
+  const slides = Array.from(achievementTrack.children);
+  let currentIndex = 0;
+  let isDragging = false;
+  let startPos = 0;
+
+  function updateCoverflow() {
+    slides.forEach((slide, index) => {
+      slide.classList.remove('active-center', 'prev-slide', 'next-slide');
+      if (index === currentIndex) {
+        slide.classList.add('active-center');
+      } else if (index === (currentIndex - 1 + slides.length) % slides.length) {
+        slide.classList.add('prev-slide');
+      } else if (index === (currentIndex + 1) % slides.length) {
+        slide.classList.add('next-slide');
+      }
+    });
+  }
+
+  updateCoverflow();
+
+  function goNext() {
+    currentIndex = (currentIndex + 1) % slides.length;
+    updateCoverflow();
+  }
+
+  function goPrev() {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    updateCoverflow();
+  }
+
+  let coverflowInterval = setInterval(goNext, 3000);
+
+  function resetInterval() {
+    clearInterval(coverflowInterval);
+    coverflowInterval = setInterval(goNext, 3000);
+  }
+
+  const pointerDown = (e) => {
+    isDragging = true;
+    startPos = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+    clearInterval(coverflowInterval);
+  };
+
+  const pointerUp = (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    const endPos = e.type.includes('mouse') ? e.pageX : e.changedTouches[0].clientX;
+    const diff = endPos - startPos;
+    if (diff > 50) goPrev();
+    else if (diff < -50) goNext();
+    resetInterval();
+  };
+
+  carouselSection.addEventListener('mousedown', pointerDown);
+  carouselSection.addEventListener('mouseup', pointerUp);
+  carouselSection.addEventListener('mouseleave', () => { if (isDragging) pointerUp({ pageX: startPos, type: 'mouse' }); });
+  carouselSection.addEventListener('touchstart', pointerDown, { passive: true });
+  carouselSection.addEventListener('touchend', pointerUp);
+}
+
+function initNewsSlider() {
+  const newsTrack = document.getElementById('newsTrack');
+  const prevNewsBtn = document.getElementById('prevNews');
+  const nextNewsBtn = document.getElementById('nextNews');
+
+  if (!newsTrack || !prevNewsBtn || !nextNewsBtn) return;
+
+  let currentNewsIndex = 0;
+  const newsSlides = Array.from(newsTrack.children);
+
+  function updateNewsCarousel() {
+    const slideWidth = newsSlides[0].getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(newsTrack).gap) || 0;
+    const moveAmount = slideWidth + gap;
+    newsTrack.style.transform = `translateX(-${currentNewsIndex * moveAmount}px)`;
+  }
+
+  nextNewsBtn.addEventListener('click', () => {
+    const slideWidth = newsSlides[0].getBoundingClientRect().width;
+    const containerWidth = newsTrack.parentElement.getBoundingClientRect().width;
+    const visibleItems = Math.floor(containerWidth / slideWidth);
+    const maxIndex = newsSlides.length - visibleItems;
+    if (currentNewsIndex < maxIndex) {
+      currentNewsIndex++;
+      updateNewsCarousel();
+    }
+  });
+
+  prevNewsBtn.addEventListener('click', () => {
+    if (currentNewsIndex > 0) {
+      currentNewsIndex--;
+      updateNewsCarousel();
+    }
+  });
+
+  window.addEventListener('resize', updateNewsCarousel);
+}
+
+function initStatsCounters() {
+  const statsSection = document.querySelector('.stats-section-ref');
+  const statNumbers = document.querySelectorAll('.stat-number-ref');
+  let animated = false;
+
+  const animateCounters = () => {
+    statNumbers.forEach((num, index) => {
+      const card = num.closest('.stat-card-ref');
+      setTimeout(() => {
+        card?.classList.add('animate-pop');
+      }, index * 100);
+
+      const target = +num.getAttribute('data-target');
+      const duration = 2000;
+      const increment = target / (duration / 16);
+      let current = 0;
+
+      const updateCount = () => {
+        current += increment;
+        if (current < target) {
+          num.innerText = Math.ceil(current).toLocaleString();
+          requestAnimationFrame(updateCount);
+        } else {
+          num.innerText = target.toLocaleString();
+        }
+      };
+      setTimeout(updateCount, index * 100 + 200);
+    });
+  };
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !animated) {
+        animateCounters();
+        animated = true;
+      }
+    });
+  }, { threshold: 0.3 });
+
+  if (statsSection) {
+    statsObserver.observe(statsSection);
+  }
+}
+
+function initAlumniMarquee() {
+  const track = document.getElementById('movingLogosTrack');
+  if (!track) return;
+
+  setInterval(() => {
+    const firstRow = track.firstElementChild;
+    if (!firstRow) return;
+
+    const rowHeight = firstRow.offsetHeight;
+    const gap = parseFloat(window.getComputedStyle(track).gap) || 0;
+    const moveAmount = rowHeight + gap;
+
+    track.style.transition = 'transform 0.6s ease-in-out';
+    track.style.transform = `translateY(-${moveAmount}px)`;
+
+    setTimeout(() => {
+      track.style.transition = 'none';
+      track.appendChild(firstRow);
+      track.style.transform = 'translateY(0)';
+    }, 600);
+  }, 2000);
+}
+
+function initDonationModal() {
+  const upiBtn = document.getElementById('upiBtn');
+  const upiModal = document.getElementById('upiModal');
+  const closeModal = document.getElementById('closeModal');
+
+  if (!upiBtn || !upiModal) return;
+
+  upiBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    upiModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+
+  const hideModal = () => {
+    upiModal.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  if (closeModal) {
+    closeModal.addEventListener('click', hideModal);
+  }
+
+  upiModal.addEventListener('click', (e) => {
+    if (e.target === upiModal) hideModal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && upiModal.classList.contains('active')) {
+      hideModal();
+    }
+  });
+}
+
+function initEnquiryForm() {
+  const enquiryForm = document.getElementById('enquiryForm');
+  const formStatus = document.getElementById('formStatus');
+
+  if (!enquiryForm) return;
+
+  enquiryForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const submitBtn = enquiryForm.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.innerText;
+
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'Sending...';
+    formStatus.className = 'form-status';
+    formStatus.innerText = '';
+
+    try {
+      const formData = new FormData();
+      formData.append('entry.1649354832', document.getElementById('name').value);
+      formData.append('entry.1539808957', document.getElementById('phone').value);
+      formData.append('entry.646013902', document.getElementById('address').value);
+
+      await fetch('https://docs.google.com/forms/u/0/d/e/1FAIpQLSetrqLQLjjV_zQPK-BlPjkZwPe7WypjUHWpkSst8k3etcORWQ/formResponse', {
+        method: 'POST',
+        body: formData,
+        mode: 'no-cors'
+      });
+
+      formStatus.className = 'form-status success';
+      formStatus.innerText = 'Thank you! Your enquiry has been sent successfully.';
+      enquiryForm.reset();
+    } catch (error) {
+      formStatus.className = 'form-status error';
+      formStatus.innerText = 'Oops! Something went wrong. Please try again.';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerText = originalBtnText;
+    }
+  });
 }
 
 function handleGlobalClick(e) {

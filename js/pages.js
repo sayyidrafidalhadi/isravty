@@ -2,7 +2,7 @@ const Pages = {
   home() {
     const hero = Sections.renderHero();
     const heroHtml = hero.outerHTML;
-    return heroHtml + Sections.renderPhilosophy() + Sections.renderWhyChoose() + Sections.renderProgramsBanner() + Sections.renderPrograms() + Sections.renderAdmissions() + Sections.renderAchievements() + Sections.renderCTA();
+    return heroHtml + Sections.renderAchievementsCarousel() + Sections.renderAbout() + Sections.renderStats() + Sections.renderAlumni() + Sections.renderProgramsBanner() + Sections.renderActivities() + Sections.renderNews() + Sections.renderDonate() + Sections.renderEnquiry() + Sections.renderFooter() + Sections.renderDonationModal() + Sections.renderFloatingBtn();
   },
 
   about() {
