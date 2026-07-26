@@ -63,11 +63,9 @@ function initApp() {
       appShell.innerHTML = `
         <div id="top-bar-container"></div>
         <main id="main-content" class="pb-16 md:pb-20"></main>
-        <div id="bottom-dock-container"></div>
         <div id="footer-container"></div>
       `;
       Layout.renderTopBar();
-      Layout.renderBottomDock();
       Layout.renderFooter();
     }
     return true;

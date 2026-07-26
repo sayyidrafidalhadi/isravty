@@ -97,49 +97,6 @@ const Layout = {
     checkHeaderScroll();
   },
 
-  renderBottomDock() {
-    const container = document.getElementById('bottom-dock-container');
-    if (!container) return;
-
-    container.innerHTML = `
-      <div class="fixed bottom-0 left-0 right-0 z-40 flex justify-center pointer-events-none">
-        <div class="pointer-events-auto mb-4 md:mb-6">
-          <div class="glass-panel rounded-full px-2 md:px-3 py-2 flex items-center gap-1.5 shadow-sm">
-            <button id="theme-toggle" aria-label="Toggle dark mode" class="flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-full text-xs font-medium text-gray-500 hover:text-black hover:bg-black/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10 transition-all">
-              ${theme.current === 'dark' ? Components.icon('Moon', 'size-3.5').outerHTML : Components.icon('Sun', 'size-3.5').outerHTML}
-            </button>
-            <span class="w-px h-4 bg-black/8 dark:bg-white/20"></span>
-            <a href="tel:+919946134424" class="flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-full text-xs font-medium text-gray-500 hover:text-black hover:bg-black/5 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10 transition-all">
-              ${Components.icon('Phone', 'size-3.5').outerHTML}
-              <span class="hidden sm:inline">Contact</span>
-            </a>
-            <span class="w-px h-4 bg-black/8 dark:bg-white/20"></span>
-            <a href="#/donate" class="flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-full text-xs font-medium text-gray-500 hover:text-black hover:bg-black/10 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10 transition-all">
-              ${Components.icon('Heart', 'size-3.5').outerHTML}
-              <span class="hidden sm:inline">Support</span>
-            </a>
-            <span class="w-px h-4 bg-black/8 dark:bg-white/20"></span>
-            <a href="#/admissions" class="flex items-center gap-1.5 px-3 md:px-4 py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-black to-black hover:from-black hover:to-black dark:from-white dark:to-white dark:text-black dark:hover:from-gray-200 dark:hover:to-gray-200 transition-all shadow-sm">
-              Apply Now
-              ${Components.icon('ArrowRight', 'size-3').outerHTML}
-            </a>
-          </div>
-        </div>
-      </div>
-    `;
-
-    // Theme toggle
-    document.getElementById('theme-toggle')?.addEventListener('click', () => {
-      theme.toggle();
-      const btn = document.getElementById('theme-toggle');
-      if (btn) {
-        btn.innerHTML = theme.current === 'dark'
-          ? Components.icon('Moon', 'size-3.5').outerHTML
-          : Components.icon('Sun', 'size-3.5').outerHTML;
-      }
-    });
-  },
-
   renderFooter() {
     const container = document.getElementById('footer-container');
     if (!container) return;
