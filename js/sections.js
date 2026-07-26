@@ -125,11 +125,11 @@ const Sections = {
             <h2>Our <span>Impact in</span> Numbers</h2>
             <p>Milestones that reflect our commitment to growth and community impact.</p>
           </div>
-          <div class="stats-grid-ref">
+          <div class="stats-grid">
             ${stats.map(s => `
-              <div class="stat-card-ref">
-                <div class="stat-number-ref" data-target="${s.target}">0</div>
-                <div class="stat-label-ref">${s.label}</div>
+              <div class="stat-card">
+                <div class="stat-number" data-target="${s.target}">0</div>
+                <div class="stat-label">${s.label}</div>
               </div>
             `).join('')}
           </div>
@@ -410,48 +410,79 @@ const Sections = {
   },
 
   renderFooter() {
+    const footerLinks = [
+      { title: 'Explore', links: [
+        { label: 'About ISRA', href: '/about' },
+        { label: 'Programmes', href: '/programmes' },
+        { label: 'Admissions', href: '/admissions' },
+        { label: 'Events', href: '/events' },
+        { label: 'News', href: '/news' },
+      ]},
+      { title: 'Community', links: [
+        { label: 'Achievements', href: '/achievements' },
+        { label: 'Showcase', href: '/showcase' },
+        { label: 'Brainiacs', href: '/brainiacs' },
+        { label: 'Subscribe', href: '/subscribe' },
+      ]},
+      { title: 'Support', links: [
+        { label: 'Donate', href: '/donate' },
+        { label: 'Contact', href: '/contact' },
+        { label: 'Privacy Policy', href: '/privacy' },
+        { label: 'Terms of Use', href: '/terms' },
+      ]},
+    ];
+    const contactDetails = [
+      { icon: 'MapPin', label: 'Umarkhadi Nagar, Beach Road, Vatanappally, Thrissur District, Kerala, India – 680614' },
+      { icon: 'Phone', label: '+91 9645 222 427' },
+      { icon: 'Phone', label: '+91 487 2600193' },
+      { icon: 'Phone', label: '+91 9946 134 424' },
+      { icon: 'Mail', label: 'isravty@gmail.com' },
+    ];
+
     return `
-      <footer class="main-footer-ref" id="contact">
-        <div class="container footer-container-ref">
-          <div class="footer-col brand-col">
-            <a href="#" class="logo footer-logo" style="display:inline-block;margin-bottom:1.5rem;">
-              <span style="font-size:1.5rem;font-weight:800;color:white;font-family:var(--font-heading);">ISRA</span>
-            </a>
-            <p>An institution of excellence nurturing minds and shaping futures with comprehensive learning.</p>
-            <div class="social-links">
-              <a href="https://www.facebook.com/isra.vatanappally" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
-              <a href="https://www.instagram.com/isra_vatanappally" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-              <a href="https://www.youtube.com/@isra_media" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+      <footer class="relative bg-gray-900 dark:bg-black overflow-hidden">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-black/5 dark:bg-white/[0.03] rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-black/3 dark:bg-white/[0.02] rounded-full blur-[80px]"></div>
+        <div class="premium-container relative z-10 pt-20 pb-8">
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-8 mb-16">
+            <div class="lg:col-span-2">
+              <div class="mb-5">
+                <span class="text-xl font-bold font-display text-white tracking-tight">ISRA</span>
+              </div>
+              <p class="text-gray-500 text-sm leading-relaxed max-w-sm">
+                Islamic Service and Research Academy — a multi-institutional educational and
+                charitable organization dedicated to shaping leaders and transforming lives
+                through holistic education, social welfare, and community development.
+              </p>
+              <p class="text-gray-600 text-xs mt-4">Reg. No: R-524/09</p>
             </div>
+            ${footerLinks.map(group => `
+              <div>
+                <h4 class="text-white text-xs font-semibold uppercase tracking-[0.12em] mb-4">${group.title}</h4>
+                <ul class="space-y-2.5">
+                  ${group.links.map(link => `
+                    <li>
+                      <a href="#${link.href}" class="text-gray-500 hover:text-white text-sm transition-colors inline-flex items-center gap-1 group">
+                        ${link.label}
+                        <span class="opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all"><span class="inline-block size-3"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></span>
+                      </a>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            `).join('')}
           </div>
-          <div class="footer-col links-col">
-            <h3>Quick Links</h3>
-            <ul>
-              <li><a href="#/home">Home</a></li>
-              <li><a href="#/about">About</a></li>
-              <li><a href="#/programmes">Programmes</a></li>
-              <li><a href="#/achievements">Achievements</a></li>
-              <li><a href="#/donate">Support Us</a></li>
-              <li><a href="#/news">News</a></li>
-              <li><a href="#/enquiry">Contact</a></li>
-            </ul>
-          </div>
-          <div class="footer-col contact-col">
-            <h3>Contact Us</h3>
-            <ul>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Isra Campus, Vatanappally, Thrissur, Kerala, India - 680614</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> +91 90722 02949</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> info@isravatanappally.com</li>
-            </ul>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <div class="container">
-            <p>&copy; ${new Date().getFullYear()} Isra Vatanappally. All rights reserved.</p>
-            <div class="footer-bottom-links">
-              <a href="#">Privacy Policy</a>
-              <a href="#">Terms of Service</a>
+          <div class="border-t border-white/5 pt-8 flex flex-col lg:flex-row gap-8 lg:gap-0 lg:items-end justify-between">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg">
+              ${contactDetails.map(item => `
+                <div class="flex items-start gap-2.5">
+                  <span class="mt-0.5 shrink-0 text-gray-600"><span class="inline-block size-3.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${item.icon === 'MapPin' ? '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle>' : item.icon === 'Phone' ? '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>' : '<rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>'}
+                  </svg></span></span>
+                  <span class="text-gray-500 text-xs leading-relaxed">${item.label}</span>
+                </div>
+              `).join('')}
             </div>
+            <p class="text-gray-600 text-xs shrink-0">&copy; ${new Date().getFullYear()} ISRA Educational and Charitable Society.</p>
           </div>
         </div>
       </footer>

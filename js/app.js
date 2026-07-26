@@ -55,8 +55,10 @@ function initApp() {
       appShell.innerHTML = `
         <div id="top-bar-container"></div>
         <main id="main-content"></main>
+        <div id="footer-container"></div>
       `;
       Layout.renderTopBar();
+      Layout.renderFooter();
     } else {
       appShell.innerHTML = `
         <div id="top-bar-container"></div>
@@ -248,12 +250,12 @@ function initNewsSlider() {
 
 function initStatsCounters() {
   const statsSection = document.querySelector('.stats-section-ref');
-  const statNumbers = document.querySelectorAll('.stat-number-ref');
+  const statNumbers = document.querySelectorAll('.stat-number');
   let animated = false;
 
   const animateCounters = () => {
     statNumbers.forEach((num, index) => {
-      const card = num.closest('.stat-card-ref');
+      const card = num.closest('.stat-card');
       setTimeout(() => {
         card?.classList.add('animate-pop');
       }, index * 100);

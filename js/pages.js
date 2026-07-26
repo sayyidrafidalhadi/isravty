@@ -2,7 +2,7 @@ const Pages = {
   home() {
     const hero = Sections.renderHero();
     const heroHtml = hero.outerHTML;
-    return heroHtml + Sections.renderAchievementsCarousel() + Sections.renderAbout() + Sections.renderStats() + Sections.renderAlumni() + Sections.renderProgramsBanner() + Sections.renderActivities() + Sections.renderNews() + Sections.renderDonate() + Sections.renderEnquiry() + Sections.renderFooter() + Sections.renderDonationModal() + Sections.renderFloatingBtn();
+    return heroHtml + Sections.renderAchievementsCarousel() + Sections.renderAbout() + Sections.renderStats() + Sections.renderAlumni() + Sections.renderProgramsBanner() + Sections.renderActivities() + Sections.renderNews() + Sections.renderDonate() + Sections.renderEnquiry() + Sections.renderDonationModal() + Sections.renderFloatingBtn();
   },
 
   about() {
@@ -122,98 +122,111 @@ const Pages = {
   },
 
   programmes() {
-    const institutions = [
-      { name: "Mazharul Qura'n Academy", type: '(Boys) Islamic Academy', category: 'Academic Institutions', desc: 'Advanced Islamic studies program focusing on Quranic sciences and jurisprudence.', icon: 'BookOpen', duration: '4 Years' },
-      { name: 'Imam Gazzali Model Academy', type: 'Model Academy', category: 'Academic Institutions', desc: 'Model academy program for comprehensive Islamic and secular education.', icon: 'GraduationCap', duration: '2 Years' },
-      { name: 'Kulliyya Madeenathunnoor Campus', type: 'Higher Islamic Studies', category: 'Academic Institutions', desc: 'Advanced campus for higher Islamic studies and research.', icon: 'Library', duration: '3 Years' },
-      { name: "Thanzeelul Quran Hifz College", type: "(Women's) Hifz / Memorisation", category: "Women's Projects", desc: 'Hifz program for Quran memorization and recitation.', icon: 'ScrollText', duration: '3 Years' },
-      { name: "Khadeejathul Kubra Model Academy for Women", type: "Women's Academy", category: "Women's Projects", desc: "Specialized academy for women's Islamic education.", icon: 'Heart', duration: '2 Years' },
-      { name: 'Hadiya Higher Secondary Campus', type: 'Higher Secondary', category: "Women's Projects", desc: 'Higher secondary education with Islamic studies integration.', icon: 'School', duration: '2 Years' },
-      { name: 'Hadiya Diploma Campus', type: 'Diploma Programmes', category: "Women's Projects", desc: 'Diploma programmes for women with integrated Islamic studies.', icon: 'GraduationCap', duration: '1 Year' },
-      { name: 'Alima Course with UG', type: 'UG-integrated Islamic Studies', category: "Women's Projects", desc: 'Undergraduate degree integrated with the Alima Islamic studies programme.', icon: 'BookOpen', duration: '4 Years' },
-      { name: 'Mubashira Course with PG', type: 'PG-integrated Islamic Studies', category: "Women's Projects", desc: 'Postgraduate degree integrated with the Mubashira Islamic studies programme.', icon: 'Library', duration: '2 Years' },
-      { name: "Adawiyya Course", type: "Specialized Women's Course", category: "Women's Projects", desc: 'A specialized course uniquely designed for advanced Islamic scholarship among women.', icon: 'Heart', duration: '1 Year' },
+    const programmes = [
+      {
+        title: "Mazharul Qura'n Academy", tag: 'Academic Campus', number: '01',
+        img: 'public/hero/Hero1.png',
+        lead: 'Comprehensive Islamic studies programme blending classical scholarship with modern curriculum.',
+        desc: 'Established as a premier institution, Mazharul Qura\'n Academy offers a transformative educational experience rooted in Quranic sciences and jurisprudence. Students embark on a journey that nurtures their religious, academic, and personal development under the guidance of expert scholars and qualified educators.',
+        highlights: ['Complete Quranic Sciences Programme', 'Integrated Academic Curriculum', 'Expert Scholars & Qualified Teachers', 'Tajweed & Qira\'at Training'],
+      },
+      {
+        title: 'Imam Gazzali Model Academy', tag: 'Academic Campus', number: '02',
+        img: 'public/hero/Hero2.png',
+        lead: 'Model academy program integrating Islamic values with modern learning and academic excellence.',
+        desc: 'Named after the legendary Islamic scholar Imam Abu Hamid al-Ghazali, this academy embodies his philosophy of harmonizing sacred knowledge with worldly learning. The curriculum is thoughtfully designed to cultivate students who are intellectually sharp, morally upright, and spiritually grounded.',
+        highlights: ['Values-Driven Academic Curriculum', 'Modern Science & Technology Integration', 'Character Building & Leadership Training', 'Extracurricular Development Programmes'],
+      },
+      {
+        title: 'Kulliyya Madeenathunnoor Campus', tag: 'Higher Education Campus', number: '03',
+        img: 'public/hero/Hero3.png',
+        lead: 'Advanced campus for higher Islamic studies and research, affiliated with Jamia Madeenathunnoor.',
+        desc: 'ISRA Vatanappally serves as a prestigious off-campus center of Jamia Madeenathunnoor, integrating sacred Islamic values with modern academic learning. This collaboration emphasizes moral virtues alongside intellectual growth, creating a nurturing environment for students to excel.',
+        highlights: ['Affiliated with Jamia Madeenathunnoor', 'Advanced Islamic Higher Studies', 'Arabic Language & Literature Mastery', 'Pathway to Post-Graduate Studies'],
+      },
+      {
+        title: "Thanzeelul Quran Hifz College", tag: "Women's Campus", number: '04',
+        img: 'public/hero/Hero1.png',
+        lead: 'Specialized Quran memorization programme for women in a supportive environment.',
+        desc: 'Thanzeelul Quran Hifz College provides a dedicated space for women to memorize the Holy Quran with proper Tajweed and Tarteel. The programme combines spiritual devotion with academic rigor, ensuring students emerge as accomplished Hafizat.',
+        highlights: ['Complete Quran Memorization (Hifz)', 'Tajweed & Tarteel Training', 'Supportive All-Women Environment', 'Integrated Academic Studies'],
+      },
+      {
+        title: "Khadeejathul Kubra Model Academy for Women", tag: "Women's Campus", number: '05',
+        img: 'public/hero/Hero2.png',
+        lead: "Specialized academy dedicated to women's Islamic education and holistic development.",
+        desc: "Named after Khadeejathul Kubra (RA), this academy empowers women through comprehensive Islamic education blended with contemporary knowledge. The curriculum nurtures intellectual growth, spiritual depth, and leadership qualities.",
+        highlights: ["Women's Comprehensive Islamic Education", 'Holistic Personality Development', 'Leadership & Life Skills Training', 'Community Engagement Programs'],
+      },
+      {
+        title: 'Hadiya Higher Secondary Campus', tag: "Women's Campus", number: '06',
+        img: 'public/hero/Hero3.png',
+        lead: 'Higher secondary education with integrated Islamic studies for women.',
+        desc: 'Hadiya Higher Secondary Campus offers a unique educational pathway where students pursue their higher secondary education while simultaneously engaging in structured Islamic learning. This dual-track approach ensures graduates are well-prepared for both worldly success and spiritual fulfillment.',
+        highlights: ['Higher Secondary with Islamic Studies', 'Science & Humanities Streams', 'Qualified Faculty & Mentors', 'College Preparation & Guidance'],
+      },
+      {
+        title: 'Hadiya Diploma Campus', tag: "Women's Campus", number: '07',
+        img: 'public/hero/Hero1.png',
+        lead: 'Specialized diploma programmes for women with integrated Islamic studies for professional development.',
+        desc: 'Hadiya Diploma Campus offers focused one-year diploma programmes designed to equip women with practical skills and Islamic knowledge. These programmes prepare students for meaningful careers while maintaining strong Islamic values.',
+        highlights: ['Professional Diploma Programmes', 'Islamic Studies Integration', 'Skill-Based Practical Training', 'Career Guidance & Support'],
+      },
+      {
+        title: 'Alima Course with UG', tag: "Women's Campus", number: '08',
+        img: 'public/hero/Hero2.png',
+        lead: 'Undergraduate degree integrated with the Alima Islamic studies programme for comprehensive learning.',
+        desc: 'This pioneering four-year programme allows women to earn an undergraduate degree while simultaneously completing the prestigious Alima (Islamic scholarship) course. Graduates emerge with dual qualifications, ready to excel in both academic and religious spheres.',
+        highlights: ['UG Degree + Alima Qualification', 'Four-Year Integrated Programme', 'Dual Accreditation Pathway', 'Advanced Islamic Scholarship'],
+      },
+      {
+        title: 'Mubashira Course with PG', tag: "Women's Campus", number: '09',
+        img: 'public/hero/Hero3.png',
+        lead: 'Postgraduate degree integrated with the Mubashira Islamic studies programme.',
+        desc: 'This postgraduate-level programme offers advanced Islamic studies for women seeking deeper scholarly development. Integrated with a postgraduate degree, it prepares graduates for leadership roles in education, community service, and Islamic scholarship.',
+        highlights: ['PG Degree + Mubashira Qualification', 'Advanced Islamic Research', 'Academic & Spiritual Excellence', 'Leadership Development'],
+      },
+      {
+        title: "Adawiyya Course", tag: "Women's Campus", number: '10',
+        img: 'public/hero/Hero1.png',
+        lead: 'A specialized course uniquely designed for advanced Islamic scholarship among women.',
+        desc: 'The Adawiyya Course is a unique one-year intensive programme designed for women who wish to deepen their Islamic knowledge and emerge as community leaders. It focuses on advanced Islamic jurisprudence, Quranic exegesis, and leadership training.',
+        highlights: ['Advanced Islamic Jurisprudence', 'Quranic Exegesis & Tafsir', 'Community Leadership Training', 'One-Year Intensive Programme'],
+      },
     ];
-    const categories = [
-      { value: 'All', label: 'All Programmes' },
-      { value: 'Academic Institutions', label: 'Academic' },
-      { value: "Women's Projects", label: "Women's" },
-    ];
-
-    const cats = JSON.stringify(categories);
-    const insts = JSON.stringify(institutions);
 
     return `
-      <div class="min-h-screen bg-white dark:bg-black">
-        <section class="premium-section pb-0">
-          <div class="premium-container pt-28 md:pt-36">
-            <div class="max-w-4xl mx-auto">
-              <div class="text-center mb-8">
-                <span class="section-label mb-4">${Components.icon('Building', 'size-3.5').outerHTML} Academic Offerings</span>
-                <h1 class="heading-xl text-balance mb-4">Programmes &amp; <span class="gradient-text">Institutions</span></h1>
-                <p class="text-lg text-gray-500 leading-relaxed max-w-2xl mx-auto">Explore the full range of programmes and institutions under the ISRA umbrella</p>
-              </div>
-              <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto mb-12">
-                <div class="text-center p-4 rounded-xl bg-gray-100 border border-gray-200/60 dark:border-gray-800/60">
-                  <div class="text-2xl font-bold font-display text-black">${institutions.length}</div>
-                  <div class="text-xs text-gray-400 dark:text-gray-500 mt-1">Total Institutions</div>
-                </div>
-                <div class="text-center p-4 rounded-xl bg-gray-100 border border-gray-200/60 dark:border-gray-800/60">
-                  <div class="text-2xl font-bold font-display text-black">${institutions.filter(i => i.category !== "Women's Projects").length}</div>
-                  <div class="text-xs text-gray-400 dark:text-gray-500 mt-1">Academic & Research</div>
-                </div>
-                <div class="text-center p-4 rounded-xl bg-gray-100 border border-gray-200/60 dark:border-gray-800/60">
-                  <div class="text-2xl font-bold font-display text-black">${institutions.filter(i => i.category === "Women's Projects").length}</div>
-                  <div class="text-xs text-gray-400 dark:text-gray-500 mt-1">Women's Initiatives</div>
-                </div>
-              </div>
-            </div>
+      <div>
+        <section class="prog-hero" style="background-image: url('public/hero/Hero1.png');">
+          <div class="prog-hero-overlay"></div>
+          <div class="container prog-hero-content">
+            <span class="hero-badge">Explore Our Offerings</span>
+            <h1 class="prog-hero-title">Our <span>Programmes</span> &amp; Campuses</h1>
+            <p class="prog-hero-sub">Comprehensive academic and spiritual development pathways rooted in tradition, embracing the future.</p>
           </div>
         </section>
 
-        <section class="premium-section pt-0">
-          <div class="premium-container">
-            <div class="max-w-6xl mx-auto">
-              <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between mb-8 p-4 rounded-2xl bg-gray-100 border border-gray-200/60 dark:border-gray-800/60">
-                <div class="relative w-full sm:w-64">
-                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">${Components.icon('Search', 'size-4').outerHTML}</span>
-                  <input type="text" placeholder="Search institutions..." id="programmes-search" class="pl-9 h-9 text-sm bg-white dark:bg-black rounded-xl w-full min-w-0 border border-gray-200 dark:border-gray-800 px-3.5 py-2 outline-none focus-visible:border-black dark:focus-visible:border-white">
-                </div>
-                <div class="flex flex-wrap gap-1.5" id="programmes-filters">
-                  ${categories.map((cat, i) => {
-                    const count = cat.value === 'All' ? institutions.length : institutions.filter(inst => inst.category === cat.value).length;
-                    const active = i === 0;
-                    return `<button class="px-4 py-2 rounded-full text-xs font-medium transition-all ${active ? 'bg-black text-white dark:bg-white dark:text-black' : 'bg-white dark:bg-black text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-800'}" data-cat="${cat.value}">${cat.label} <span class="ml-1.5 text-xs ${active ? 'text-white/60' : 'text-gray-400 dark:text-gray-500'}">${count}</span></button>`;
-                  }).join('')}
-                </div>
+        ${programmes.map((prog, i) => `
+          <section class="prog-detail-section ${i % 2 === 1 ? 'prog-alt' : ''}">
+            <div class="container prog-detail-grid ${i % 2 === 1 ? 'prog-detail-grid-reverse' : ''}">
+              <div class="prog-detail-img-wrap">
+                <img src="${prog.img}" alt="${prog.title}" class="prog-detail-img">
+                <div class="prog-number-badge">${prog.number}</div>
               </div>
-
-              <div class="flex items-center justify-between mb-6">
-                <p class="text-sm text-gray-400 dark:text-gray-500" id="programmes-count">Showing ${institutions.length} of ${institutions.length} programmes</p>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="programmes-grid">
-                ${institutions.map(inst => `
-                  <div class="card-why" data-category="${inst.category}" data-name="${inst.name.toLowerCase()}" data-type="${inst.type.toLowerCase()}" data-desc="${inst.desc.toLowerCase()}">
-                    <div class="icon-box">${Components.icon(inst.icon, 'size-4').outerHTML}</div>
-                    <h3>${inst.name}</h3>
-                    <p style="font-size:0.75rem;color:var(--emerald-500);font-weight:600;margin-bottom:0.25rem;">${inst.type} · ${inst.duration}</p>
-                    <p style="margin-bottom:0.75rem;">${inst.desc}</p>
-                    <div class="flex gap-2 mt-auto pt-2">
-                      <button class="flex-1 py-2 rounded-xl text-xs font-medium bg-[var(--navy-700)] text-white hover:bg-[var(--navy-600)] transition-colors">View Details</button>
-                      <button class="flex-1 py-2 rounded-xl text-xs font-medium border border-[var(--navy-200)] text-[var(--navy-500)] hover:border-[var(--navy-400)] hover:text-[var(--navy-700)] transition-colors">Apply Now</button>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-
-              <div class="text-center mt-16 pt-12 border-t border-gray-200">
-                <p class="text-sm text-gray-400 dark:text-gray-500 mb-4">Want to join one of our programmes?</p>
-                <a href="#/admissions" class="btn-primary text-sm">Start Your Application ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
+              <div class="prog-detail-content">
+                <span class="section-tag">${prog.tag}</span>
+                <h2>${prog.title.split(' ').slice(0, -1).join(' ')} <span>${prog.title.split(' ').pop()}</span></h2>
+                <p class="lead">${prog.lead}</p>
+                <p>${prog.desc}</p>
+                <ul class="prog-highlights">
+                  ${prog.highlights.map(h => `
+                    <li><span class="check">✓</span> ${h}</li>
+                  `).join('')}
+                </ul>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        `).join('')}
       </div>
     `;
   },
