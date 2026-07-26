@@ -28,6 +28,11 @@ const Layout = {
           <a href="#/" class="logo">
             <img src="${this.LOGO_URL}" alt="Isra Vatanappally" class="nav-brand-img">
           </a>
+          <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
           <nav class="top-menu">
             <ul class="nav-links">
               ${this.navLinks.map(l => `
@@ -37,7 +42,42 @@ const Layout = {
           </nav>
         </div>
       </header>
+      <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+      <nav class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-menu-links">
+          ${this.navLinks.map(l => `
+            <li><a href="#${l.href}" class="mobile-nav-link ${this.isActive(l.href) ? 'active' : ''}">${l.label}</a></li>
+          `).join('')}
+        </ul>
+      </nav>
     `;
+
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileOverlay = document.getElementById('mobileMenuOverlay');
+
+    function toggleMobileMenu(open) {
+      hamburger?.classList.toggle('active', open);
+      mobileMenu?.classList.toggle('open', open);
+      mobileOverlay?.classList.toggle('open', open);
+      document.body.classList.toggle('no-scroll', open);
+    }
+
+    hamburger?.addEventListener('click', () => {
+      const isOpen = hamburger.classList.contains('active');
+      toggleMobileMenu(!isOpen);
+    });
+
+    mobileOverlay?.addEventListener('click', () => toggleMobileMenu(false));
+
+    // Close mobile menu on nav link click
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(false));
+    });
+
+    // Close mobile menu on route change (via hashchange)
+    window.addEventListener('hashchange', () => toggleMobileMenu(false));
 
     // Scroll effect for header
     const header = document.getElementById('header');
