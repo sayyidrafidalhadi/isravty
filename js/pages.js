@@ -380,7 +380,7 @@ const Pages = {
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pt-10 mt-8 border-t border-[rgba(46,80,119,0.15)] text-center max-w-4xl mx-auto">
               ${[{ value: '10+', label: 'Institutions' }, { value: '450+', label: 'Students Enrolled' }, { value: '47', label: 'Faculty & Staff' }, { value: '15+', label: 'Years of Excellence' }].map(s => `
-                <div><div class="text-2xl font-bold font-display text-[var(--clr-blue-dark)]">${s.value}</div><div class="text-xs text-[var(--clr-text-muted)] font-medium uppercase tracking-wider mt-1">${s.label}</div></div>
+                <div><div class="text-3xl font-bold font-display text-black dark:text-white">${s.value}</div><div class="text-sm text-gray-700 dark:text-gray-300 font-medium uppercase tracking-wider mt-1">${s.label}</div></div>
               `).join('')}
             </div>
           </div>
@@ -395,17 +395,17 @@ const Pages = {
               ${programmes.map(p => `
                 <div class="p-5 rounded-2xl bg-white dark:bg-[var(--navy-800)] border border-[rgba(46,80,119,0.12)] hover:shadow-sm transition-all duration-500">
                   <div class="flex items-start justify-between gap-4">
-                    <div><h3 class="text-sm font-semibold text-[var(--clr-blue-dark)] dark:text-[var(--clr-white)] mb-0.5">${p.name}</h3><p class="text-xs text-[var(--clr-text-muted)]">${p.type}</p></div>
+                    <div><h3 class="text-base font-semibold text-black dark:text-white mb-0.5">${p.name}</h3><p class="text-sm text-gray-700 dark:text-gray-300">${p.type}</p></div>
                   </div>
                   <div class="flex gap-4 mt-4 pt-4 border-t border-[rgba(46,80,119,0.12)]">
-                    <div class="text-xs text-[var(--clr-text-muted)]"><span class="text-[var(--clr-blue-dark)] font-medium">${p.duration}</span> Duration</div>
-                    <div class="text-xs text-[var(--clr-text-muted)]"><span class="text-[var(--clr-blue-dark)] font-medium">${p.intake}</span> Intake</div>
+                    <div class="text-sm text-gray-700 dark:text-gray-300"><span class="text-black dark:text-white font-medium">${p.duration}</span> Duration</div>
+                    <div class="text-sm text-gray-700 dark:text-gray-300"><span class="text-black dark:text-white font-medium">${p.intake}</span> Intake</div>
                   </div>
                 </div>
               `).join('')}
             </div>
             <div class="mt-6 text-center">
-              <a href="#/programmes" class="btn-ghost text-sm">View All Programmes ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
+              <a href="#/programmes" class="btn-ghost text-base">View All Programmes ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
             </div>
           </div>
         </section>
@@ -421,12 +421,12 @@ const Pages = {
                   ${steps.map((step, i) => `
                     <div class="flex gap-5 group">
                       <div class="flex flex-col items-center">
-                        <div class="size-9 rounded-full bg-[var(--clr-bg-light)] dark:bg-[var(--navy-700)] flex items-center justify-center text-[var(--clr-blue-dark)] group-hover:bg-[var(--clr-green-accent)] group-hover:text-white transition-colors">${Components.icon(step.icon, 'size-4').outerHTML}</div>
+                        <div class="size-9 rounded-full bg-[var(--clr-bg-light)] dark:bg-[var(--navy-700)] flex items-center justify-center text-black dark:text-white group-hover:bg-[var(--clr-green-accent)] group-hover:text-white transition-colors">${Components.icon(step.icon, 'size-4').outerHTML}</div>
                         ${i < steps.length - 1 ? '<div class="w-px flex-1 bg-gradient-to-b from-[rgba(46,80,119,0.2)] to-transparent dark:from-[var(--navy-700)] min-h-[24px]"></div>' : ''}
                       </div>
                       <div class="pb-6">
-                        <h4 class="text-sm font-semibold text-[var(--clr-blue-dark)] dark:text-[var(--clr-white)] mb-1">${i + 1}. ${step.title}</h4>
-                        <p class="text-xs text-[var(--clr-text-muted)] leading-relaxed">${step.desc}</p>
+                        <h4 class="text-base font-semibold text-black dark:text-white mb-1">${i + 1}. ${step.title}</h4>
+                        <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">${step.desc}</p>
                       </div>
                     </div>
                   `).join('')}
@@ -434,20 +434,20 @@ const Pages = {
               </div>
               <div class="space-y-6">
                 <div class="p-6 md:p-7 rounded-2xl bg-[var(--clr-bg-light)] border border-[rgba(46,80,119,0.12)]">
-                  <h3 class="text-sm font-semibold text-[var(--clr-blue-dark)] mb-5 uppercase tracking-wider">Required Documents</h3>
+                  <h3 class="text-base font-semibold text-black dark:text-white mb-5 uppercase tracking-wider">Required Documents</h3>
                   <ul class="space-y-3">
                     ${requirements.map(req => `
-                      <li class="flex items-start gap-3">${Components.icon('Check', 'size-4 text-[var(--clr-green-accent)] mt-0.5 shrink-0').outerHTML}<span class="text-sm text-[var(--clr-text-main)]">${req}</span></li>
+                      <li class="flex items-start gap-3">${Components.icon('Check', 'size-4 text-[var(--clr-green-accent)] mt-0.5 shrink-0').outerHTML}<span class="text-base text-black">${req}</span></li>
                     `).join('')}
                   </ul>
                 </div>
                 <div class="p-6 md:p-7 rounded-2xl bg-white dark:bg-[var(--navy-800)] border border-[rgba(46,80,119,0.12)]">
-                  <h3 class="text-sm font-semibold text-[var(--clr-blue-dark)] mb-5 uppercase tracking-wider">Key Dates</h3>
+                  <h3 class="text-base font-semibold text-black dark:text-white mb-5 uppercase tracking-wider">Key Dates</h3>
                   <div class="space-y-3">
                     ${dates.map(d => `
                       <div class="flex items-center justify-between py-2 border-b border-[rgba(46,80,119,0.12)] last:border-0">
-                        <span class="text-sm text-[var(--clr-text-muted)]">${d.label}</span>
-                        <span class="text-sm font-medium text-[var(--clr-blue-dark)]">${d.date}</span>
+                        <span class="text-base text-gray-700 dark:text-gray-300">${d.label}</span>
+                        <span class="text-base font-medium text-black dark:text-white">${d.date}</span>
                       </div>
                     `).join('')}
                   </div>
@@ -465,11 +465,11 @@ const Pages = {
             <div class="space-y-2 max-w-3xl mx-auto">
               ${faqs.map((faq, i) => `
                 <div class="rounded-xl bg-white dark:bg-[var(--navy-800)] border border-[rgba(46,80,119,0.12)] overflow-hidden">
-                  <button class="flex items-center justify-between w-full px-5 py-4 text-left text-sm font-medium text-[var(--clr-blue-dark)] hover:bg-[var(--clr-bg-light)] dark:hover:bg-[var(--navy-700)] transition-colors" data-faq="${i}">
+                  <button class="flex items-center justify-between w-full px-5 py-4 text-left text-base font-medium text-black dark:text-white hover:bg-[var(--clr-bg-light)] dark:hover:bg-[var(--navy-700)] transition-colors" data-faq="${i}">
                     ${faq.q}
                     <span class="size-4 text-[var(--clr-text-muted)] transition-transform duration-200 faq-arrow" data-faq="${i}">${Components.icon('ChevronDown', 'size-4').outerHTML}</span>
                   </button>
-                  <div class="px-5 pb-4 text-sm text-[var(--clr-text-main)] leading-relaxed hidden" data-faq-answer="${i}">${faq.a}</div>
+                  <div class="px-5 pb-4 text-base text-black leading-relaxed hidden" data-faq-answer="${i}">${faq.a}</div>
                 </div>
               `).join('')}
             </div>
