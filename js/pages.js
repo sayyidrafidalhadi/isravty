@@ -226,6 +226,7 @@ const Pages = {
             </div>
           </section>
         `).join('')}
+        <a href="#/admissions" class="admission-badge" title="Admissions Open">Admission</a>
       </div>
     `;
   },
@@ -368,134 +369,121 @@ const Pages = {
     ];
 
     return `
-      <div class="min-h-screen bg-white dark:bg-black">
-        <section class="premium-section pb-0">
-          <div class="premium-container pt-28 md:pt-36">
-            <div class="max-w-4xl">
-              <span class="section-label mb-4">Admissions</span>
-              <h1 class="heading-xl text-balance mb-6">Begin your journey <span class="gradient-text">with ISRA</span></h1>
-              <p class="text-lg md:text-xl text-gray-500 leading-relaxed max-w-2xl text-pretty mb-8">Join a community dedicated to academic excellence, spiritual growth, and meaningful impact. We welcome students who are eager to pursue knowledge and make a difference.</p>
-              <div class="flex flex-wrap gap-3 mb-12">
-                <a href="#/admissions" class="btn-primary text-sm">Start Your Application ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
-                <a href="tel:+919946134424" class="btn-ghost text-sm">Speak with Admissions</a>
-              </div>
-              <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pt-8 border-t border-gray-200 max-w-4xl">
-                ${[{ value: '10+', label: 'Institutions' }, { value: '450+', label: 'Students Enrolled' }, { value: '47', label: 'Faculty & Staff' }, { value: '15+', label: 'Years of Excellence' }].map(s => `
-                  <div><div class="text-2xl font-bold font-display text-black">${s.value}</div><div class="text-xs text-gray-400 dark:text-gray-500 font-medium uppercase tracking-wider mt-1">${s.label}</div></div>
-                `).join('')}
-              </div>
+      <div>
+        <section class="prog-hero" style="background-image: url('public/hero/Hero3.png');">
+          <div class="prog-hero-overlay"></div>
+          <div class="container prog-hero-content">
+            <h1 class="prog-hero-title">Begin your journey <span>with ISRA</span></h1>
+            <p class="prog-hero-sub">Join a community dedicated to academic excellence, spiritual growth, and meaningful impact. We welcome students who are eager to pursue knowledge and make a difference.</p>
+            <div class="prog-hero-actions">
+              <a href="#/admissions" class="btn-primary-ref">Start Your Application</a>
+              <a href="tel:+919946134424" class="btn-outline-ref">Speak with Admissions</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pt-10 mt-8 border-t border-[rgba(46,80,119,0.15)] text-center max-w-4xl mx-auto">
+              ${[{ value: '10+', label: 'Institutions' }, { value: '450+', label: 'Students Enrolled' }, { value: '47', label: 'Faculty & Staff' }, { value: '15+', label: 'Years of Excellence' }].map(s => `
+                <div><div class="text-2xl font-bold font-display text-[var(--clr-blue-dark)]">${s.value}</div><div class="text-xs text-[var(--clr-text-muted)] font-medium uppercase tracking-wider mt-1">${s.label}</div></div>
+              `).join('')}
             </div>
           </div>
         </section>
 
-        <section class="premium-section bg-gray-100">
-          <div class="premium-container">
-            <div class="max-w-6xl mx-auto">
-              <div class="max-w-xl mb-12">
-                <span class="section-label mb-4">Programmes</span>
-                <h2 class="heading-lg text-balance mb-4">Find your path</h2>
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                ${programmes.map(p => `
-                  <div class="p-5 rounded-2xl bg-white dark:bg-black border border-gray-200/60 dark:border-gray-800/60 hover:border-black/10 dark:hover:border-white/10 hover:shadow-sm transition-all duration-500">
-                    <div class="flex items-start justify-between gap-4">
-                      <div><h3 class="text-sm font-semibold text-gray-900 dark:text-gray-200 mb-0.5">${p.name}</h3><p class="text-xs text-gray-400 dark:text-gray-500">${p.type}</p></div>
-                    </div>
-                    <div class="flex gap-4 mt-4 pt-4 border-t border-gray-200/40 dark:border-gray-800/40">
-                      <div class="text-xs text-gray-400"><span class="text-gray-900 dark:text-gray-200 font-medium">${p.duration}</span> Duration</div>
-                      <div class="text-xs text-gray-400"><span class="text-gray-900 dark:text-gray-200 font-medium">${p.intake}</span> Intake</div>
-                    </div>
+        <section class="prog-detail-section prog-alt">
+          <div class="container">
+            <div class="text-center max-w-xl mx-auto mb-12">
+              <h2 class="section-header-title">Find your <span>path</span></h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${programmes.map(p => `
+                <div class="p-5 rounded-2xl bg-white dark:bg-[var(--navy-800)] border border-[rgba(46,80,119,0.12)] hover:shadow-sm transition-all duration-500">
+                  <div class="flex items-start justify-between gap-4">
+                    <div><h3 class="text-sm font-semibold text-[var(--clr-blue-dark)] dark:text-[var(--clr-white)] mb-0.5">${p.name}</h3><p class="text-xs text-[var(--clr-text-muted)]">${p.type}</p></div>
                   </div>
-                `).join('')}
-              </div>
-              <div class="mt-6 text-center">
-                <a href="#/programmes" class="btn-ghost text-sm">View All Programmes ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
-              </div>
+                  <div class="flex gap-4 mt-4 pt-4 border-t border-[rgba(46,80,119,0.12)]">
+                    <div class="text-xs text-[var(--clr-text-muted)]"><span class="text-[var(--clr-blue-dark)] font-medium">${p.duration}</span> Duration</div>
+                    <div class="text-xs text-[var(--clr-text-muted)]"><span class="text-[var(--clr-blue-dark)] font-medium">${p.intake}</span> Intake</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <div class="mt-6 text-center">
+              <a href="#/programmes" class="btn-ghost text-sm">View All Programmes ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
             </div>
           </div>
         </section>
 
-        <section class="premium-section">
-          <div class="premium-container">
-            <div class="max-w-6xl mx-auto">
-              <div class="max-w-xl mb-12">
-                <span class="section-label mb-4">How to Apply</span>
-                <h2 class="heading-lg text-balance mb-4">Simple admission process</h2>
+        <section class="prog-detail-section">
+          <div class="container">
+            <div class="text-center max-w-xl mx-auto mb-12">
+              <h2 class="section-header-title">Simple admission <span>process</span></h2>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+              <div>
+                <div class="space-y-0">
+                  ${steps.map((step, i) => `
+                    <div class="flex gap-5 group">
+                      <div class="flex flex-col items-center">
+                        <div class="size-9 rounded-full bg-[var(--clr-bg-light)] dark:bg-[var(--navy-700)] flex items-center justify-center text-[var(--clr-blue-dark)] group-hover:bg-[var(--clr-green-accent)] group-hover:text-white transition-colors">${Components.icon(step.icon, 'size-4').outerHTML}</div>
+                        ${i < steps.length - 1 ? '<div class="w-px flex-1 bg-gradient-to-b from-[rgba(46,80,119,0.2)] to-transparent dark:from-[var(--navy-700)] min-h-[24px]"></div>' : ''}
+                      </div>
+                      <div class="pb-6">
+                        <h4 class="text-sm font-semibold text-[var(--clr-blue-dark)] dark:text-[var(--clr-white)] mb-1">${i + 1}. ${step.title}</h4>
+                        <p class="text-xs text-[var(--clr-text-muted)] leading-relaxed">${step.desc}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
               </div>
-              <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-                <div>
-                  <div class="space-y-0">
-                    ${steps.map((step, i) => `
-                      <div class="flex gap-5 group">
-                        <div class="flex flex-col items-center">
-                          <div class="size-9 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center group-hover:bg-black/10 dark:group-hover:bg-white/10 transition-colors">${Components.icon(step.icon, 'size-4').outerHTML}</div>
-                          ${i < steps.length - 1 ? '<div class="w-px flex-1 bg-gradient-to-b from-black/10 dark:from-white/10 to-transparent min-h-[24px]"></div>' : ''}
-                        </div>
-                        <div class="pb-6">
-                          <h4 class="text-sm font-semibold text-gray-900 dark:text-gray-200 mb-1">${i + 1}. ${step.title}</h4>
-                          <p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed">${step.desc}</p>
-                        </div>
+              <div class="space-y-6">
+                <div class="p-6 md:p-7 rounded-2xl bg-[var(--clr-bg-light)] border border-[rgba(46,80,119,0.12)]">
+                  <h3 class="text-sm font-semibold text-[var(--clr-blue-dark)] mb-5 uppercase tracking-wider">Required Documents</h3>
+                  <ul class="space-y-3">
+                    ${requirements.map(req => `
+                      <li class="flex items-start gap-3">${Components.icon('Check', 'size-4 text-[var(--clr-green-accent)] mt-0.5 shrink-0').outerHTML}<span class="text-sm text-[var(--clr-text-main)]">${req}</span></li>
+                    `).join('')}
+                  </ul>
+                </div>
+                <div class="p-6 md:p-7 rounded-2xl bg-white dark:bg-[var(--navy-800)] border border-[rgba(46,80,119,0.12)]">
+                  <h3 class="text-sm font-semibold text-[var(--clr-blue-dark)] mb-5 uppercase tracking-wider">Key Dates</h3>
+                  <div class="space-y-3">
+                    ${dates.map(d => `
+                      <div class="flex items-center justify-between py-2 border-b border-[rgba(46,80,119,0.12)] last:border-0">
+                        <span class="text-sm text-[var(--clr-text-muted)]">${d.label}</span>
+                        <span class="text-sm font-medium text-[var(--clr-blue-dark)]">${d.date}</span>
                       </div>
                     `).join('')}
                   </div>
                 </div>
-                <div class="space-y-6">
-                  <div class="p-6 md:p-7 rounded-2xl bg-gray-100 border border-gray-200">
-                    <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-200 mb-5 uppercase tracking-wider">Required Documents</h3>
-                    <ul class="space-y-3">
-                      ${requirements.map(req => `
-                        <li class="flex items-start gap-3">${Components.icon('Check', 'size-4 text-black mt-0.5 shrink-0').outerHTML}<span class="text-sm text-gray-500">${req}</span></li>
-                      `).join('')}
-                    </ul>
-                  </div>
-                  <div class="p-6 md:p-7 rounded-2xl bg-white dark:bg-black border border-gray-200 dark:border-gray-800">
-                    <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-200 mb-5 uppercase tracking-wider">Key Dates</h3>
-                    <div class="space-y-3">
-                      ${dates.map(d => `
-                        <div class="flex items-center justify-between py-2 border-b border-gray-200/40 dark:border-gray-800/40 last:border-0">
-                          <span class="text-sm text-gray-500">${d.label}</span>
-                          <span class="text-sm font-medium text-gray-900 dark:text-gray-200">${d.date}</span>
-                        </div>
-                      `).join('')}
-                    </div>
-                  </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="prog-detail-section prog-alt">
+          <div class="container">
+            <div class="text-center mb-12">
+              <h2 class="section-header-title">Frequently asked <span>questions</span></h2>
+            </div>
+            <div class="space-y-2 max-w-3xl mx-auto">
+              ${faqs.map((faq, i) => `
+                <div class="rounded-xl bg-white dark:bg-[var(--navy-800)] border border-[rgba(46,80,119,0.12)] overflow-hidden">
+                  <button class="flex items-center justify-between w-full px-5 py-4 text-left text-sm font-medium text-[var(--clr-blue-dark)] hover:bg-[var(--clr-bg-light)] dark:hover:bg-[var(--navy-700)] transition-colors" data-faq="${i}">
+                    ${faq.q}
+                    <span class="size-4 text-[var(--clr-text-muted)] transition-transform duration-200 faq-arrow" data-faq="${i}">${Components.icon('ChevronDown', 'size-4').outerHTML}</span>
+                  </button>
+                  <div class="px-5 pb-4 text-sm text-[var(--clr-text-main)] leading-relaxed hidden" data-faq-answer="${i}">${faq.a}</div>
                 </div>
-              </div>
+              `).join('')}
             </div>
           </div>
         </section>
 
-        <section class="premium-section bg-gray-100">
-          <div class="premium-container">
-            <div class="max-w-3xl mx-auto">
-              <div class="text-center mb-12">
-                <span class="section-label mb-4">FAQ</span>
-                <h2 class="heading-lg text-balance mb-4">Frequently asked questions</h2>
-              </div>
-              <div class="space-y-2">
-                ${faqs.map((faq, i) => `
-                  <div class="rounded-xl bg-white dark:bg-black border border-gray-200/60 dark:border-gray-800/60 overflow-hidden">
-                    <button class="flex items-center justify-between w-full px-5 py-4 text-left text-sm font-medium text-gray-900 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-black transition-colors" data-faq="${i}">
-                      ${faq.q}
-                      <span class="size-4 text-gray-400 dark:text-gray-500 transition-transform duration-200 faq-arrow" data-faq="${i}">${Components.icon('ChevronDown', 'size-4').outerHTML}</span>
-                    </button>
-                    <div class="px-5 pb-4 text-sm text-gray-500 leading-relaxed hidden" data-faq-answer="${i}">${faq.a}</div>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="premium-section bg-gradient-to-br from-black to-black dark:from-gray-900 dark:to-gray-950">
-          <div class="premium-container">
-            <div class="max-w-2xl mx-auto text-center">
-              <h2 class="heading-xl text-white text-balance mb-6">Ready to apply?</h2>
-              <p class="text-base text-white/60 leading-relaxed mb-8 max-w-md mx-auto">Take the first step towards a transformative educational experience. Our admissions team is here to guide you.</p>
-              <div class="flex flex-wrap justify-center gap-3">
-                <a href="#/admissions" class="btn-primary text-sm">Start Your Application ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
-                <a href="tel:+919946134424" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium text-white/80 hover:text-white border border-white/20 hover:border-white/40 transition-all">Call Admissions</a>
-              </div>
+        <section style="background: linear-gradient(160deg,#101d2d 0%,#1c3552 30%,#162a41 70%,#0d1a29 100%); padding: 6rem 0;">
+          <div class="container text-center">
+            <h2 style="font-family:var(--font-heading); color:var(--clr-white); font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 1.25rem;">Ready to <span style="color: var(--clr-gold);">apply?</span></h2>
+            <p class="text-base text-white/60 leading-relaxed mb-8 max-w-md mx-auto">Take the first step towards a transformative educational experience. Our admissions team is here to guide you.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <a href="#/admissions" class="btn-primary-ref">Start Your Application ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
+              <a href="tel:+919946134424" class="btn-outline-light-ref">Call Admissions</a>
             </div>
           </div>
         </section>
