@@ -45,6 +45,7 @@ function initApp() {
   });
 
   router.beforeEach((path) => {
+    document.body.dataset.route = path;
     const isAdminRoute = path.startsWith('/admin');
     const isHome = path === '/';
     const appShell = document.getElementById('app-shell');

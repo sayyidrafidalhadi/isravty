@@ -197,7 +197,7 @@ const Pages = {
 
     return `
       <div>
-        <section class="prog-hero" style="background-image: url('public/hero/Hero1.png');">
+        <section class="prog-hero" style="background-image: url('public/hero/Hero2.png');">
           <div class="prog-hero-overlay"></div>
           <div class="container prog-hero-content">
             <span class="hero-badge">Explore Our Offerings</span>

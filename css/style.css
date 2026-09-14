@@ -2139,13 +2139,27 @@ h1, h2, h3, h4, h5, h6 {
   background-position: center;
   background-attachment: fixed;
 }
+body[data-route="/programmes"] .main-header {
+  background: rgba(46, 80, 119, 0.92);
+  border: 1px solid rgba(121, 215, 190, 0.25);
+}
+body[data-route="/programmes"] .main-header.scrolled {
+  background: rgba(28, 77, 141, 0.9);
+  border: 1px solid rgba(121, 215, 190, 0.3);
+}
 .prog-hero-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at center, rgba(46,80,119,0.3) 0%, rgba(15,40,84,0.9) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--clr-bg-light) 0%,
+    var(--clr-bg-light) 55%,
+    rgba(246, 244, 240, 0.6) 72%,
+    rgba(46, 80, 119, 0.12) 100%
+  );
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
   z-index: 1;
@@ -2158,21 +2172,28 @@ h1, h2, h3, h4, h5, h6 {
 }
 .prog-hero-title {
   font-size: 3.5rem;
-  color: var(--clr-white);
+  color: var(--clr-blue-dark);
   font-family: var(--font-heading);
   font-weight: 800;
   margin-bottom: 1rem;
-  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-shadow: 0 2px 8px rgba(255, 255, 255, 0.4);
 }
 .prog-hero-title span {
   color: var(--clr-gold);
 }
+.prog-hero .hero-badge {
+  background: rgba(46, 80, 119, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--clr-blue-dark);
+  border: 1px solid rgba(46, 80, 119, 0.2);
+}
 .prog-hero-sub {
   font-size: 1.2rem;
-  color: rgba(255,255,255,0.85);
+  color: rgba(46, 80, 119, 0.85);
   max-width: 600px;
   margin: 0 auto;
-  font-weight: 300;
+  font-weight: 400;
 }
 .prog-detail-section {
   padding: 6rem 0;
