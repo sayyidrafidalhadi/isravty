@@ -2672,14 +2672,12 @@ body[data-route="/programmes"] .main-header.scrolled {
   .premium-section {
     padding: 4rem 0;
   }
-  .floating-btn span {
-    display: none;
-  }
   .floating-btn {
-    padding: 1rem;
-    border-radius: 50%;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
     bottom: 1.5rem;
     right: 1.5rem;
+    font-size: 0.95rem;
   }
   .prog-hero {
     min-height: 40vh;
@@ -2790,7 +2788,8 @@ body[data-route="/programmes"] .main-header.scrolled {
   .floating-btn {
     bottom: 1rem;
     right: 1rem;
-    padding: 0.8rem;
+    padding: 0.8rem 1.6rem;
+    font-size: 0.85rem;
   }
 }
 
