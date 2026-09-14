@@ -21,7 +21,7 @@ const Pages = {
     ];
 
     return `
-      <div class="min-h-screen bg-white dark:bg-[var(--navy-900)]">
+      <div class="min-h-screen bg-[var(--clr-bg-light)] dark:bg-[var(--navy-900)]">
         <section class="premium-section pb-0">
           <div class="premium-container pt-28 md:pt-36">
             <div class="max-w-4xl">
@@ -200,7 +200,6 @@ const Pages = {
         <section class="prog-hero" style="background-image: url('public/hero/Hero2.png');">
           <div class="prog-hero-overlay"></div>
           <div class="container prog-hero-content">
-            <span class="hero-badge">Explore Our Offerings</span>
             <h1 class="prog-hero-title">Our <span>Programmes</span> &amp; Campuses</h1>
             <p class="prog-hero-sub">Comprehensive academic and spiritual development pathways rooted in tradition, embracing the future.</p>
           </div>
@@ -513,7 +512,7 @@ const Pages = {
     };
 
     return `
-      <div class="min-h-screen bg-white dark:bg-black">
+      <div class="min-h-screen bg-[var(--clr-bg-light)] dark:bg-[var(--navy-900)]">
         <section class="premium-section">
           <div class="premium-container pt-28 md:pt-36">
             <div class="max-w-4xl mx-auto">
@@ -598,7 +597,7 @@ const Pages = {
     ];
 
     return `
-      <div class="min-h-screen bg-white dark:bg-black">
+      <div class="min-h-screen bg-[var(--clr-bg-light)] dark:bg-[var(--navy-900)]">
         <section class="premium-section">
           <div class="premium-container pt-28 md:pt-36">
             <div class="max-w-6xl mx-auto">

@@ -16,7 +16,6 @@ const Sections = {
     section.innerHTML = `
       <div class="container hero-container-ref">
         <div class="hero-content">
-          <span class="hero-badge">Welcome to Excellence</span>
           <h1 class="hero-title-ref">ISRA CAMPUS<br><span>VATANAPPALLY</span></h1>
           <p class="hero-subtitle">Creating leaders of tomorrow</p>
           <div class="hero-actions">
@@ -85,7 +84,6 @@ const Sections = {
             </div>
           </div>
           <div class="about-content">
-            <span class="section-tag">About Us</span>
             <h2>A Legacy of <span>Knowledge & Wisdom</span></h2>
             <p class="lead">Isra Vatanappally is a premier educational institution dedicated to fostering intellectual growth, moral integrity, and social responsibility.</p>
             <p>Inspired by the esteemed ideals of institutions like Jamia Madeenathunnoor, we provide an environment that balances traditional values with contemporary educational needs. Our goal is to nurture students who are not only academically proficient but also ethically grounded.</p>
@@ -95,7 +93,6 @@ const Sections = {
               <li><span class="check">✓</span> Advanced Facilities</li>
               <li><span class="check">✓</span> Focus on Moral Development</li>
             </ul>
-            <a href="#/enquiry" class="btn-primary-ref mt-4">Contact Us</a>
           </div>
         </div>
       </section>
@@ -207,7 +204,6 @@ const Sections = {
       <section class="isra-activities-section-ref" id="activities">
         <div class="container">
           <div class="section-header text-center">
-            <span class="section-tag">Life at Isra</span>
             <h2>Why <span>Isra ?</span></h2>
             <p>Beyond the classroom — vibrant events, celebrations, and experiences that define the Isra spirit.</p>
           </div>
