@@ -4,7 +4,6 @@ const Layout = {
   navLinks: [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About Us' },
-    { href: '/achievements', label: 'Achievements' },
     { href: '/programmes', label: 'Programmes' },
     { href: '/admissions', label: 'Admissions' },
     { href: '/graduates', label: 'Alumni' },
