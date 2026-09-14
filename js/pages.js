@@ -226,7 +226,7 @@ const Pages = {
             </div>
           </section>
         `).join('')}
-        <a href="#/admissions" class="admission-badge" title="Admissions Open">Admissions</a>
+        <a href="#/admissions" class="admission-badge" title="Click to Get Admission">Click to Get Admission</a>
       </div>
     `;
   },
