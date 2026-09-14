@@ -226,7 +226,7 @@ const Pages = {
             </div>
           </section>
         `).join('')}
-        <a href="#/admissions" class="admission-badge" title="Admissions Open">Admission</a>
+        <a href="#/admissions" class="admission-badge" title="Admissions Open">Admissions</a>
       </div>
     `;
   },
@@ -370,8 +370,7 @@ const Pages = {
 
     return `
       <div>
-        <section class="prog-hero" style="background-image: url('public/hero/Hero3.png');">
-          <div class="prog-hero-overlay"></div>
+        <section class="prog-hero" style="background: var(--clr-bg-light);">
           <div class="container prog-hero-content">
             <h1 class="prog-hero-title">Begin your journey <span>with ISRA</span></h1>
             <p class="prog-hero-sub">Join a community dedicated to academic excellence, spiritual growth, and meaningful impact. We welcome students who are eager to pursue knowledge and make a difference.</p>
