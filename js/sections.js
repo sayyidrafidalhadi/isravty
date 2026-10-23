@@ -143,13 +143,13 @@ const Sections = {
       'images/alumni/static/8.png', 'images/alumni/static/9.jpg'
     ];
     const dynamicLogos = [
+      ['images/alumni/dynamic/13.jpg', 'images/alumni/dynamic/14.png', 'images/alumni/dynamic/15.jpg'],
+      ['images/alumni/dynamic/16.png', 'images/alumni/dynamic/17.png', 'images/alumni/dynamic/a.png'],
+      ['images/alumni/dynamic/b.png', 'images/alumni/dynamic/c.jpg', 'images/alumni/dynamic/1.ico'],
       ['images/alumni/dynamic/1.ico', 'images/alumni/dynamic/2.png', 'images/alumni/dynamic/3.jpg'],
       ['images/alumni/dynamic/4.png', 'images/alumni/dynamic/5.jpg', 'images/alumni/dynamic/6.png'],
       ['images/alumni/dynamic/7.png', 'images/alumni/dynamic/8.jpg', 'images/alumni/dynamic/9.png'],
       ['images/alumni/dynamic/10.jpg', 'images/alumni/dynamic/11.png', 'images/alumni/dynamic/12.jpg'],
-      ['images/alumni/dynamic/13.jpg', 'images/alumni/dynamic/14.png', 'images/alumni/dynamic/15.jpg'],
-      ['images/alumni/dynamic/16.png', 'images/alumni/dynamic/17.png', 'images/alumni/dynamic/a.png'],
-      ['images/alumni/dynamic/b.png', 'images/alumni/dynamic/c.jpg', 'images/alumni/dynamic/1.ico'],
     ];
 
     return `
