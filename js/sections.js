@@ -136,20 +136,21 @@ const Sections = {
   },
 
   renderAlumni() {
+    const base = 'https://isra-website.vercel.app/images/alumni';
     const staticLogos = [
-      'images/alumni/static/1.jpg', 'images/alumni/static/10.jpg',
-      'images/alumni/static/12.png', 'images/alumni/static/2.png',
-      'images/alumni/static/3.png', 'images/alumni/static/5.jpg',
-      'images/alumni/static/8.png', 'images/alumni/static/9.jpg'
+      `${base}/static/1.jpg`, `${base}/static/2.png`,
+      `${base}/static/3.png`, `${base}/static/5.jpg`,
+      `${base}/static/8.png`, `${base}/static/9.jpg`,
+      `${base}/static/10.jpg`, `${base}/static/12.png`
     ];
     const dynamicLogos = [
-      ['images/alumni/dynamic/13.jpg', 'images/alumni/dynamic/14.png', 'images/alumni/dynamic/15.jpg'],
-      ['images/alumni/dynamic/16.png', 'images/alumni/dynamic/17.png', 'images/alumni/dynamic/a.png'],
-      ['images/alumni/dynamic/b.png', 'images/alumni/dynamic/c.jpg', 'images/alumni/dynamic/1.ico'],
-      ['images/alumni/dynamic/1.ico', 'images/alumni/dynamic/2.png', 'images/alumni/dynamic/3.jpg'],
-      ['images/alumni/dynamic/4.png', 'images/alumni/dynamic/5.jpg', 'images/alumni/dynamic/6.png'],
-      ['images/alumni/dynamic/7.png', 'images/alumni/dynamic/8.jpg', 'images/alumni/dynamic/9.png'],
-      ['images/alumni/dynamic/10.jpg', 'images/alumni/dynamic/11.png', 'images/alumni/dynamic/12.jpg'],
+      [`${base}/dynamic/1.ico`, `${base}/dynamic/2.png`, `${base}/dynamic/3.jpg`],
+      [`${base}/dynamic/4.png`, `${base}/dynamic/5.jpg`, `${base}/dynamic/6.png`],
+      [`${base}/dynamic/7.png`, `${base}/dynamic/8.jpg`, `${base}/dynamic/9.png`],
+      [`${base}/dynamic/10.jpg`, `${base}/dynamic/11.png`, `${base}/dynamic/12.jpg`],
+      [`${base}/dynamic/13.jpg`, `${base}/dynamic/14.png`, `${base}/dynamic/15.jpg`],
+      [`${base}/dynamic/16.png`, `${base}/dynamic/17.png`, `${base}/dynamic/a.png`],
+      [`${base}/dynamic/b.png`, `${base}/dynamic/c.jpg`, `${base}/dynamic/1.ico`],
     ];
 
     return `
