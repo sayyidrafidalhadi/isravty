@@ -37,13 +37,13 @@ const Sections = {
 
   renderAchievementsCarousel() {
     const slides = [
-      { img: 'images/portraits/1.webp', link: 'https://www.instagram.com/p/DQ61XfHD5kk/' },
-      { img: 'images/portraits/2.webp', link: 'https://www.instagram.com/p/DQM9nhyErfT/' },
-      { img: 'images/portraits/3.jpg', link: 'https://www.instagram.com/p/DOBr_JqEhgi/' },
-      { img: 'images/portraits/4.webp', link: 'https://www.instagram.com/p/DNQzDP2vmtu/' },
-      { img: 'images/portraits/5.webp', link: 'https://www.instagram.com/p/DNQzjHNPNDb/' },
-      { img: 'images/portraits/6.webp', link: 'https://www.instagram.com/p/DNH3zDsSlis/' },
-      { img: 'images/portraits/7.webp', link: 'https://www.instagram.com/reel/DKQ0eC0yD6t/' },
+      { img: 'images/portraits/1.webp', link: 'https://www.instagram.com/isra_vatanappally/p/DbcuA5xz5RP/?hl=en' },
+      { img: 'images/portraits/2.webp', link: 'https://www.instagram.com/isra_vatanappally/p/DZCLCxFzP_x/?hl=en' },
+      { img: 'images/portraits/3.jpg', link: 'https://www.instagram.com/isra_vty/p/DQ61XfHD5kk/?hl=en' },
+      { img: 'images/portraits/4.webp', link: 'https://www.instagram.com/isra_vatanappally/p/DZavweMTm9F/?hl=en' },
+      { img: 'images/portraits/5.webp', link: 'https://www.instagram.com/scienceorbit.isra/p/DXev19hAbNm/?hl=en' },
+      { img: 'images/portraits/6.webp', link: 'https://www.instagram.com/scienceorbit.isra/p/DXevydlAdHi/?hl=en' },
+      { img: 'images/portraits/7.webp', link: 'https://www.instagram.com/scienceorbit.isra/p/DXeFCOpASIq/?hl=en' },
       { img: 'images/portraits/8.jpg', link: 'https://www.instagram.com/p/DHFSb6BCZtY/' },
       { img: 'images/portraits/9.jpg', link: 'https://www.instagram.com/p/DHFSApQCDhZ/' },
       { img: 'images/portraits/10.webp', link: 'https://www.instagram.com/p/DGpyfZCyhAw/' },
