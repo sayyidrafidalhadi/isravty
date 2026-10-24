@@ -193,6 +193,30 @@ const Pages = {
         desc: 'The Adawiyya Course is a unique one-year intensive programme designed for women who wish to deepen their Islamic knowledge and emerge as community leaders. It focuses on advanced Islamic jurisprudence, Quranic exegesis, and leadership training.',
         highlights: ['Advanced Islamic Jurisprudence', 'Quranic Exegesis & Tafsir', 'Community Leadership Training', 'One-Year Intensive Programme'],
       },
+      {
+        title: 'ISRA Humanitarian Relief', heading: 'ISRA <span>Humanitarian Relief</span>', tag: 'Social Welfare', number: '11',
+        img: 'public/programmes/humanitarian-relief.jpeg',
+        lead: 'ISRA Humanitarian Relief is the compassionate arm of Isra Vatanappally, responding swiftly and effectively to crises and human suffering.',
+        desc: "From natural disaster response to ongoing support for vulnerable communities, ISRA Humanitarian Relief mobilizes volunteers, resources, and expertise to provide immediate aid — including food, shelter, medical assistance, and rehabilitation support. The wing operates with a deep commitment to the Islamic principle of Ihsan (excellence in doing good) and has responded to floods, pandemics, and other emergencies across Kerala and beyond.",
+        extra: ['The programme also runs regular blood donation drives, free medical camps, and welfare distribution events that serve thousands annually.'],
+        highlights: ['Natural Disaster Response & Relief', 'Medical Camps & Blood Donation Drives', 'Food & Shelter Distribution', 'Community Rehabilitation Support'],
+      },
+      {
+        title: 'ISRA Media', heading: 'ISRA <span>Media</span>', tag: 'Media &amp; Communications', number: '12',
+        img: 'public/programmes/isra-media.png',
+        lead: 'ISRA Media is the digital and creative communications wing of Isra Vatanappally, harnessing the power of modern media to educate, inspire, and connect.',
+        desc: "Equipped with professional-grade production facilities, ISRA Media produces high-quality video content, documentaries, live event broadcasts, and social media campaigns that showcase the institution's achievements, amplify educational content, and engage a global audience. The team consists of talented young professionals and students trained in videography, graphic design, content writing, and digital marketing.",
+        extra: ['From campus event coverage to compelling educational series, ISRA Media serves as the voice and visual identity of the institution in the digital landscape.'],
+        highlights: ['Professional Video & Documentary Production', 'Social Media & Digital Campaigns', 'Live Event Broadcasting', 'Student Media Training Programme'],
+      },
+      {
+        title: 'Voluntary Service Initiatives', heading: 'Voluntary <span>Service Initiatives</span>', tag: 'Community Service', number: '13',
+        img: 'public/programmes/voluntary-service.png',
+        lead: "ISRA's Voluntary Service Initiatives cultivate a spirit of selfless service among students and alumni, embedding social responsibility into the institution's DNA.",
+        desc: 'From organizing neighbourhood clean-up drives and environmental conservation projects to conducting free tutoring sessions and elderly care visits, ISRA volunteers are a force for positive change in the community. The programme instills values of empathy, teamwork, and civic duty, ensuring that every graduate carries with them a lifelong commitment to serving humanity.',
+        extra: ["Regular campaigns such as tree plantation drives, public health awareness programmes, and community development projects make ISRA's voluntary wing one of the most active and impactful student-led service bodies in the region."],
+        highlights: ['Environmental Conservation Projects', 'Community Clean-Up & Development', 'Elderly Care & Social Welfare Visits', 'Public Health Awareness Campaigns'],
+      },
     ];
 
     return `
@@ -214,9 +238,9 @@ const Pages = {
               </div>
               <div class="prog-detail-content">
                 <span class="section-tag">${prog.tag}</span>
-                <h2>${prog.title.split(' ').slice(0, -1).join(' ')} <span>${prog.title.split(' ').pop()}</span></h2>
+                <h2>${prog.heading || `${prog.title.split(' ').slice(0, -1).join(' ')} <span>${prog.title.split(' ').pop()}</span>`}</h2>
                 <p class="lead">${prog.lead}</p>
-                <p>${prog.desc}</p>
+                ${[prog.desc, ...(prog.extra || [])].map(p => `<p>${p}</p>`).join('')}
                 <ul class="prog-highlights">
                   ${prog.highlights.map(h => `
                     <li><span class="check">✓</span> ${h}</li>

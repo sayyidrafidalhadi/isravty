@@ -87,6 +87,7 @@ function initHomePageFeatures() {
   initNewsSlider();
   initStatsCounters();
   initAlumniMarquee();
+  initActivitySlideshows();
   initDonationModal();
   initEnquiryForm();
 }
@@ -289,6 +290,29 @@ function initStatsCounters() {
   if (statsSection) {
     statsObserver.observe(statsSection);
   }
+}
+
+function initActivitySlideshows() {
+  document.querySelectorAll('.activity-card-bg[data-slideshow]').forEach((bg) => {
+    const images = Array.from(bg.querySelectorAll('img'));
+    if (images.length < 2) return;
+
+    let currentIndex = 0;
+    setInterval(() => {
+      const outgoing = images[currentIndex];
+      currentIndex = (currentIndex + 1) % images.length;
+      const incoming = images[currentIndex];
+
+      outgoing.classList.remove('is-active');
+      outgoing.classList.add('is-leaving');
+      outgoing.addEventListener('animationend', () => {
+        outgoing.classList.remove('is-leaving');
+      }, { once: true });
+
+      incoming.classList.remove('is-leaving');
+      incoming.classList.add('is-active');
+    }, 4000);
+  });
 }
 
 function initAlumniMarquee() {

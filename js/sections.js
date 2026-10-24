@@ -37,6 +37,8 @@ const Sections = {
 
   renderAchievementsCarousel() {
     const slides = [
+      { img: 'public/milestones/ssf-dawa-selection.jpeg', link: 'https://www.instagram.com/isra_vatanappally/?hl=en' },
+      { img: 'public/milestones/kerala-sahityotsav.jpeg', link: 'https://www.instagram.com/isra_vatanappally/?hl=en' },
       { img: 'public/milestones/muhammed-ali.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DbcuA5xz5RP/?hl=en' },
       { img: 'public/milestones/hamid-sinan.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DZavweMTm9F/?hl=en' },
       { img: 'public/milestones/higher-secondary-winners.jpg', link: 'https://www.instagram.com/isra_vatanappally/p/DZCLCxFzP_x/?hl=en' },
@@ -201,6 +203,65 @@ const Sections = {
   },
 
   renderActivities() {
+    const activities = [
+      {
+        title: 'Brainiacs 3.0',
+        desc: 'The most awaited science fest — thrilling competitions, mind-blowing workshops, and endless opportunities to showcase talent in technology, innovation, and creativity.',
+        images: [
+          'public/activities/brainiacs-poster.jpeg',
+          'public/activities/brainx-poster.jpeg',
+          'public/activities/brainiacs-panel.jpeg',
+          'public/activities/brainiacs-expo.jpeg',
+          'public/activities/brainiacs-stage.jpeg',
+          'public/activities/brainiacs-speaker.jpeg',
+          'public/activities/brainiacs-guest.jpeg'
+        ]
+      },
+      {
+        title: "Rendezvous'26",
+        desc: 'The ultimate celebration of talent — arts, debates, sports, and cultural competitions under one grand festival.',
+        images: [
+          'public/activities/rendezvous/rendezvous-01.jpeg',
+          'public/activities/rendezvous/rendezvous-02.jpeg',
+          'public/activities/rendezvous/rendezvous-03.jpeg',
+          'public/activities/rendezvous/rendezvous-04.jpeg',
+          'public/activities/rendezvous/rendezvous-05.jpeg',
+          'public/activities/rendezvous/rendezvous-06.jpeg',
+          'public/activities/rendezvous/rendezvous-07.jpeg',
+          'public/activities/rendezvous/rendezvous-08.jpeg',
+          'public/activities/rendezvous/rendezvous-09.jpeg',
+          'public/activities/rendezvous/rendezvous-10.jpeg',
+          'public/activities/rendezvous/rendezvous-11.jpeg',
+          'public/activities/rendezvous/rendezvous-12.jpeg',
+          'public/activities/rendezvous/rendezvous-13.jpeg',
+          'public/activities/rendezvous/rendezvous-14.jpeg',
+          'public/activities/rendezvous/rendezvous-15.jpeg',
+          'public/activities/rendezvous/rendezvous-16.jpeg',
+          'public/activities/rendezvous/rendezvous-17.jpeg',
+          'public/activities/rendezvous/rendezvous-18.jpeg',
+          'public/activities/rendezvous/rendezvous-19.jpeg',
+          'public/activities/rendezvous/rendezvous-20.jpeg',
+          'public/activities/rendezvous/rendezvous-21.jpeg',
+          'public/activities/rendezvous/rendezvous-22.jpeg',
+          'public/activities/rendezvous/rendezvous-23.jpeg',
+          'public/activities/rendezvous/rendezvous-24.jpeg',
+          'public/activities/rendezvous/rendezvous-25.jpeg',
+          'public/activities/rendezvous/rendezvous-26.jpeg',
+          'public/activities/rendezvous/rendezvous-27.jpeg'
+        ]
+      },
+      {
+        title: 'Ice Break',
+        desc: "The most thrilling freshers' welcome — games, performances, and bonding moments for the new batch.",
+        images: ['public/hero/Hero3.png']
+      },
+      {
+        title: 'Vulidal Habeeb',
+        desc: 'A sacred day to honor and remember the life and teachings of Prophet Muhammad ﷺ through gatherings and remembrance.',
+        images: ['public/programmes/kulliyya-madeenathunnoor.jpg']
+      }
+    ];
+
     return `
       <section class="isra-activities-section-ref" id="activities">
         <div class="container">
@@ -209,69 +270,20 @@ const Sections = {
             <p>Beyond the classroom — vibrant events, celebrations, and experiences that define the Isra spirit.</p>
           </div>
           <div class="activities-grid">
-            <div class="activity-card activity-featured">
-              <div class="activity-card-bg">
-                <img src="public/hero/Hero1.png" alt="Brainiacs 3.0">
-              </div>
-              <div class="activity-card-overlay"></div>
-              <div class="activity-card-content">
-                <span class="activity-badge">🔬 Science Fest</span>
-                <h3>Brainiacs 3.0</h3>
-                <p>The most awaited science fest — thrilling competitions, mind-blowing workshops, and endless opportunities to showcase talent in technology, innovation, and creativity.</p>
-                <div class="activity-meta">
-                  <span class="activity-date-chip">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                      <line x1="16" y1="2" x2="16" y2="6"></line>
-                      <line x1="8" y1="2" x2="8" y2="6"></line>
-                      <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    April 28 – 30, 2026
-                  </span>
+            ${activities.map(activity => `
+              <div class="activity-card activity-featured">
+                <div class="activity-card-bg" data-slideshow>
+                  ${activity.images.map((img, index) => `
+                    <img src="${img}" alt="${activity.title}" class="activity-bg-img${index === 0 ? ' is-active' : ''}">
+                  `).join('')}
+                </div>
+                <div class="activity-card-overlay"></div>
+                <div class="activity-card-content">
+                  <h3>${activity.title}</h3>
+                  <p>${activity.desc}</p>
                 </div>
               </div>
-            </div>
-            <div class="activity-card activity-upcoming">
-              <div class="activity-upcoming-header">
-                <h3>Upcoming Events</h3>
-                <span class="activity-count">3 Events</span>
-              </div>
-              <div class="activity-upcoming-list">
-                <div class="upcoming-item">
-                  <div class="upcoming-date">
-                    <span class="upcoming-month">MAY</span>
-                    <span class="upcoming-day">29</span>
-                  </div>
-                  <div class="upcoming-info">
-                    <h4>Ice Break</h4>
-                    <p>The most thrilling freshers' welcome — games, performances, and bonding moments for the new batch.</p>
-                  </div>
-                  <div class="upcoming-icon">🎉</div>
-                </div>
-                <div class="upcoming-item">
-                  <div class="upcoming-date">
-                    <span class="upcoming-month">AUG</span>
-                    <span class="upcoming-day">14</span>
-                  </div>
-                  <div class="upcoming-info">
-                    <h4>Vulidal Habeeb</h4>
-                    <p>A sacred day to honor and remember the life and teachings of Prophet Muhammad ﷺ through gatherings and remembrance.</p>
-                  </div>
-                  <div class="upcoming-icon">🌙</div>
-                </div>
-                <div class="upcoming-item">
-                  <div class="upcoming-date">
-                    <span class="upcoming-month">SEP</span>
-                    <span class="upcoming-day">22</span>
-                  </div>
-                  <div class="upcoming-info">
-                    <h4>Rendezvous</h4>
-                    <p>The ultimate celebration of talent — arts, debates, sports, and cultural competitions under one grand festival.</p>
-                  </div>
-                  <div class="upcoming-icon">🏆</div>
-                </div>
-              </div>
-            </div>
+            `).join('')}
           </div>
           <div class="activity-highlights">
             <div class="highlight-chip"><span class="highlight-icon">📚</span><span class="highlight-text">Academic Expos</span></div>
