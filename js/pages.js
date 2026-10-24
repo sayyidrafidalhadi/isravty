@@ -125,21 +125,21 @@ const Pages = {
     const programmes = [
       {
         title: "Mazharul Qura'n Academy", tag: 'Academic Campus', number: '01',
-        img: 'public/hero/Hero1.png',
+        img: 'public/programmes/mazharul-quran.png',
         lead: 'Comprehensive Islamic studies programme blending classical scholarship with modern curriculum.',
         desc: 'Established as a premier institution, Mazharul Qura\'n Academy offers a transformative educational experience rooted in Quranic sciences and jurisprudence. Students embark on a journey that nurtures their religious, academic, and personal development under the guidance of expert scholars and qualified educators.',
         highlights: ['Complete Quranic Sciences Programme', 'Integrated Academic Curriculum', 'Expert Scholars & Qualified Teachers', 'Tajweed & Qira\'at Training'],
       },
       {
         title: 'Imam Gazzali Model Academy', tag: 'Academic Campus', number: '02',
-        img: 'public/hero/Hero2.png',
+        img: 'public/programmes/imam-gazzali.png',
         lead: 'Model academy program integrating Islamic values with modern learning and academic excellence.',
         desc: 'Named after the legendary Islamic scholar Imam Abu Hamid al-Ghazali, this academy embodies his philosophy of harmonizing sacred knowledge with worldly learning. The curriculum is thoughtfully designed to cultivate students who are intellectually sharp, morally upright, and spiritually grounded.',
         highlights: ['Values-Driven Academic Curriculum', 'Modern Science & Technology Integration', 'Character Building & Leadership Training', 'Extracurricular Development Programmes'],
       },
       {
         title: 'Kulliyya Madeenathunnoor Campus', tag: 'Higher Education Campus', number: '03',
-        img: 'public/hero/Hero3.png',
+        img: 'public/programmes/kulliyya-madeenathunnoor.jpg',
         lead: 'Advanced campus for higher Islamic studies and research, affiliated with Jamia Madeenathunnoor.',
         desc: 'ISRA Vatanappally serves as a prestigious off-campus center of Jamia Madeenathunnoor, integrating sacred Islamic values with modern academic learning. This collaboration emphasizes moral virtues alongside intellectual growth, creating a nurturing environment for students to excel.',
         highlights: ['Affiliated with Jamia Madeenathunnoor', 'Advanced Islamic Higher Studies', 'Arabic Language & Literature Mastery', 'Pathway to Post-Graduate Studies'],

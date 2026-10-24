@@ -37,10 +37,10 @@ const Sections = {
 
   renderAchievementsCarousel() {
     const slides = [
-      { img: 'images/portraits/1.webp', link: 'https://www.instagram.com/isra_vatanappally/p/DbcuA5xz5RP/?hl=en' },
-      { img: 'images/portraits/2.webp', link: 'https://www.instagram.com/isra_vatanappally/p/DZCLCxFzP_x/?hl=en' },
+      { img: 'public/milestones/muhammed-ali.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DbcuA5xz5RP/?hl=en' },
+      { img: 'public/milestones/hamid-sinan.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DZavweMTm9F/?hl=en' },
+      { img: 'public/milestones/higher-secondary-winners.jpg', link: 'https://www.instagram.com/isra_vatanappally/p/DZCLCxFzP_x/?hl=en' },
       { img: 'images/portraits/3.jpg', link: 'https://www.instagram.com/isra_vty/p/DQ61XfHD5kk/?hl=en' },
-      { img: 'images/portraits/4.webp', link: 'https://www.instagram.com/isra_vatanappally/p/DZavweMTm9F/?hl=en' },
       { img: 'images/portraits/5.webp', link: 'https://www.instagram.com/scienceorbit.isra/p/DXev19hAbNm/?hl=en' },
       { img: 'images/portraits/6.webp', link: 'https://www.instagram.com/scienceorbit.isra/p/DXevydlAdHi/?hl=en' },
       { img: 'images/portraits/7.webp', link: 'https://www.instagram.com/scienceorbit.isra/p/DXeFCOpASIq/?hl=en' },
