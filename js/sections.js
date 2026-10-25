@@ -37,18 +37,17 @@ const Sections = {
 
   renderAchievementsCarousel() {
     const slides = [
-      { img: 'public/milestones/ssf-dawa-selection.jpeg', link: 'https://www.instagram.com/p/DHFSb6BCZtY/' },
-      { img: 'public/milestones/kerala-sahityotsav.jpeg', link: 'https://www.instagram.com/p/DHFSApQCDhZ/' },
+      { img: 'public/milestones/ssf-dawa-selection.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DHFSb6BCZtY/' },
+      { img: 'public/milestones/kerala-sahityotsav.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DHFSApQCDhZ/' },
       { img: 'public/milestones/muhammed-ali.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DbcuA5xz5RP/?hl=en' },
       { img: 'public/milestones/hamid-sinan.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DZavweMTm9F/?hl=en' },
       { img: 'public/milestones/higher-secondary-winners.jpg', link: 'https://www.instagram.com/isra_vatanappally/p/DZCLCxFzP_x/?hl=en' },
-      { img: 'images/portraits/3.jpg', link: 'https://www.instagram.com/isra_vty/p/DQ61XfHD5kk/?hl=en' },
-      { img: 'images/portraits/5.webp', link: 'https://www.instagram.com/p/DGpyfZCyhAw/' },
-      { img: 'images/portraits/6.webp', link: '' },
-      { img: 'images/portraits/7.webp', link: '' },
-      { img: 'images/portraits/8.jpg', link: '' },
-      { img: 'images/portraits/9.jpg', link: '' },
-      { img: 'images/portraits/10.webp', link: '' },
+      { img: 'public/milestones/instagram-DQ61XfHD5kk.webp', link: 'https://www.instagram.com/isra_vty/p/DQ61XfHD5kk/?hl=en' },
+      { img: 'public/milestones/instagram-DGpyfZCyhAw.webp', link: 'https://www.instagram.com/isra_vatanappally/p/DGpyfZCyhAw/' },
+      { img: 'public/milestones/instagram-DQM9nhyErfT.webp', link: 'https://www.instagram.com/isra_vatanappally/p/DQM9nhyErfT/?hl=en' },
+      { img: 'public/milestones/instagram-DEU_iatv9O0.jpg', link: 'https://www.instagram.com/isra_vty/p/DEU_iatv9O0/?hl=en' },
+      { img: 'public/milestones/instagram-DNH3zDsSlis.webp', link: 'https://www.instagram.com/isra_vatanappally/p/DNH3zDsSlis/?hl=en' },
+      { img: 'public/milestones/instagram-DOBr_JqEhgi.webp', link: 'https://www.instagram.com/ayyoobi_students_union/p/DOBr_JqEhgi/?hl=en' },
     ];
 
     return `
@@ -251,12 +250,12 @@ const Sections = {
         ]
       },
       {
-        title: 'Ice Break',
+        title: 'Spiritual Gathering',
         desc: "The most thrilling freshers' welcome — games, performances, and bonding moments for the new batch.",
         images: ['public/hero/Hero3.png']
       },
       {
-        title: 'Vulidal Habeeb',
+        title: 'Delights of Rabee al-awwal',
         desc: 'A sacred day to honor and remember the life and teachings of Prophet Muhammad ﷺ through gatherings and remembrance.',
         images: ['public/programmes/kulliyya-madeenathunnoor.jpg']
       }
