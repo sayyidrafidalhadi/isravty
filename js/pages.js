@@ -211,7 +211,7 @@ const Pages = {
       },
       {
         title: 'Voluntary Service Initiatives', heading: 'Voluntary <span>Service Initiatives</span>', tag: 'Community Service', number: '13',
-        img: 'public/programmes/voluntary-service.png',
+        img: '',
         lead: "ISRA's Voluntary Service Initiatives cultivate a spirit of selfless service among students and alumni, embedding social responsibility into the institution's DNA.",
         desc: 'From organizing neighbourhood clean-up drives and environmental conservation projects to conducting free tutoring sessions and elderly care visits, ISRA volunteers are a force for positive change in the community. The programme instills values of empathy, teamwork, and civic duty, ensuring that every graduate carries with them a lifelong commitment to serving humanity.',
         extra: ["Regular campaigns such as tree plantation drives, public health awareness programmes, and community development projects make ISRA's voluntary wing one of the most active and impactful student-led service bodies in the region."],
