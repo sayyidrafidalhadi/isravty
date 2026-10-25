@@ -84,6 +84,13 @@ function initApp() {
 
   // Initialize home page features after router renders home
   setTimeout(initHomePageFeatures, 100);
+
+  // Re-initialize stats when navigating back to the home page
+  window.addEventListener('hashchange', () => {
+    if (router.getPath() === '/') {
+      setTimeout(initStatsCounters, 120);
+    }
+  });
 }
 
 function initHomePageFeatures() {
@@ -256,14 +263,19 @@ function initNewsSlider() {
 function initStatsCounters() {
   const statsSection = document.querySelector('.stats-section-ref');
   const statNumbers = document.querySelectorAll('.stat-number');
+  if (!statsSection || !statNumbers.length || statsSection.dataset.countersReady) return;
+
+  statsSection.dataset.countersReady = 'true';
   let animated = false;
 
   const animateCounters = () => {
     statNumbers.forEach((num, index) => {
       const card = num.closest('.stat-card');
+      const delay = Math.min(index * 35, 500);
+
       setTimeout(() => {
         card?.classList.add('animate-pop');
-      }, index * 100);
+      }, delay);
 
       const target = +num.getAttribute('data-target');
       const duration = 2000;
@@ -279,22 +291,26 @@ function initStatsCounters() {
           num.innerText = target.toLocaleString();
         }
       };
-      setTimeout(updateCount, index * 100 + 200);
+      setTimeout(updateCount, delay + 200);
     });
   };
+
+  if (!('IntersectionObserver' in window)) {
+    animateCounters();
+    return;
+  }
 
   const statsObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting && !animated) {
-        animateCounters();
         animated = true;
+        animateCounters();
+        statsObserver.disconnect();
       }
     });
-  }, { threshold: 0.3 });
+  }, { threshold: 0.05, rootMargin: '100px 0px' });
 
-  if (statsSection) {
-    statsObserver.observe(statsSection);
-  }
+  statsObserver.observe(statsSection);
 }
 
 function initActivitySlideshows() {
