@@ -37,18 +37,18 @@ const Sections = {
 
   renderAchievementsCarousel() {
     const slides = [
-      { img: 'public/milestones/ssf-dawa-selection.jpeg', link: 'https://www.instagram.com/isra_vatanappally/?hl=en' },
-      { img: 'public/milestones/kerala-sahityotsav.jpeg', link: 'https://www.instagram.com/isra_vatanappally/?hl=en' },
+      { img: 'public/milestones/ssf-dawa-selection.jpeg', link: 'https://www.instagram.com/p/DHFSb6BCZtY/' },
+      { img: 'public/milestones/kerala-sahityotsav.jpeg', link: 'https://www.instagram.com/p/DHFSApQCDhZ/' },
       { img: 'public/milestones/muhammed-ali.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DbcuA5xz5RP/?hl=en' },
       { img: 'public/milestones/hamid-sinan.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DZavweMTm9F/?hl=en' },
       { img: 'public/milestones/higher-secondary-winners.jpg', link: 'https://www.instagram.com/isra_vatanappally/p/DZCLCxFzP_x/?hl=en' },
       { img: 'images/portraits/3.jpg', link: 'https://www.instagram.com/isra_vty/p/DQ61XfHD5kk/?hl=en' },
-      { img: 'images/portraits/5.webp', link: 'https://www.instagram.com/scienceorbit.isra/p/DXev19hAbNm/?hl=en' },
-      { img: 'images/portraits/6.webp', link: 'https://www.instagram.com/scienceorbit.isra/p/DXevydlAdHi/?hl=en' },
-      { img: 'images/portraits/7.webp', link: 'https://www.instagram.com/scienceorbit.isra/p/DXeFCOpASIq/?hl=en' },
-      { img: 'images/portraits/8.jpg', link: 'https://www.instagram.com/p/DHFSb6BCZtY/' },
-      { img: 'images/portraits/9.jpg', link: 'https://www.instagram.com/p/DHFSApQCDhZ/' },
-      { img: 'images/portraits/10.webp', link: 'https://www.instagram.com/p/DGpyfZCyhAw/' },
+      { img: 'images/portraits/5.webp', link: 'https://www.instagram.com/p/DGpyfZCyhAw/' },
+      { img: 'images/portraits/6.webp', link: '' },
+      { img: 'images/portraits/7.webp', link: '' },
+      { img: 'images/portraits/8.jpg', link: '' },
+      { img: 'images/portraits/9.jpg', link: '' },
+      { img: 'images/portraits/10.webp', link: '' },
     ];
 
     return `
