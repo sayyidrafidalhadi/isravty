@@ -16,7 +16,7 @@ const Sections = {
     section.innerHTML = `
       <div class="container hero-container-ref">
         <div class="hero-content">
-          <h1 class="hero-title-ref">ISRA CAMPUS<br><span>VATANAPPALLY</span></h1>
+          <h1 class="hero-title-ref">ISRA <br><span>VATANAPPALLY</span></h1>
           <p class="hero-subtitle">Creating leaders of tomorrow</p>
           <div class="hero-actions">
             <a href="#/programmes" class="btn-primary-ref">Explore Programmes</a>
