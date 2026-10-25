@@ -1068,8 +1068,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 .carousel-slide-ref {
   position: absolute;
-  width: 380px;
-  height: 430px;
+  width: 320px;
+  height: 480px;
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
   opacity: 0;
   transform: scale(0.5);
@@ -1116,9 +1116,8 @@ h1, h2, h3, h4, h5, h6 {
 .achievement-img-ref {
   height: 100%;
   width: 100%;
-  background-color: var(--clr-white);
-  background-size: contain;
-  background-repeat: no-repeat;
+  background-color: var(--clr-blue-dark);
+  background-size: cover;
   background-position: center;
 }
 
@@ -2589,8 +2588,8 @@ body[data-route="/admissions"] .main-header.scrolled {
     font-size: 2rem;
   }
   .carousel-slide-ref {
-    width: 300px;
-    height: 340px;
+    width: 260px;
+    height: 390px;
   }
 }
 
@@ -2604,8 +2603,8 @@ body[data-route="/admissions"] .main-header.scrolled {
     height: 420px;
   }
   .carousel-slide-ref {
-    width: 260px;
-    height: 300px;
+    width: 220px;
+    height: 330px;
   }
   .carousel-slide-ref.prev-slide {
     transform: translateX(-95%) scale(0.7);
@@ -2717,8 +2716,8 @@ body[data-route="/admissions"] .main-header.scrolled {
     height: 360px;
   }
   .carousel-slide-ref {
-    width: 220px;
-    height: 250px;
+    width: 180px;
+    height: 270px;
   }
   .achievement-card-ref {
     border-radius: 16px;
@@ -2864,8 +2863,8 @@ body[data-route="/admissions"] .main-header.scrolled {
     height: 280px;
   }
   .carousel-slide-ref {
-    width: 160px;
-    height: 185px;
+    width: 140px;
+    height: 210px;
   }
   .static-logo {
     width: 60px;
