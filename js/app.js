@@ -23,6 +23,11 @@ function initApp() {
     router.register(path, () => Pages[page]());
   }
 
+  router.register('/apply', () => {
+    setTimeout(initAdmissionForm, 0);
+    return Pages.admissionForm();
+  });
+
   router.register('/admin/login', () => Pages.adminLogin());
 
   router.register('/admin', () => {
@@ -411,6 +416,143 @@ function initEnquiryForm() {
       submitBtn.innerText = originalBtnText;
     }
   });
+}
+
+function initAdmissionForm() {
+  const form = document.getElementById('admissionForm');
+  if (!form) return;
+
+  const genderField = form.querySelector('#adm-gender');
+  const institutionField = form.querySelector('#adm-institution');
+  const confirmField = form.querySelector('#adm-confirm');
+  const submitBtn = form.querySelector('#admSubmit');
+  const statusEl = form.querySelector('#admFormStatus');
+  const progressFill = document.getElementById('admProgressFill');
+  const progressBar = document.getElementById('admProgressBar');
+  const progressText = document.getElementById('admProgressText');
+
+  const institutionLists = {
+    Boy: [
+      "Mazharul Qura'n Academy",
+      'Imam Gazzali Model Academy',
+      'Hadiya Higher Secondary',
+      'ISRA Integrated Campus',
+    ],
+    Girl: [
+      'Khadeejathul Kubra Model Academy',
+      'Hadiya Higher Secondary',
+      "ISRA Women's College",
+    ],
+    Other: [
+      "Mazharul Qura'n Academy",
+      'Imam Gazzali Model Academy',
+      'Hadiya Higher Secondary',
+      'ISRA Integrated Campus',
+      'Khadeejathul Kubra Model Academy',
+      "ISRA Women's College",
+    ],
+  };
+
+  function populateInstitutions(gender) {
+    const options = institutionLists[gender] || [];
+    institutionField.innerHTML = '<option value="">' +
+      (options.length ? 'Select institution' : 'Select gender first') +
+      '</option>' +
+      options.map(name => '<option value="' + name + '">' + name + '</option>').join('');
+    institutionField.disabled = options.length === 0;
+  }
+
+  function isFieldValid(field) {
+    if (!field.value.trim()) return false;
+    if (field.tagName === 'SELECT') return true;
+    return field.checkValidity();
+  }
+
+  function updateProgress() {
+    const fields = Array.from(form.querySelectorAll('[data-adm-required]'));
+    const validCount = fields.filter(isFieldValid).length;
+    const percent = fields.length ? Math.round((validCount / fields.length) * 100) : 0;
+
+    progressFill.style.width = percent + '%';
+    progressText.textContent = percent + '%';
+    progressBar.setAttribute('aria-valuenow', percent);
+  }
+
+  function updateSubmitState() {
+    submitBtn.disabled = !confirmField.checked;
+  }
+
+  genderField.addEventListener('change', () => {
+    populateInstitutions(genderField.value);
+    updateProgress();
+  });
+
+  form.addEventListener('input', (e) => {
+    if (e.target.matches('[data-adm-required]')) {
+      e.target.classList.remove('is-invalid');
+      updateProgress();
+    }
+  });
+
+  form.addEventListener('change', (e) => {
+    if (e.target.matches('[data-adm-required]')) {
+      e.target.classList.remove('is-invalid');
+      updateProgress();
+    }
+  });
+
+  confirmField.addEventListener('change', updateSubmitState);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    if (!confirmField.checked) {
+      statusEl.className = 'adm-form-status error';
+      statusEl.textContent = 'Please confirm that the information provided is accurate and complete.';
+      confirmField.focus();
+      return;
+    }
+
+    const fields = Array.from(form.querySelectorAll('[data-adm-required]'));
+    const invalidFields = fields.filter(field => !isFieldValid(field));
+
+    fields.forEach(field => field.classList.toggle('is-invalid', !isFieldValid(field)));
+
+    if (invalidFields.length) {
+      invalidFields[0].focus();
+      statusEl.className = 'adm-form-status error';
+      statusEl.textContent = 'Please complete all required fields before submitting.';
+      return;
+    }
+
+    statusEl.className = 'adm-form-status';
+    statusEl.textContent = 'Submitting your application...';
+    submitBtn.disabled = true;
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    data.status = 'pending';
+
+    try {
+      if (typeof API !== 'undefined' && API.admissions) {
+        await API.admissions.create(data);
+      }
+      form.reset();
+      populateInstitutions('');
+      updateProgress();
+      updateSubmitState();
+      statusEl.className = 'adm-form-status success';
+      statusEl.textContent = 'Application submitted successfully. Our admissions team will contact you soon.';
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (error) {
+      statusEl.className = 'adm-form-status error';
+      statusEl.textContent = 'Unable to submit right now. Please try again.';
+      updateSubmitState();
+    }
+  });
+
+  populateInstitutions(genderField.value);
+  updateProgress();
+  updateSubmitState();
 }
 
 function handleGlobalClick(e) {

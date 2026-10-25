@@ -357,41 +357,6 @@ const Pages = {
   },
 
   admissions() {
-    const steps = [
-      { icon: 'ClipboardCheck', title: 'Submit Inquiry', desc: 'Reach out through our enquiry form, phone, or email to express your interest in joining ISRA.' },
-      { icon: 'FileText', title: 'Application', desc: 'Complete the application form with your academic records, personal details, and programme preferences.' },
-      { icon: 'Users', title: 'Interview & Assessment', desc: 'Attend a personal interview to discuss your academic goals, aspirations, and suitability for the programme.' },
-      { icon: 'Calendar', title: 'Confirmation', desc: 'Receive your admission letter confirming your place, programme details, and important dates.' },
-      { icon: 'GraduationCap', title: 'Enrolment', desc: 'Complete the enrolment process, pay fees, and begin your educational journey with ISRA.' },
-    ];
-    const programmes = [
-      { name: "Mazharul Qura'n Academy", type: 'Islamic Academy', duration: '4 Years', intake: '30 Students' },
-      { name: 'Imam Gazzali Model Academy', type: 'Model Academy', duration: '2 Years', intake: '25 Students' },
-      { name: 'Hadiya Higher Secondary', type: 'Higher Secondary', duration: '2 Years', intake: '60 Students' },
-      { name: "Khadeejathul Kubra Model Academy", type: "Women's Academy", duration: '3 Years', intake: '40 Students' },
-    ];
-    const requirements = [
-      'Completed application form with personal and academic details',
-      'Academic transcripts and certificates from previous institutions',
-      'Valid identification document (Aadhaar, Passport, or equivalent)',
-      'Passport-sized photographs (2 copies)',
-      'Recommendation letter from a teacher or community leader (if applicable)',
-    ];
-    const dates = [
-      { label: 'Applications Open', date: 'April 2026' },
-      { label: 'Application Deadline', date: 'June 2026' },
-      { label: 'Interviews Conducted', date: 'May – July 2026' },
-      { label: 'Enrolment Confirmation', date: 'July 2026' },
-      { label: 'Academic Year Begins', date: 'August 2026' },
-    ];
-    const faqs = [
-      { q: 'What programmes does ISRA offer?', a: 'ISRA offers a wide range of programmes including Islamic academies, model academies, higher secondary education, women\'s academies, diploma programmes, and integrated UG/PG courses with Islamic studies.' },
-      { q: 'What are the admission requirements?', a: 'Requirements include completed application form, academic transcripts, valid ID, passport photographs, and recommendation letters where applicable. Specific requirements vary by programme.' },
-      { q: 'Is financial assistance available?', a: 'ISRA provides various forms of financial support and scholarships for deserving students. Please contact our admissions office for detailed information.' },
-      { q: 'Can international students apply?', a: 'Yes, ISRA welcomes international students. Additional documentation may be required. Contact our admissions team for specific guidance.' },
-      { q: 'What is the application timeline?', a: 'Applications open in April 2026 with a deadline in June 2026. Interviews are conducted from May to July, with the academic year beginning in August 2026.' },
-    ];
-
     return `
       <div>
         <section class="prog-hero" style="background: var(--clr-bg-light);">
@@ -399,117 +364,162 @@ const Pages = {
             <h1 class="prog-hero-title">Begin your journey <span>with ISRA</span></h1>
             <p class="prog-hero-sub">Join a community dedicated to academic excellence, spiritual growth, and meaningful impact. We welcome students who are eager to pursue knowledge and make a difference.</p>
             <div class="prog-hero-actions">
-              <a href="#/admissions" class="btn-primary-ref">Start Your Application</a>
+              <a href="#/apply" class="btn-primary-ref">Start Your Application</a>
               <a href="tel:+919946134424" class="btn-outline-ref">Speak with Admissions</a>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 pt-10 mt-8 border-t border-[rgba(46,80,119,0.15)] text-center max-w-4xl mx-auto">
-              ${[{ value: '10+', label: 'Institutions' }, { value: '450+', label: 'Students Enrolled' }, { value: '47', label: 'Faculty & Staff' }, { value: '15+', label: 'Years of Excellence' }].map(s => `
-                <div><div class="text-3xl font-bold font-display text-black dark:text-white">${s.value}</div><div class="text-sm text-gray-700 dark:text-gray-300 font-medium uppercase tracking-wider mt-1">${s.label}</div></div>
-              `).join('')}
-            </div>
           </div>
         </section>
+      </div>
+    `;
+  },
 
-        <section class="prog-detail-section prog-alt">
-          <div class="container">
-            <div class="text-center max-w-xl mx-auto mb-12">
-              <h2 class="section-header-title">Find your <span>path</span></h2>
+  admissionForm() {
+    return `
+      <div class="adm-page">
+        <div class="adm-shell">
+          <header class="adm-page-header">
+            <div class="adm-header-row">
+              <a href="#/admissions" class="adm-back" aria-label="Back to admissions">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+              </a>
+              <h1 class="adm-page-title">Admission Form</h1>
+              <span class="adm-header-spacer" aria-hidden="true"></span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${programmes.map(p => `
-                <div class="p-5 rounded-2xl bg-white dark:bg-[var(--navy-800)] border border-[rgba(46,80,119,0.12)] hover:shadow-sm transition-all duration-500">
-                  <div class="flex items-start justify-between gap-4">
-                    <div><h3 class="text-base font-semibold text-black dark:text-white mb-0.5">${p.name}</h3><p class="text-sm text-gray-700 dark:text-gray-300">${p.type}</p></div>
-                  </div>
-                  <div class="flex gap-4 mt-4 pt-4 border-t border-[rgba(46,80,119,0.12)]">
-                    <div class="text-sm text-gray-700 dark:text-gray-300"><span class="text-black dark:text-white font-medium">${p.duration}</span> Duration</div>
-                    <div class="text-sm text-gray-700 dark:text-gray-300"><span class="text-black dark:text-white font-medium">${p.intake}</span> Intake</div>
-                  </div>
+            <p class="adm-page-subtitle">Please complete all fields to apply for admission</p>
+          </header>
+        </div>
+
+        <div class="adm-progress">
+          <div class="adm-shell">
+            <div class="adm-progress-head">
+              <span>Application progress</span>
+              <span id="admProgressText">0%</span>
+            </div>
+            <div class="adm-progress-track" id="admProgressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="adm-progress-fill" id="admProgressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-shell">
+          <form class="adm-form" id="admissionForm" novalidate>
+            <section class="adm-card">
+              <h2 class="adm-section-title">Student Information</h2>
+              <div class="adm-grid">
+                <div class="adm-field">
+                  <label for="adm-student-name">Student Full Name <span class="adm-req">*</span></label>
+                  <input type="text" id="adm-student-name" name="studentName" class="adm-input" placeholder="Enter full name" autocomplete="name" required data-adm-required>
                 </div>
-              `).join('')}
-            </div>
-            <div class="mt-6 text-center">
-              <a href="#/programmes" class="btn-ghost text-base">View All Programmes ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
-            </div>
-          </div>
-        </section>
-
-        <section class="prog-detail-section">
-          <div class="container">
-            <div class="text-center max-w-xl mx-auto mb-12">
-              <h2 class="section-header-title">Simple admission <span>process</span></h2>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-              <div>
-                <div class="space-y-0">
-                  ${steps.map((step, i) => `
-                    <div class="flex gap-5 group">
-                      <div class="flex flex-col items-center">
-                        <div class="size-9 rounded-full bg-[var(--clr-bg-light)] dark:bg-[var(--navy-700)] flex items-center justify-center text-black dark:text-white group-hover:bg-[var(--clr-green-accent)] group-hover:text-white transition-colors">${Components.icon(step.icon, 'size-4').outerHTML}</div>
-                        ${i < steps.length - 1 ? '<div class="w-px flex-1 bg-gradient-to-b from-[rgba(46,80,119,0.2)] to-transparent dark:from-[var(--navy-700)] min-h-[24px]"></div>' : ''}
-                      </div>
-                      <div class="pb-6">
-                        <h4 class="text-base font-semibold text-black dark:text-white mb-1">${i + 1}. ${step.title}</h4>
-                        <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">${step.desc}</p>
-                      </div>
-                    </div>
-                  `).join('')}
+                <div class="adm-field">
+                  <label for="adm-dob">Date of Birth <span class="adm-req">*</span></label>
+                  <input type="date" id="adm-dob" name="dateOfBirth" class="adm-input" required data-adm-required>
+                </div>
+                <div class="adm-field">
+                  <label for="adm-gender">Gender <span class="adm-req">*</span></label>
+                  <select id="adm-gender" name="gender" class="adm-input" required data-adm-required>
+                    <option value="">Select gender</option>
+                    <option value="Boy">Boy</option>
+                    <option value="Girl">Girl</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="adm-field">
+                  <label for="adm-place-of-birth">Place of Birth <span class="adm-req">*</span></label>
+                  <input type="text" id="adm-place-of-birth" name="placeOfBirth" class="adm-input" placeholder="City or town of birth" required data-adm-required>
+                </div>
+                <div class="adm-field">
+                  <label for="adm-state">State <span class="adm-req">*</span></label>
+                  <input type="text" id="adm-state" name="state" class="adm-input" placeholder="e.g. Kerala" autocomplete="address-level1" required data-adm-required>
+                </div>
+                <div class="adm-field">
+                  <label for="adm-mother-tongue">Mother Tongue <span class="adm-req">*</span></label>
+                  <input type="text" id="adm-mother-tongue" name="motherTongue" class="adm-input" placeholder="e.g. Malayalam" required data-adm-required>
+                </div>
+                <div class="adm-field adm-field-full">
+                  <label for="adm-address">Address <span class="adm-req">*</span></label>
+                  <textarea id="adm-address" name="address" class="adm-input" rows="3" placeholder="House name, street, village, district and PIN code" autocomplete="street-address" required data-adm-required></textarea>
+                </div>
+                <div class="adm-field">
+                  <label for="adm-previous-school">Name of Previous School <span class="adm-req">*</span></label>
+                  <input type="text" id="adm-previous-school" name="previousSchool" class="adm-input" placeholder="Previous school or institution" required data-adm-required>
+                </div>
+                <div class="adm-field">
+                  <label for="adm-grade-completed">Grade / Class Completed <span class="adm-req">*</span></label>
+                  <input type="text" id="adm-grade-completed" name="gradeCompleted" class="adm-input" placeholder="e.g. Class 10" required data-adm-required>
                 </div>
               </div>
-              <div class="space-y-6">
-                <div class="p-6 md:p-7 rounded-2xl bg-[var(--clr-bg-light)] border border-[rgba(46,80,119,0.12)]">
-                  <h3 class="text-base font-semibold text-black dark:text-white mb-5 uppercase tracking-wider">Required Documents</h3>
-                  <ul class="space-y-3">
-                    ${requirements.map(req => `
-                      <li class="flex items-start gap-3">${Components.icon('Check', 'size-4 text-[var(--clr-green-accent)] mt-0.5 shrink-0').outerHTML}<span class="text-base text-black">${req}</span></li>
-                    `).join('')}
-                  </ul>
+            </section>
+
+            <section class="adm-card">
+              <h2 class="adm-section-title">Parent / Guardian Information</h2>
+              <div class="adm-grid">
+                <div class="adm-field">
+                  <label for="adm-parent-name">Parent / Guardian Name <span class="adm-req">*</span></label>
+                  <input type="text" id="adm-parent-name" name="parentName" class="adm-input" placeholder="Enter full name" autocomplete="name" required data-adm-required>
                 </div>
-                <div class="p-6 md:p-7 rounded-2xl bg-white dark:bg-[var(--navy-800)] border border-[rgba(46,80,119,0.12)]">
-                  <h3 class="text-base font-semibold text-black dark:text-white mb-5 uppercase tracking-wider">Key Dates</h3>
-                  <div class="space-y-3">
-                    ${dates.map(d => `
-                      <div class="flex items-center justify-between py-2 border-b border-[rgba(46,80,119,0.12)] last:border-0">
-                        <span class="text-base text-gray-700 dark:text-gray-300">${d.label}</span>
-                        <span class="text-base font-medium text-black dark:text-white">${d.date}</span>
-                      </div>
-                    `).join('')}
-                  </div>
+                <div class="adm-field">
+                  <label for="adm-relationship">Relationship to Student <span class="adm-req">*</span></label>
+                  <input type="text" id="adm-relationship" name="relationship" class="adm-input" placeholder="e.g. Father, Mother, Guardian" required data-adm-required>
+                </div>
+                <div class="adm-field">
+                  <label for="adm-email">Email <span class="adm-req">*</span></label>
+                  <input type="email" id="adm-email" name="email" class="adm-input" placeholder="name@example.com" autocomplete="email" required data-adm-required>
+                </div>
+                <div class="adm-field">
+                  <label for="adm-contact">Preferred Contact Number <span class="adm-req">*</span></label>
+                  <input type="tel" id="adm-contact" name="contactNumber" class="adm-input" placeholder="+91 00000 00000" autocomplete="tel" required data-adm-required>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        <section class="prog-detail-section prog-alt">
-          <div class="container">
-            <div class="text-center mb-12">
-              <h2 class="section-header-title">Frequently asked <span>questions</span></h2>
-            </div>
-            <div class="space-y-2 max-w-3xl mx-auto">
-              ${faqs.map((faq, i) => `
-                <div class="rounded-xl bg-white dark:bg-[var(--navy-800)] border border-[rgba(46,80,119,0.12)] overflow-hidden">
-                  <button class="flex items-center justify-between w-full px-5 py-4 text-left text-base font-medium text-black dark:text-white hover:bg-[var(--clr-bg-light)] dark:hover:bg-[var(--navy-700)] transition-colors" data-faq="${i}">
-                    ${faq.q}
-                    <span class="size-4 text-[var(--clr-text-muted)] transition-transform duration-200 faq-arrow" data-faq="${i}">${Components.icon('ChevronDown', 'size-4').outerHTML}</span>
-                  </button>
-                  <div class="px-5 pb-4 text-base text-black leading-relaxed hidden" data-faq-answer="${i}">${faq.a}</div>
+            <section class="adm-card">
+              <h2 class="adm-section-title">Admission Details</h2>
+              <div class="adm-grid">
+                <div class="adm-field">
+                  <label for="adm-institution">Institution Seeking Admission <span class="adm-req">*</span></label>
+                  <select id="adm-institution" name="institution" class="adm-input" required data-adm-required disabled>
+                    <option value="">Select gender first</option>
+                  </select>
                 </div>
-              `).join('')}
-            </div>
-          </div>
-        </section>
+                <div class="adm-field">
+                  <label for="adm-grade-applied">Grade / Class Applied For <span class="adm-req">*</span></label>
+                  <select id="adm-grade-applied" name="gradeApplied" class="adm-input" required data-adm-required>
+                    <option value="">Select grade</option>
+                    <option value="Class 1">Class 1</option>
+                    <option value="Class 2">Class 2</option>
+                    <option value="Class 3">Class 3</option>
+                    <option value="Class 4">Class 4</option>
+                    <option value="Class 5">Class 5</option>
+                    <option value="Class 6">Class 6</option>
+                    <option value="Class 7">Class 7</option>
+                    <option value="Class 8">Class 8</option>
+                    <option value="Class 9">Class 9</option>
+                    <option value="Class 10">Class 10</option>
+                    <option value="Plus One (Class 11)">Plus One (Class 11)</option>
+                    <option value="Plus Two (Class 12)">Plus Two (Class 12)</option>
+                    <option value="Undergraduate">Undergraduate</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                    <option value="Diploma">Diploma</option>
+                  </select>
+                </div>
+                <div class="adm-field adm-field-full">
+                  <label for="adm-reason">Reason for Choosing Us <span class="adm-req">*</span></label>
+                  <textarea id="adm-reason" name="reason" class="adm-input" rows="5" placeholder="Tell us why you would like to join ISRA..." required data-adm-required></textarea>
+                </div>
+              </div>
+            </section>
 
-        <section style="background: linear-gradient(160deg,#101d2d 0%,#1c3552 30%,#162a41 70%,#0d1a29 100%); padding: 6rem 0;">
-          <div class="container text-center">
-            <h2 style="font-family:var(--font-heading); color:var(--clr-white); font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 1.25rem;">Ready to <span style="color: var(--clr-gold);">apply?</span></h2>
-            <p class="text-base text-white/60 leading-relaxed mb-8 max-w-md mx-auto">Take the first step towards a transformative educational experience. Our admissions team is here to guide you.</p>
-            <div class="flex flex-wrap justify-center gap-3">
-              <a href="#/admissions" class="btn-primary-ref">Start Your Application ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
-              <a href="tel:+919946134424" class="btn-outline-light-ref">Call Admissions</a>
+            <div class="adm-confirm">
+              <label class="adm-check" for="adm-confirm">
+                <input type="checkbox" id="adm-confirm">
+                <span class="adm-check-label">I confirm that all information provided is accurate and complete.</span>
+              </label>
             </div>
-          </div>
-        </section>
+
+            <button type="submit" id="admSubmit" class="adm-submit" disabled>Submit Application</button>
+            <p id="admFormStatus" class="adm-form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
       </div>
     `;
   },
