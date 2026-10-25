@@ -2923,7 +2923,7 @@ body[data-route="/apply"] .main-header.scrolled {
 /* Admission Form Page */
 .adm-page {
   min-height: 100vh;
-  background: var(--clr-bg-light);
+  background: #ffffff;
   padding: 9rem 0 6rem;
 }
 .adm-shell {
@@ -2949,9 +2949,9 @@ body[data-route="/apply"] .main-header.scrolled {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--clr-white);
-  border: 1px solid rgba(46, 80, 119, 0.12);
-  color: var(--clr-blue-dark);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #111827;
   transition: all var(--transition-fast);
 }
 .adm-back:hover {
@@ -2963,7 +2963,7 @@ body[data-route="/apply"] .main-header.scrolled {
   font-family: var(--font-heading);
   font-size: clamp(1.75rem, 4vw, 2.35rem);
   font-weight: 800;
-  color: var(--clr-blue-dark);
+  color: #0a0a0a;
   margin: 0;
 }
 .adm-header-spacer {
@@ -2971,7 +2971,7 @@ body[data-route="/apply"] .main-header.scrolled {
 }
 .adm-page-subtitle {
   margin-top: 0.55rem;
-  color: var(--clr-text-muted);
+  color: #4b5563;
   font-size: 0.95rem;
   line-height: 1.6;
 }
@@ -2981,7 +2981,7 @@ body[data-route="/apply"] .main-header.scrolled {
   z-index: 60;
   margin-bottom: 1.75rem;
   padding: 0.9rem 0 0.85rem;
-  background: rgba(246, 244, 240, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(46, 80, 119, 0.1);
@@ -2996,7 +2996,7 @@ body[data-route="/apply"] .main-header.scrolled {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--clr-text-muted);
+  color: #4b5563;
 }
 .adm-progress-head span:last-child {
   color: var(--clr-green-accent);
@@ -3021,8 +3021,8 @@ body[data-route="/apply"] .main-header.scrolled {
   gap: 1.5rem;
 }
 .adm-card {
-  background: var(--clr-white);
-  border: 1px solid rgba(46, 80, 119, 0.1);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
   border-radius: 20px;
   padding: 1.75rem;
   box-shadow: 0 10px 30px -20px rgba(10, 22, 40, 0.35);
@@ -3035,7 +3035,7 @@ body[data-route="/apply"] .main-header.scrolled {
   font-family: var(--font-heading);
   font-size: 1.35rem;
   font-weight: 800;
-  color: var(--clr-blue-dark);
+  color: #0a0a0a;
 }
 .adm-section-title::before {
   content: '';
@@ -3063,31 +3063,31 @@ body[data-route="/apply"] .main-header.scrolled {
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--clr-blue-dark);
+  color: #111827;
 }
 .adm-req {
   color: #e05252;
 }
 .adm-input {
   width: 100%;
-  background-color: #f2f2ef;
+  background-color: #f3f4f6;
   border: 1.5px solid transparent;
   border-radius: 11px;
   padding: 0.9rem 1rem;
   font-family: var(--font-sans);
   font-size: 0.95rem;
-  color: var(--clr-text-main);
+  color: #111827;
   transition: all var(--transition-fast);
 }
 .adm-input::placeholder {
-  color: #9aa4b2;
+  color: #6b7280;
 }
 .adm-input:hover {
-  background-color: #ecece8;
+  background-color: #e9ebef;
 }
 .adm-input:focus {
   outline: none;
-  background-color: var(--clr-white);
+  background-color: #ffffff;
   border-color: var(--clr-green-accent);
   box-shadow: 0 0 0 4px rgba(47, 147, 68, 0.12);
 }
@@ -3115,8 +3115,8 @@ select.adm-input {
   cursor: pointer;
 }
 .adm-confirm {
-  background: var(--clr-white);
-  border: 1px solid rgba(46, 80, 119, 0.1);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
   border-radius: 16px;
   padding: 1.15rem 1.25rem;
 }
@@ -3152,7 +3152,7 @@ select.adm-input {
   top: 3px;
   width: 6px;
   height: 11px;
-  border: solid var(--clr-white);
+  border: solid #ffffff;
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
@@ -3163,7 +3163,7 @@ select.adm-input {
 .adm-check-label {
   font-size: 0.92rem;
   line-height: 1.6;
-  color: var(--clr-text-main);
+  color: #111827;
 }
 .adm-submit {
   width: 100%;
@@ -3185,8 +3185,8 @@ select.adm-input {
   transform: translateY(-2px);
 }
 .adm-submit:disabled {
-  background: #c9d0d6;
-  color: #f4f6f8;
+  background: #d1d5db;
+  color: #4b5563;
   cursor: not-allowed;
   box-shadow: none;
 }
@@ -3202,53 +3202,6 @@ select.adm-input {
 }
 .adm-form-status.error {
   color: #d33;
-}
-
-.dark .adm-page {
-  background: var(--navy-900);
-}
-.dark .adm-back {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: var(--clr-white);
-}
-.dark .adm-page-title,
-.dark .adm-section-title,
-.dark .adm-field label {
-  color: var(--clr-white);
-}
-.dark .adm-progress {
-  background: rgba(10, 22, 40, 0.9);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-.dark .adm-card,
-.dark .adm-confirm {
-  background: var(--navy-800);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-.dark .adm-input {
-  background-color: rgba(255, 255, 255, 0.06);
-  color: #e9eef4;
-}
-.dark .adm-input:hover {
-  background-color: rgba(255, 255, 255, 0.09);
-}
-.dark .adm-input:focus {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-.dark .adm-input.is-invalid {
-  background-color: rgba(224, 82, 82, 0.12);
-}
-.dark .adm-check input {
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.35);
-}
-.dark .adm-check input:checked {
-  background: var(--clr-green-accent);
-  border-color: var(--clr-green-accent);
-}
-.dark .adm-check-label {
-  color: var(--navy-200);
 }
 
 @media (max-width: 640px) {
