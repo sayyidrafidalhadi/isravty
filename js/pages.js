@@ -1,3 +1,83 @@
+const OFFICE_BEARERS = [
+  { name: 'Dr. Muhammed Abdul Hakeem Azhari', designation: 'Chief Patron', category: 'Patrons', image: 'public/office-bearers/patrons-01-02.jpg' },
+  { name: 'Sayyid Sharafudheen Jamalullaili', designation: 'Patron', category: 'Patrons', image: 'public/office-bearers/patrons-01-03.jpg' },
+  { name: 'Bava Darimi', designation: 'Patron', category: 'Patrons', image: 'public/office-bearers/patrons-02-01.jpg' },
+  { name: 'Abdul Jabbar (Hotpack)', designation: 'Patron', category: 'Patrons', image: 'public/office-bearers/patrons-02-02.jpg' },
+  { name: 'Asif Aluva', designation: 'Patron', category: 'Patrons', image: 'public/office-bearers/patrons-02-03.jpg' },
+  { name: 'Haris Haji (Bismi)', designation: 'Patron', category: 'Patrons', image: 'public/office-bearers/patrons-02-04.jpg' },
+  { name: 'Jaleel Haji Guruvayoor', designation: 'Patron', category: 'Patrons', image: 'public/office-bearers/patrons-02-05.jpg' },
+  { name: 'Saleem Chuloor', designation: 'Patron', category: 'Patrons', image: 'public/office-bearers/patrons-02-06.jpg' },
+  { name: 'Shanavas Mangad', designation: 'Patron', category: 'Patrons', image: 'public/office-bearers/patrons-02-07.jpg' },
+  { name: 'Bava Haji', designation: 'Patron', category: 'Patrons', image: '' },
+  { name: 'Khader Jalal Enamavu', designation: 'Chairman', category: 'Chairman and President', image: 'public/office-bearers/leadership-01.jpg' },
+  { name: 'Basheer Rahmani', designation: 'President', category: 'Chairman and President', image: 'public/office-bearers/leadership-02.jpg' },
+  { name: 'Sayyid Hussein Thangal Vadannappally', designation: 'General Secretary', category: 'General Secretary', image: 'public/office-bearers/leadership-03.jpg' },
+  { name: 'Hamza Haji P. M.', designation: 'Treasurer', category: 'Treasurer and CEO', image: 'public/office-bearers/leadership-04.jpg' },
+  { name: 'Abdunnasar Kallayil', designation: 'CEO', category: 'Treasurer and CEO', image: 'public/office-bearers/leadership-05.jpg' },
+  { name: 'Abdul Majid Haji', designation: 'Vice Chairman', category: 'Vice Chairmen', image: 'public/office-bearers/office-01.jpg' },
+  { name: 'Abubacker Saqafi', designation: 'Vice Chairman', category: 'Vice Chairmen', image: '' },
+  { name: 'Haneefa Haji P. U.', designation: 'Vice President', category: 'Vice Presidents', image: 'public/office-bearers/office-03.jpg' },
+  { name: 'Kasim Thangal', designation: 'Vice President', category: 'Vice Presidents', image: 'public/office-bearers/office-04.jpg' },
+  { name: 'Ahmad Haji', designation: 'Vice President', category: 'Vice Presidents', image: '' },
+  { name: 'P. S. Muhammed Ali', designation: 'Secretary', category: 'Secretaries', image: 'public/office-bearers/office-06.jpg' },
+  { name: 'Uvais R. A.', designation: 'Secretary', category: 'Secretaries', image: 'public/office-bearers/office-07.jpg' },
+  { name: 'R. K. Muhammed Ali', designation: 'Secretary', category: 'Secretaries', image: 'public/office-bearers/office-08.jpg' },
+  { name: 'A. M. Usman', designation: 'Secretary', category: 'Secretaries', image: 'public/office-bearers/office-09.jpg' },
+  { name: 'Basheer Besto', designation: 'Secretary', category: 'Secretaries', image: 'public/office-bearers/office-10.jpg' },
+  { name: 'RK Muhammad Ali', designation: 'Admin Secretary', category: 'Admin Staffs', image: 'public/office-bearers/admin-01.jpg' },
+  { name: 'Yousuf Saqafi', designation: 'Finance Secratry', category: 'Admin Staffs', image: 'public/office-bearers/admin-02.jpg' },
+  { name: 'Muavvid Sidheeqi', designation: 'Transportation Officer', category: 'Admin Staffs', image: '' },
+  { name: 'Rafi Saquafi', designation: 'Dean', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-01.jpg' },
+  { name: 'Junaid Nurani Assaquafi', designation: 'Coordinator, Jamia Madeenathunnoor', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-02.jpg' },
+  { name: 'Abdu Rahman Sidheeqi Kamil Saquafi', designation: 'HOD, High School', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-03.jpg' },
+  { name: 'Yousuf Saquafi', designation: '', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-04.jpg' },
+  { name: 'Ubaid Noorani Assaquafi', designation: '', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-05.jpg' },
+  { name: 'Hafiz Faisal Rahmani', designation: 'HOD, Hifz', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-06.jpg' },
+  { name: 'Ajmal Saquafi', designation: '', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-07.jpg' },
+  { name: 'Ali Hyder Saquafi', designation: '', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-b-07.jpg' },
+  { name: 'Rameez Noorani Assaquafi', designation: '', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-b-08.jpg' },
+];
+
+function officeBearerPhoto(member) {
+  if (member.image) {
+    return `<div class="ob-photo"><img src="${member.image}" alt="Portrait of ${escapeHtml(member.name)}" loading="lazy"></div>`;
+  }
+  return `
+    <div class="ob-photo ob-photo-placeholder" role="img" aria-label="Photograph not available">
+      <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <circle cx="60" cy="44" r="23"></circle>
+        <path d="M16 110c4.5-25 23.5-37 44-37s39.5 12 44 37"></path>
+      </svg>
+    </div>`;
+}
+
+function officeBearerProfile(member, options = {}) {
+  const classes = ['ob-profile'];
+  if (options.featured) classes.push('ob-profile-featured');
+  if (options.pill) classes.push('ob-profile-pill');
+  return `
+    <div class="${classes.join(' ')}">
+      ${officeBearerPhoto(member)}
+      <div class="ob-identity">
+        <p class="ob-name">${escapeHtml(member.name)}</p>
+        ${member.designation ? `<p class="ob-role">${escapeHtml(member.designation)}</p>` : ''}
+      </div>
+    </div>`;
+}
+
+function officeBearerGrid(members, layout = 'auto') {
+  return `<div class="ob-grid ob-grid-${layout}">${members.map(member => officeBearerProfile(member)).join('')}</div>`;
+}
+
+function officeBearerSection(title, members, options = {}) {
+  return `
+    <section class="ob-section ${options.className || ''}">
+      <h2 class="ob-section-title">${title}</h2>
+      ${options.intro ? `<p class="ob-section-intro">${options.intro}</p>` : ''}
+      ${officeBearerGrid(members, options.layout || 'auto')}
+    </section>`;
+}
+
 const Pages = {
   home() {
     const hero = Sections.renderHero();
@@ -216,6 +296,14 @@ const Pages = {
         desc: 'From organizing neighbourhood clean-up drives and environmental conservation projects to conducting free tutoring sessions and elderly care visits, ISRA volunteers are a force for positive change in the community. The programme instills values of empathy, teamwork, and civic duty, ensuring that every graduate carries with them a lifelong commitment to serving humanity.',
         extra: ["Regular campaigns such as tree plantation drives, public health awareness programmes, and community development projects make ISRA's voluntary wing one of the most active and impactful student-led service bodies in the region."],
         highlights: ['Environmental Conservation Projects', 'Community Clean-Up & Development', 'Elderly Care & Social Welfare Visits', 'Public Health Awareness Campaigns'],
+      },
+      {
+        title: 'SYNAPTICS', heading: 'SYNAPTICS <span>Technology Initiative</span>', tag: 'Technology & Innovation', number: '14',
+        img: 'public/programmes/synaptics.jpeg',
+        lead: 'SYNAPTICS is the technology initiative of ISRA Vatanappally, nurturing technical curiosity, digital skills, and a culture of innovation among students and the wider community.',
+        desc: 'Bringing together students, mentors, and industry professionals, SYNAPTICS hosts workshops, hackathons, tech talks, and hands-on project labs across emerging fields such as artificial intelligence, robotics, programming, design, and digital media. The initiative bridges classical scholarship with modern technology, preparing learners to build purposeful solutions for society.',
+        extra: ['From beginner-friendly coding sessions to collaborative innovation challenges, SYNAPTICS gives every learner the confidence and tools to explore, experiment, and create responsibly.'],
+        highlights: ['AI, Robotics & Emerging Tech Workshops', 'Hackathons & Project-Based Learning', 'Industry Talks & Mentorship', 'Digital Skills for Community Impact'],
       },
     ];
 
@@ -526,65 +614,129 @@ const Pages = {
 
   donate() {
     const phoneNumber = '90722 02949';
-    const accountDetails = {
-      bank: 'Canara Bank', branch: 'Vatanappally',
-      name: 'ISRA Educational and Charitable Society',
-      account: '114413503888', ifsc: 'CNRB0001144',
-    };
+    const categories = [
+      {
+        title: 'FOOD',
+        intro: 'Nourish students and families with daily meals, Ramadan iftar kits, and essential grocery support.',
+        cta: 'Support Food',
+        rows: [
+          { icon: 'Heart', label: 'Daily student meals', tag: 'Daily' },
+          { icon: 'Sparkles', label: 'Ramadan iftar kits', tag: 'Seasonal' },
+          { icon: 'Users', label: 'Monthly grocery kits', tag: 'Monthly' },
+          { icon: 'HandHeart', label: 'Special food packs', tag: 'Need-based' },
+        ],
+      },
+      {
+        title: 'STUDENT SPONSOR',
+        intro: 'Open doors to education by sponsoring a student\u2019s tuition, books, hostel, and daily needs.',
+        cta: 'Sponsor a Student',
+        rows: [
+          { icon: 'GraduationCap', label: 'Full-year sponsorship', tag: 'Annual' },
+          { icon: 'BookOpen', label: 'Books & study materials', tag: 'Kit' },
+          { icon: 'School', label: 'Hostel & boarding support', tag: 'Residential' },
+          { icon: 'Award', label: 'Merit scholarships', tag: 'Merit' },
+        ],
+      },
+      {
+        title: 'Construction',
+        intro: 'Help us build classrooms, prayer spaces, and learning facilities for the next generation.',
+        cta: 'Support Construction',
+        rows: [
+          { icon: 'Building', label: 'Classroom blocks', tag: 'Phase 1' },
+          { icon: 'Landmark', label: 'Prayer hall & library', tag: 'Ongoing' },
+          { icon: 'School', label: 'Labs & learning spaces', tag: 'Planned' },
+          { icon: 'MapPin', label: 'Campus infrastructure', tag: 'Development' },
+        ],
+      },
+    ];
 
     return `
-      <div class="min-h-screen bg-[var(--clr-bg-light)] dark:bg-[var(--navy-900)]">
-        <section class="premium-section">
-          <div class="premium-container pt-28 md:pt-36">
-            <div class="max-w-4xl mx-auto">
-              <div class="text-center mb-16">
-                <span class="section-label mb-4">Support Our Cause</span>
-                <h1 class="heading-xl text-balance mb-6">Support <span class="gradient-text">ISRA</span></h1>
-                <p class="text-lg text-gray-500 leading-relaxed max-w-xl mx-auto text-pretty">Your generous contributions help us continue our educational and social welfare initiatives. Together, we can transform lives and build a better tomorrow.</p>
-              </div>
-              <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
-                <div class="lg:col-span-3">
-                  <div class="p-6 md:p-8 rounded-2xl bg-gray-100 border border-gray-200">
-                    <h2 class="heading-md mb-6">Bank Account Details</h2>
-                    <div class="space-y-5">
-                      <div class="flex items-start gap-3">${Components.icon('Landmark', 'size-4 text-black mt-0.5 shrink-0').outerHTML}<div><p class="text-xs text-gray-400 dark:text-gray-500">Bank & Branch</p><p class="text-sm font-medium text-gray-900 dark:text-gray-200">${accountDetails.bank}, ${accountDetails.branch}</p></div></div>
-                      <div class="flex items-start gap-3">${Components.icon('Building', 'size-4 text-black mt-0.5 shrink-0').outerHTML}<div><p class="text-xs text-gray-400 dark:text-gray-500">Account Name</p><p class="text-sm font-medium text-gray-900 dark:text-gray-200">${accountDetails.name}</p></div></div>
-                      ${[{ label: 'Account Number', value: accountDetails.account, icon: 'FileText' }, { label: 'IFSC Code', value: accountDetails.ifsc, icon: 'FileText' }].map(item => `
-                        <div class="flex items-start gap-3">
-                          ${Components.icon(item.icon, 'size-4 text-black mt-0.5 shrink-0').outerHTML}
-                          <div class="flex-1">
-                            <p class="text-xs text-gray-400 dark:text-gray-500">${item.label}</p>
-                            <div class="flex items-center gap-2">
-                              <p class="text-sm font-mono font-medium text-gray-900 dark:text-gray-200" id="copy-value-${item.label}">${item.value}</p>
-                              <button class="p-1 hover:bg-black/10 dark:hover:bg-white/10 rounded transition-colors copy-btn" data-copy="${item.value}" data-label="${item.label}">${Components.icon('Copy', 'size-3.5 text-black').outerHTML}</button>
-                            </div>
-                          </div>
-                        </div>
-                      `).join('')}
-                      <div class="flex items-start gap-3 pt-3 border-t border-gray-200">${Components.icon('Phone', 'size-4 text-black mt-0.5 shrink-0').outerHTML}<div><p class="text-xs text-gray-400 dark:text-gray-500">For inquiries</p><a href="tel:${phoneNumber.replace(/\s/g, '')}" class="text-sm font-semibold text-black hover:underline">${phoneNumber}</a></div></div>
-                    </div>
-                  </div>
+      <div class="donate-page">
+        <div class="donate-shell">
+          <header class="donate-banner">
+            <span class="section-label mb-4">Donate Us</span>
+            <h1>Support <span>ISRA</span></h1>
+            <p>Your contribution sustains education, nourishment, and opportunity for every student we serve. Choose a cause and become part of the change.</p>
+          </header>
+
+          <div class="donate-cards">
+            ${categories.map(category => `
+              <article class="donate-card">
+                <div class="donate-card-head">
+                  <h2>${category.title}</h2>
+                  <p>${category.intro}</p>
                 </div>
-                <div class="lg:col-span-2">
-                  <div class="p-6 md:p-8 rounded-2xl bg-gradient-to-br from-black to-black dark:from-gray-900 dark:to-gray-950 text-white h-full flex flex-col">
-                    ${Components.icon('HandHeart', 'size-8 text-white mb-4').outerHTML}
-                    <h3 class="text-lg font-semibold font-display mb-2">Your Impact</h3>
-                    <p class="text-sm text-white/60 leading-relaxed mb-6">Your contributions help us run educational programmes, provide food kits, support medical needs, and sustain community welfare initiatives.</p>
-                    <div class="space-y-3 mt-auto">
-                      <div class="bg-white/5 rounded-xl p-4"><p class="text-2xl font-bold font-display text-white">1400+</p><p class="text-xs text-white/50">Employment Generated</p></div>
-                      <div class="bg-white/5 rounded-xl p-4"><p class="text-2xl font-bold font-display text-white">13000+</p><p class="text-xs text-white/50">Food Kits Distributed</p></div>
-                      <div class="bg-white/5 rounded-xl p-4"><p class="text-2xl font-bold font-display text-white">8000+</p><p class="text-xs text-white/50">Ramadan Support Kits</p></div>
+                <div class="donate-rows">
+                  ${category.rows.map(row => `
+                    <div class="donate-row">
+                      <span class="donate-row-label">
+                        <span class="donate-row-icon">${Components.icon(row.icon, 'size-4').outerHTML}</span>
+                        <span>${row.label}</span>
+                      </span>
+                      <span class="donate-row-tag">${row.tag}</span>
                     </div>
-                  </div>
+                  `).join('')}
                 </div>
-              </div>
-              <div class="text-center mt-12 pt-8 border-t border-gray-200">
-                <p class="text-sm text-gray-400 dark:text-gray-500 mb-4">Bank transfer or UPI accepted. Contact us for any assistance.</p>
-                <a href="#/" class="btn-ghost text-sm">Back to Home ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
-              </div>
-            </div>
+                <div class="donate-card-footer">
+                  <a href="#/enquiry" class="donate-card-link">${category.cta} ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
+                </div>
+              </article>
+            `).join('')}
           </div>
-        </section>
+
+          <section class="donate-family">
+            <div class="donate-family-glow" aria-hidden="true"></div>
+            <h2 class="donate-family-heading"><span>Join</span><span>Badr Family</span></h2>
+            <div class="donate-family-body">
+              <p>Become part of a community that gives with intention, grows together, and uplifts one another. For bank transfer or UPI assistance, reach us at <a href="tel:+91${phoneNumber.replace(/\s/g, '')}">${phoneNumber}</a>.</p>
+              <a href="#/enquiry" class="donate-family-cta">Join the Family ${Components.icon('ArrowRight', 'size-4').outerHTML}</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    `;
+  },
+
+  officeBearers() {
+    const byCategory = (category) => OFFICE_BEARERS.filter(member => member.category === category);
+    const patrons = byCategory('Patrons');
+    const highlightedPatrons = patrons.slice(0, 2);
+    const remainingPatrons = patrons.slice(2);
+
+    return `
+      <div class="ob-page">
+        <div class="ob-shell">
+          <header class="ob-hero">
+            <span class="section-label">Leadership</span>
+            <h1 class="ob-title">Office Bearers</h1>
+            <p class="ob-subtitle">The patrons, office bearers, administrators, and campus leaders who guide ISRA\u2019s mission with vision, service, and integrity.</p>
+          </header>
+
+          <section class="ob-section ob-patrons-section">
+            <div class="ob-inspiration">
+              <div class="ob-inspiration-photo">
+                <img src="public/office-bearers/patrons-01-01.jpg" alt="Our source of inspiration" loading="lazy">
+              </div>
+              <p class="ob-inspiration-text" lang="ml">\u0d1e\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d1f\u0d46 \u0d2a\u0d4d\u0d30\u0d1a\u0d4b\u0d26\u0d28\u0d24\u0d4d\u0d24\u0d3f\u0d28\u0d4d\u0d31\u0d46\u0d2f\u0d41\u0d02 \u0d06\u0d36\u0d4d\u0d30\u0d2f\u0d24\u0d4d\u0d24\u0d3f\u0d28\u0d4d\u0d31\u0d46\u0d2f\u0d41\u0d02 \u0d15\u0d47\u0d30\u0d33 \u0d15\u0d47\u0d28\u0d4d\u0d26\u0d4d\u0d30</p>
+            </div>
+            <h2 class="ob-section-title">Patrons</h2>
+            <div class="ob-patron-highlights">
+              ${highlightedPatrons.map((member, index) => officeBearerProfile(member, { pill: true, featured: index === 0 })).join('')}
+            </div>
+            <div class="ob-patron-rest">
+              ${officeBearerGrid(remainingPatrons, 'three')}
+            </div>
+          </section>
+
+          ${officeBearerSection('Chairman and President', byCategory('Chairman and President'), { layout: 'two' })}
+          ${officeBearerSection('General Secretary', byCategory('General Secretary'), { layout: 'one' })}
+          ${officeBearerSection('Treasurer and CEO', byCategory('Treasurer and CEO'), { layout: 'two' })}
+          ${officeBearerSection('Vice Chairmen', byCategory('Vice Chairmen'), { layout: 'two' })}
+          ${officeBearerSection('Vice Presidents', byCategory('Vice Presidents'), { layout: 'three' })}
+          ${officeBearerSection('Secretaries', byCategory('Secretaries'), { layout: 'three' })}
+          ${officeBearerSection('Admin Staffs', byCategory('Admin Staffs'), { layout: 'three' })}
+          ${officeBearerSection('ISRA Main Campus', byCategory('ISRA Main Campus'), { layout: 'three' })}
+        </div>
       </div>
     `;
   },

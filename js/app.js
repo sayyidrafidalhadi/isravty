@@ -5,6 +5,7 @@ function initApp() {
   const publicRoutes = {
     '/': 'home',
     '/about': 'about',
+    '/office-bearers': 'officeBearers',
     '/programmes': 'programmes',
     '/events': 'events',
     '/news': 'news',
