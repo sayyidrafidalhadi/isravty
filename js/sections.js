@@ -35,6 +35,14 @@ const Sections = {
     return section;
   },
 
+  renderGeneralSecretaryCta() {
+    return `
+      <div class="home-gs-cta">
+        <a href="#/general-secretary" class="btn-primary-ref">Know our General Secretary</a>
+      </div>
+    `;
+  },
+
   renderAchievementsCarousel() {
     const slides = [
       { img: 'public/milestones/ssf-dawa-selection.jpeg', link: 'https://www.instagram.com/isra_vatanappally/p/DHFSb6BCZtY/' },

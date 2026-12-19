@@ -11,7 +11,7 @@ const OFFICE_BEARERS = [
   { name: 'Bava Haji', designation: 'Patron', category: 'Patrons', image: '' },
   { name: 'Khader Jalal Enamavu', designation: 'Chairman', category: 'Chairman and President', image: 'public/office-bearers/leadership-01.jpg' },
   { name: 'Basheer Rahmani', designation: 'President', category: 'Chairman and President', image: 'public/office-bearers/leadership-02.jpg' },
-  { name: 'Sayyid Hussein Thangal Vadannappally', designation: 'General Secretary', category: 'General Secretary', image: 'public/office-bearers/leadership-03.jpg' },
+  { name: 'Sayyid Hussein Thangal Vadannappally', designation: 'General Secretary', category: 'General Secretary', image: 'public/office-bearers/hussain-thangal.jpeg' },
   { name: 'Hamza Haji P. M.', designation: 'Treasurer', category: 'Treasurer and CEO', image: 'public/office-bearers/leadership-04.jpg' },
   { name: 'Abdunnasar Kallayil', designation: 'CEO', category: 'Treasurer and CEO', image: 'public/office-bearers/leadership-05.jpg' },
   { name: 'Abdul Majid Haji', designation: 'Vice Chairman', category: 'Vice Chairmen', image: 'public/office-bearers/office-01.jpg' },
@@ -26,16 +26,16 @@ const OFFICE_BEARERS = [
   { name: 'Basheer Besto', designation: 'Secretary', category: 'Secretaries', image: 'public/office-bearers/office-10.jpg' },
   { name: 'RK Muhammad Ali', designation: 'Admin Secretary', category: 'Admin Staffs', image: 'public/office-bearers/admin-01.jpg' },
   { name: 'Yousuf Saqafi', designation: 'Finance Secratry', category: 'Admin Staffs', image: 'public/office-bearers/admin-02.jpg' },
-  { name: 'Muavvid Sidheeqi', designation: 'Transportation Officer', category: 'Admin Staffs', image: '' },
+  { name: 'Sayyid Muneeb Mueeni', designation: 'Transportation Officer', category: 'Admin Staffs', image: '' },
   { name: 'Rafi Saquafi', designation: 'Dean', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-01.jpg' },
   { name: 'Junaid Nurani Assaquafi', designation: 'Coordinator, Jamia Madeenathunnoor', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-02.jpg' },
   { name: 'Abdu Rahman Sidheeqi Kamil Saquafi', designation: 'HOD, High School', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-03.jpg' },
   { name: 'Yousuf Saquafi', designation: '', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-04.jpg' },
   { name: 'Ubaid Noorani Assaquafi', designation: '', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-05.jpg' },
   { name: 'Hafiz Faisal Rahmani', designation: 'HOD, Hifz', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-06.jpg' },
-  { name: 'Ajmal Saquafi', designation: '', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-a-07.jpg' },
+  { name: 'Fathihi', designation: '', category: 'ISRA Main Campus', image: '' },
   { name: 'Ali Hyder Saquafi', designation: '', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-b-07.jpg' },
-  { name: 'Rameez Noorani Assaquafi', designation: '', category: 'ISRA Main Campus', image: 'public/office-bearers/campus-b-08.jpg' },
+  { name: 'Anas Ahsani', designation: '', category: 'ISRA Main Campus', image: '' },
 ];
 
 function officeBearerPhoto(member) {
@@ -82,7 +82,7 @@ const Pages = {
   home() {
     const hero = Sections.renderHero();
     const heroHtml = hero.outerHTML;
-    return heroHtml + Sections.renderAchievementsCarousel() + Sections.renderAbout() + Sections.renderStats() + Sections.renderAlumni() + Sections.renderProgramsBanner() + Sections.renderActivities() + Sections.renderNews() + Sections.renderDonate() + Sections.renderEnquiry() + Sections.renderDonationModal() + Sections.renderFloatingBtn();
+    return heroHtml + Sections.renderGeneralSecretaryCta() + Sections.renderAchievementsCarousel() + Sections.renderAbout() + Sections.renderStats() + Sections.renderAlumni() + Sections.renderProgramsBanner() + Sections.renderActivities() + Sections.renderNews() + Sections.renderDonate() + Sections.renderEnquiry() + Sections.renderDonationModal() + Sections.renderFloatingBtn();
   },
 
   about() {
@@ -126,9 +126,11 @@ const Pages = {
                     <p class="text-base text-gray-500 leading-relaxed italic">Our Vision 2050 aims at establishing ISRA as a globally recognized center of educational excellence while remaining deeply rooted in our Islamic values and cultural heritage. I invite you to join us in this noble mission of shaping generations and transforming lives.&rdquo;</p>
                   </div>
                   <div class="flex items-center gap-4 mt-8 pt-6 border-t border-gray-200">
-                    <div class="size-12 rounded-full bg-gradient-to-br from-black to-black dark:from-gray-900 dark:to-gray-950 flex items-center justify-center text-white dark:text-black font-bold font-display text-lg">SH</div>
+                    <div class="size-12 rounded-full overflow-hidden bg-gray-200 shrink-0">
+                      <img src="public/office-bearers/hussain-thangal.jpeg" alt="Sayyid Hussein Thangal Vadannappally" class="w-full h-full object-cover">
+                    </div>
                     <div>
-                      <p class="text-sm font-semibold text-gray-900 dark:text-gray-200">Sayyid Hussain Al Aidaroos</p>
+                      <p class="text-sm font-semibold text-gray-900 dark:text-gray-200">Sayyid Hussein Thangal Vadannappally</p>
                       <p class="text-xs text-gray-400 dark:text-gray-500">General Secretary, ISRA</p>
                     </div>
                   </div>
@@ -735,7 +737,66 @@ const Pages = {
           ${officeBearerSection('Vice Presidents', byCategory('Vice Presidents'), { layout: 'three' })}
           ${officeBearerSection('Secretaries', byCategory('Secretaries'), { layout: 'three' })}
           ${officeBearerSection('Admin Staffs', byCategory('Admin Staffs'), { layout: 'three' })}
+          <div class="ob-cta-wrap">
+            <a href="#/faculties" class="ob-cta-btn">View Faculties</a>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  faculties() {
+    const byCategory = (category) => OFFICE_BEARERS.filter(member => member.category === category);
+
+    return `
+      <div class="ob-page">
+        <div class="ob-shell">
+          <header class="ob-hero">
+            <span class="section-label">Our Team</span>
+            <h1 class="ob-title">Faculties</h1>
+            <p class="ob-subtitle">Meet the faculty members and campus leaders of ISRA Main Campus.</p>
+          </header>
           ${officeBearerSection('ISRA Main Campus', byCategory('ISRA Main Campus'), { layout: 'three' })}
+          <div class="ob-cta-wrap">
+            <a href="#/office-bearers" class="ob-cta-btn ob-cta-btn-outline">Back to Office Bearers</a>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  generalSecretary() {
+    return `
+      <div class="ob-page gs-page">
+        <div class="ob-shell">
+          <header class="ob-hero">
+            <span class="section-label">Leadership</span>
+            <h1 class="ob-title">General Secretary</h1>
+            <p class="ob-subtitle">Biography of the General Secretary of ISRA Vatanappally.</p>
+          </header>
+          <section class="gs-profile">
+            <div class="gs-photo">
+              <img src="public/office-bearers/hussain-thangal.jpeg" alt="Sayyid Hussein Thangal Vadannappally" loading="lazy">
+            </div>
+            <div class="gs-profile-body">
+              <h2 class="gs-name">Sayyid Hussein Thangal Vadannappally</h2>
+              <p class="gs-role">General Secretary, ISRA Vatanappally</p>
+              <p>Sayyid Hussein Thangal Vadannappally is a respected Islamic scholar, educator, and community leader who serves as the General Secretary of ISRA (Islamic Service and Research Association), Vatanappally. He has been a guiding force behind the institution's growth into a multi-institutional educational and charitable organization.</p>
+              <p>Under his leadership, ISRA has expanded its educational mission from foundational Islamic studies to advanced scholarship, while building programmes that integrate classical Islamic knowledge with contemporary learning. He is committed to nurturing students who are intellectually capable, spiritually grounded, and socially responsible.</p>
+              <p>His vision extends beyond the classroom to humanitarian relief, community welfare, and initiatives that support the vulnerable. Through his guidance, ISRA continues to work towards Vision 2050 — establishing itself as a globally recognized center of educational excellence rooted in Islamic values and cultural heritage.</p>
+            </div>
+          </section>
+          <section class="gs-message">
+            <span class="section-label">Message</span>
+            <h2>From the General Secretary</h2>
+            <blockquote>
+              <p>&ldquo;It gives me great pleasure to present this institution to you. ISRA has grown from a humble beginning into a vibrant educational and humanitarian movement. Our journey has been one of faith, dedication, and tireless service to humanity. Every student who passes through our institutions carries with them not just knowledge, but a deep sense of responsibility towards society.&rdquo;</p>
+              <p>&ldquo;Our Vision 2050 aims at establishing ISRA as a globally recognized center of educational excellence while remaining deeply rooted in our Islamic values and cultural heritage. I invite you to join us in this noble mission of shaping generations and transforming lives.&rdquo;</p>
+            </blockquote>
+          </section>
+          <div class="ob-cta-wrap">
+            <a href="#/office-bearers" class="ob-cta-btn ob-cta-btn-outline">Back to Office Bearers</a>
+          </div>
         </div>
       </div>
     `;

@@ -6,6 +6,8 @@ function initApp() {
     '/': 'home',
     '/about': 'about',
     '/office-bearers': 'officeBearers',
+    '/faculties': 'faculties',
+    '/general-secretary': 'generalSecretary',
     '/programmes': 'programmes',
     '/events': 'events',
     '/news': 'news',
