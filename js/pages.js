@@ -510,7 +510,6 @@ const Pages = {
                     <option value="">Select gender</option>
                     <option value="Boy">Boy</option>
                     <option value="Girl">Girl</option>
-                    <option value="Other">Other</option>
                   </select>
                 </div>
                 <div class="adm-field">

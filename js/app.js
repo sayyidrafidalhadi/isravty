@@ -454,21 +454,20 @@ function initAdmissionForm() {
     Boy: [
       "Mazharul Qura'n Academy",
       'Imam Gazzali Model Academy',
-      'Hadiya Higher Secondary',
-      'ISRA Integrated Campus',
+      'Kulliyya Madeenathunnoor Campus',
     ],
     Girl: [
-      'Khadeejathul Kubra Model Academy',
-      'Hadiya Higher Secondary',
-      "ISRA Women's College",
-    ],
-    Other: [
-      "Mazharul Qura'n Academy",
-      'Imam Gazzali Model Academy',
-      'Hadiya Higher Secondary',
-      'ISRA Integrated Campus',
-      'Khadeejathul Kubra Model Academy',
-      "ISRA Women's College",
+      'Thanzeelul Quran Hifz College',
+      'Khadeejathul Kubra Model Academy for Women',
+      'Hadiya Higher Secondary Campus',
+      'Hadiya Diploma Campus',
+      'Alima Course with UG',
+      'Mubashira Course with PG',
+      'Adawiyya Course',
+      'ISRA Humanitarian Relief',
+      'ISRA Media',
+      'Voluntary Service Initiatives',
+      'SYNAPTICS',
     ],
   };
 
