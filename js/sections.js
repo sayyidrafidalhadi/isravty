@@ -291,12 +291,26 @@ const Sections = {
       {
         title: 'Spiritual Gathering',
         desc: "The most thrilling freshers' welcome — games, performances, and bonding moments for the new batch.",
-        images: ['public/hero/Hero3.png']
+        images: [
+          'public/activities/spiritual-gathering/spiritual-gathering-01.jpeg',
+          'public/activities/spiritual-gathering/spiritual-gathering-02.jpeg',
+          'public/activities/spiritual-gathering/spiritual-gathering-03.jpeg',
+          'public/activities/spiritual-gathering/spiritual-gathering-04.jpeg',
+          'public/activities/spiritual-gathering/spiritual-gathering-05.jpeg',
+          'public/activities/spiritual-gathering/spiritual-gathering-06.jpeg',
+          'public/activities/spiritual-gathering/spiritual-gathering-07.jpeg'
+        ]
       },
       {
         title: 'Delights of Rabee al-awwal',
         desc: 'A sacred day to honor and remember the life and teachings of Prophet Muhammad ﷺ through gatherings and remembrance.',
-        images: ['public/programmes/kulliyya-madeenathunnoor.jpg']
+        images: [
+          'public/activities/rabee-al-awwal/rabee-al-awwal-01.jpeg',
+          'public/activities/rabee-al-awwal/rabee-al-awwal-02.jpeg',
+          'public/activities/rabee-al-awwal/rabee-al-awwal-03.jpeg',
+          'public/activities/rabee-al-awwal/rabee-al-awwal-04.jpeg',
+          'public/activities/rabee-al-awwal/rabee-al-awwal-05.jpeg'
+        ]
       }
     ];
 
