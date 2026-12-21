@@ -288,7 +288,8 @@ const Pages = {
       },
       {
         title: 'SYNAPTICS', heading: 'SYNAPTICS <span>Technology Initiative</span>', tag: 'Technology & Innovation', number: '13',
-        img: 'public/programmes/synaptics.jpeg',
+        img: 'public/programmes/synaptics-logo.png',
+        imgFit: 'contain',
         lead: 'SYNAPTICS is the technology initiative of ISRA Vatanappally, nurturing technical curiosity, digital skills, and a culture of innovation among students and the wider community.',
         desc: 'Bringing together students, mentors, and industry professionals, SYNAPTICS hosts workshops, hackathons, tech talks, and hands-on project labs across emerging fields such as artificial intelligence, robotics, programming, design, and digital media. The initiative bridges classical scholarship with modern technology, preparing learners to build purposeful solutions for society.',
         extra: ['From beginner-friendly coding sessions to collaborative innovation challenges, SYNAPTICS gives every learner the confidence and tools to explore, experiment, and create responsibly.'],
@@ -310,7 +311,7 @@ const Pages = {
           <section class="prog-detail-section ${i % 2 === 1 ? 'prog-alt' : ''}">
             <div class="container prog-detail-grid ${i % 2 === 1 ? 'prog-detail-grid-reverse' : ''}">
               <div class="prog-detail-img-wrap">
-                <img src="${prog.img}" alt="${prog.title}" class="prog-detail-img">
+                <img src="${prog.img}" alt="${prog.title}" class="prog-detail-img${prog.imgFit === 'contain' ? ' prog-detail-img-contain' : ''}">
                 <div class="prog-number-badge">${prog.number}</div>
               </div>
               <div class="prog-detail-content">
