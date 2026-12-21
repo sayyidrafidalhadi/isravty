@@ -494,6 +494,37 @@ function initAdmissionForm() {
       return body;
     }
 
+    const WHATSAPP_NUMBER = '919447632313';
+
+    function buildAdmissionWhatsAppMessage(data) {
+      const lines = [
+        '*New Admission Application*',
+        '',
+        '*Student Information*',
+        'Full Name: ' + (data.studentName || ''),
+        'Date of Birth: ' + (data.dateOfBirth || ''),
+        'Gender: ' + (data.gender || ''),
+        'Place of Birth: ' + (data.placeOfBirth || ''),
+        'State: ' + (data.state || ''),
+        'Mother Tongue: ' + (data.motherTongue || ''),
+        'Address: ' + (data.address || ''),
+        'Previous School: ' + (data.previousSchool || ''),
+        'Grade/Class Completed: ' + (data.gradeCompleted || ''),
+        '',
+        '*Parent / Guardian Information*',
+        'Name: ' + (data.parentName || ''),
+        'Relationship: ' + (data.relationship || ''),
+        'Email: ' + (data.email || ''),
+        'Contact Number: ' + (data.contactNumber || ''),
+        '',
+        '*Admission Details*',
+        'Institution: ' + (data.institution || ''),
+        'Grade/Class Applied For: ' + (data.gradeApplied || ''),
+        'Reason For Choosing Us: ' + (data.reason || ''),
+      ];
+      return lines.join('\n');
+    }
+
     const institutionLists = {
       Boy: [
         "Mazharul Qura'n Academy",
@@ -588,6 +619,7 @@ function initAdmissionForm() {
 
     const data = Object.fromEntries(new FormData(form).entries());
     data.status = 'pending';
+    const whatsappMessage = buildAdmissionWhatsAppMessage(data);
 
     try {
       await fetch(GOOGLE_FORM_ACTION, {
@@ -599,6 +631,9 @@ function initAdmissionForm() {
       if (typeof API !== 'undefined' && API.admissions) {
         try { await API.admissions.create(data); } catch (err) {}
       }
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+      const waWindow = window.open(whatsappUrl, '_blank');
+      if (!waWindow) window.location.href = whatsappUrl;
       form.reset();
       populateInstitutions('');
       updateProgress();
