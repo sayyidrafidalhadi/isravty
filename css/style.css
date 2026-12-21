@@ -67,8 +67,8 @@
   --clr-sand: #D4B483;
   --clr-gold: #8cca35;
 
-  --font-sans: 'Sora', 'Noto Sans Malayalam', sans-serif;
-  --font-heading: 'Sora', 'Noto Sans Malayalam', sans-serif;
+  --font-sans: 'Inter', 'Noto Sans Malayalam', sans-serif;
+  --font-heading: 'Playfair Display', 'Noto Sans Malayalam', serif;
   --transition-fast: 0.2s ease;
   --transition-normal: 0.3s ease;
   --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -120,7 +120,7 @@ html {
 }
 
 body {
-  font-family: 'Sora', 'Noto Sans Malayalam', sans-serif;
+  font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
   color: var(--color-text-primary);
   background-color: var(--color-bg);
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -128,9 +128,8 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Sora', 'Noto Sans Malayalam', sans-serif;
+  font-family: 'Playfair Display', 'Noto Sans Malayalam', serif;
   font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 ::selection {
@@ -322,25 +321,25 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .heading-xl {
-  font-family: 'Sora', 'Noto Sans Malayalam', sans-serif;
+  font-family: 'Playfair Display', 'Noto Sans Malayalam', serif;
   font-size: clamp(2.25rem, 5vw, 4rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
   color: var(--color-text-primary);
 }
 
 .heading-lg {
-  font-family: 'Sora', 'Noto Sans Malayalam', sans-serif;
+  font-family: 'Playfair Display', 'Noto Sans Malayalam', serif;
   font-size: clamp(1.75rem, 3.5vw, 2.75rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
 }
 
 .heading-md {
-  font-family: 'Sora', 'Noto Sans Malayalam', sans-serif;
+  font-family: 'Playfair Display', 'Noto Sans Malayalam', serif;
   font-size: clamp(1.25rem, 2vw, 1.75rem);
   font-weight: 700;
   line-height: 1.25;
@@ -477,8 +476,8 @@ h1, h2, h3, h4, h5, h6 {
   border-color: rgba(255,255,255,0.2);
 }
 
-.font-display { font-family: 'Sora', 'Noto Sans Malayalam', sans-serif; }
-.font-arabic { font-family: 'Amiri', 'Sora', serif; }
+.font-display { font-family: 'Playfair Display', 'Noto Sans Malayalam', serif; }
+.font-arabic { font-family: 'Amiri', serif; }
 
 .animate-fade-up {
   animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -560,7 +559,7 @@ h1, h2, h3, h4, h5, h6 {
   transform: scale(1.05);
 }
 .card-philosophy h3 {
-  font-family: 'Sora', 'Noto Sans Malayalam', sans-serif;
+  font-family: 'Playfair Display', 'Noto Sans Malayalam', serif;
   font-size: 1.125rem;
   font-weight: 700;
   color: var(--navy-800);
@@ -614,7 +613,7 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--navy-900);
 }
 .card-value h3 {
-  font-family: 'Sora', 'Noto Sans Malayalam', sans-serif;
+  font-family: 'Playfair Display', 'Noto Sans Malayalam', serif;
   font-size: 1rem;
   font-weight: 700;
   color: var(--navy-800);
@@ -686,7 +685,7 @@ h1, h2, h3, h4, h5, h6 {
 .card-why h3 {
   font-size: 0.95rem;
   font-weight: 700;
-  font-family: 'Sora', 'Noto Sans Malayalam', sans-serif;
+  font-family: 'Playfair Display', 'Noto Sans Malayalam', serif;
   color: var(--navy-800);
   margin-bottom: 0.375rem;
 }
@@ -782,7 +781,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0;
 }
 .main-header .nav-link {
-  font-family: 'Sora', 'Noto Sans Malayalam', sans-serif;
+  font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--clr-white);
@@ -4206,5 +4205,100 @@ h1, h2, h3, h4, h5, h6, p, a, li, span {
   }
   .prog-detail-content h2 {
     font-size: 1.35rem;
+  }
+}
+
+/* ===== HEADER NAV CONTAINMENT ===== */
+.main-header,
+.main-header.scrolled {
+  max-width: min(1380px, calc(100% - 1rem));
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+.nav-brand-img {
+  height: 30px;
+  width: auto;
+  max-width: 230px;
+  object-fit: contain;
+}
+.main-header .header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+.main-header .logo {
+  flex: 0 0 auto;
+}
+.main-header .top-menu {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+.main-header .nav-links {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: clamp(0.15rem, 0.45vw, 0.55rem);
+  min-width: 0;
+}
+.main-header .nav-link {
+  padding: 0.45rem clamp(0.3rem, 0.45vw, 0.55rem);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  border-radius: 8px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.main-header .nav-link::after {
+  bottom: 2px;
+  left: 50%;
+  right: auto;
+  width: 0;
+  transform: translateX(-50%);
+  transition: width 0.25s ease;
+}
+.main-header .nav-link:hover,
+.main-header .nav-link.active {
+  transform: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+.main-header .nav-link:hover::after,
+.main-header .nav-link.active::after {
+  width: calc(100% - 1rem);
+  transform: translateX(-50%);
+}
+@media (max-width: 1100px) {
+  .main-header .nav-links {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+}
+@media (max-width: 768px) {
+  .nav-brand-img {
+    height: 26px;
+    max-width: 190px;
+  }
+  .main-header,
+  .main-header.scrolled {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+}
+@media (max-width: 480px) {
+  .nav-brand-img {
+    height: 24px;
+    max-width: 165px;
   }
 }
