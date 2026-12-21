@@ -450,26 +450,65 @@ function initAdmissionForm() {
   const progressBar = document.getElementById('admProgressBar');
   const progressText = document.getElementById('admProgressText');
 
-  const institutionLists = {
-    Boy: [
-      "Mazharul Qura'n Academy",
-      'Imam Gazzali Model Academy',
-      'Kulliyya Madeenathunnoor Campus',
-    ],
-    Girl: [
-      'Thanzeelul Quran Hifz College',
-      'Khadeejathul Kubra Model Academy for Women',
-      'Hadiya Higher Secondary Campus',
-      'Hadiya Diploma Campus',
-      'Alima Course with UG',
-      'Mubashira Course with PG',
-      'Adawiyya Course',
-      'ISRA Humanitarian Relief',
-      'ISRA Media',
-      'Voluntary Service Initiatives',
-      'SYNAPTICS',
-    ],
-  };
+    const institutionMap = {
+      "Mazharul Qura'n Academy": 'Mazharul Quran Academy',
+      'Kulliyya Madeenathunnoor Campus': 'Kulliya Madeenathunoor Campus',
+    };
+
+    const gradeAppliedMap = {
+      'Class 9': 'Option 9',
+      'Plus One (Class 11)': 'Class 11(Plus One)',
+      'Plus Two (Class 12)': 'Class 12(Plus Two)',
+    };
+
+    const GOOGLE_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScQHHswuhHyU1k-EFDLhpaH362D2UF0MswmxnsMKr9pm4YsOA/formResponse';
+
+    function buildGoogleFormBody(data) {
+      const body = new URLSearchParams();
+      const [year, month, day] = (data.dateOfBirth || '').split('-');
+      const institution = (data.institution || '').trim();
+      const gradeApplied = (data.gradeApplied || '').trim();
+      const append = (entry, value) => body.append(entry, String(value || '').trim());
+
+      append('entry.405607877', data.studentName);
+      append('entry.1863307383_year', year);
+      append('entry.1863307383_month', month ? String(Number(month)) : '');
+      append('entry.1863307383_day', day ? String(Number(day)) : '');
+      append('entry.690894205', data.gender);
+      append('entry.2008083674', data.placeOfBirth);
+      append('entry.742788554', data.state);
+      append('entry.2029335474', data.motherTongue);
+      append('entry.368618123', data.address);
+      append('entry.1178422507', data.previousSchool);
+      append('entry.296563363', data.gradeCompleted);
+      append('entry.243060777', data.parentName);
+      append('entry.1084669380', data.relationship);
+      append('entry.33281680', data.email);
+      append('entry.2009767601', data.contactNumber);
+      append('entry.257709805', institutionMap[institution] || institution);
+      append('entry.562070328', gradeAppliedMap[gradeApplied] || gradeApplied);
+      append('entry.1066939868', data.reason);
+      body.append('fvv', '1');
+      body.append('pageHistory', '0');
+      body.append('fbzx', '-4873515449398414712');
+      return body;
+    }
+
+    const institutionLists = {
+      Boy: [
+        "Mazharul Qura'n Academy",
+        'Imam Gazzali Model Academy',
+        'Kulliyya Madeenathunnoor Campus',
+      ],
+      Girl: [
+        'Thanzeelul Quran Hifz College',
+        'Khadeejathul Kubra Model Academy',
+        'Hadiya Higher Secondary Campus',
+        'Alima Course with UG',
+        'Mubashira Course with PG',
+        'Adawiyya Course',
+      ],
+    };
 
   function populateInstitutions(gender) {
     const options = institutionLists[gender] || [];
@@ -551,8 +590,14 @@ function initAdmissionForm() {
     data.status = 'pending';
 
     try {
+      await fetch(GOOGLE_FORM_ACTION, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: buildGoogleFormBody(data).toString(),
+      });
       if (typeof API !== 'undefined' && API.admissions) {
-        await API.admissions.create(data);
+        try { await API.admissions.create(data); } catch (err) {}
       }
       form.reset();
       populateInstitutions('');
