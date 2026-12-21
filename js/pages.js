@@ -230,53 +230,40 @@ const Pages = {
         title: "Thanzeelul Quran Hifz College", tag: "Women's Campus", number: '04',
         img: 'public/programmes/hifz-quran.png',
         lead: 'Specialized Quran memorization programme for women in a supportive environment.',
-        desc: 'Thanzeelul Quran Hifz College provides a dedicated space for women to memorize the Holy Quran with proper Tajweed and Tarteel. The programme combines spiritual devotion with academic rigor, ensuring students emerge as accomplished Hafizat.',
-        highlights: ['Complete Quran Memorization (Hifz)', 'Tajweed & Tarteel Training', 'Supportive All-Women Environment', 'Integrated Academic Studies'],
+        desc: 'അടിസ്ഥാന പഠനത്തോടൊപ്പം കേരള സിലബസിൽ അഞ്ചാം ക്ലാസിലേക്ക് അഡ്മിഷൻ. പത്താം ക്ലാസ് വരെ ഉയർന്ന വിജയം അടിസ്ഥാനമാക്കിയുള്ള പഠനം. തുടർന്ന് പി ജി വരെ ഖുർആൻ, ഫിഖ്ഹ്, അഖീദ, തസവ്വുഫ്, ലീഡർഷിപ്പ് തുടങ്ങിയ വിവിധ മേഖലകളിൽ പഠനം നടത്തി ഖുർആനിക ആലിമ ബിരുദം.',
       },
       {
         title: "Khadeejathul Kubra Model Academy for Women", tag: "Women's Campus", number: '05',
         img: 'public/programmes/women-library.jpg',
         lead: "Specialized academy dedicated to women's Islamic education and holistic development.",
-        desc: "Named after Khadeejathul Kubra (RA), this academy empowers women through comprehensive Islamic education blended with contemporary knowledge. The curriculum nurtures intellectual growth, spiritual depth, and leadership qualities.",
-        highlights: ["Women's Comprehensive Islamic Education", 'Holistic Personality Development', 'Leadership & Life Skills Training', 'Community Engagement Programs'],
+        desc: 'കേരള സിലബസ് ഇംഗ്ലീഷ് മീഡിയം എട്ടാം ക്ലാസിലേക്ക് അഡ്മിഷൻ. തുടർന്ന് ഡിഗ്രി വരെ ഇസ്ലാമിക് വിഷയങ്ങളിൽ മുഖ്തസർ ബിരുദം ലഭിക്കാൻ കഴിയുന്ന വിധത്തിൽ വിവിധ പഠന ശാഖകളിൽ അവഗാഹപഠനം. പിന്നീട് ഇംഗ്ലീഷ്, ഹിന്ദി,അറബി,കമ്പ്യൂട്ടർ അപ്ലിക്കേഷൻ,ടീച്ചിംഗ്,HR, ഓഫീസ് അഡ്മിനിസ്ട്രേഷൻ തുടങ്ങിയ തൊഴിൽ സർട്ടിഫിക്കറ്റോടുകൂടെ സക്കിയ ബിരുദം.',
       },
       {
         title: 'Hadiya Higher Secondary Campus', tag: "Women's Campus", number: '06',
         img: 'public/programmes/hadiya-students.jpeg',
         lead: 'Higher secondary education with integrated Islamic studies for women.',
-        desc: 'Hadiya Higher Secondary Campus offers a unique educational pathway where students pursue their higher secondary education while simultaneously engaging in structured Islamic learning. This dual-track approach ensures graduates are well-prepared for both worldly success and spiritual fulfillment.',
-        highlights: ['Higher Secondary with Islamic Studies', 'Science & Humanities Streams', 'Qualified Faculty & Mentors', 'College Preparation & Guidance'],
+        desc: 'ജാമിഅ മർക്കസിന്റെ കീഴിലുള്ള പെൺകുട്ടികളുടെ ഹയർ സെക്കൻഡറി കോഴ്സ്.+1,+2 (കൊമേഴ്സ്, ഹ്യൂമാനിറ്റീസ്, സയൻസ്) പഠനത്തോടൊപ്പം ഹാദിയ സർട്ടിഫിക്കറ്റ് ലഭിക്കുന്നു.',
       },
       {
-        title: 'Hadiya Diploma Campus', tag: "Women's Campus", number: '07',
-        img: 'public/programmes/hadiya-calendar.jpg',
-        lead: 'Specialized diploma programmes for women with integrated Islamic studies for professional development.',
-        desc: 'Hadiya Diploma Campus offers focused one-year diploma programmes designed to equip women with practical skills and Islamic knowledge. These programmes prepare students for meaningful careers while maintaining strong Islamic values.',
-        highlights: ['Professional Diploma Programmes', 'Islamic Studies Integration', 'Skill-Based Practical Training', 'Career Guidance & Support'],
-      },
-      {
-        title: 'Alima Course with UG', tag: "Women's Campus", number: '08',
+        title: 'Alima Course with UG', tag: "Women's Campus", number: '07',
         img: 'public/programmes/women-library-2.jpg',
         lead: 'Undergraduate degree integrated with the Alima Islamic studies programme for comprehensive learning.',
-        desc: 'This pioneering four-year programme allows women to earn an undergraduate degree while simultaneously completing the prestigious Alima (Islamic scholarship) course. Graduates emerge with dual qualifications, ready to excel in both academic and religious spheres.',
-        highlights: ['UG Degree + Alima Qualification', 'Four-Year Integrated Programme', 'Dual Accreditation Pathway', 'Advanced Islamic Scholarship'],
+        desc: '+2 ഹാദിയ/തത്തുല്യ ഇസ്ലാമിക പഠനം കഴിഞ്ഞ വിദ്യാർത്ഥികൾക്ക് B A(അറബിക്, ഇംഗ്ലീഷ്, അഫ്‌ളലുൽ ഉലമ, സൈക്കോളജി), B.Com(ഫിനാൻസ്),BBA തുടങ്ങിയ കോഴ്സുകളിലേക്ക് ഇസ്ലാമിക വിദ്യാഭ്യാസത്തോടുകൂടി ആലിമാ കോഴ്സിലേക്ക് അഡ്മിഷൻ.',
       },
       {
-        title: 'Mubashira Course with PG', tag: "Women's Campus", number: '09',
+        title: 'Mubashira Course with PG', tag: "Women's Campus", number: '08',
         img: 'public/programmes/hadiya-classroom.jpeg',
         lead: 'Postgraduate degree integrated with the Mubashira Islamic studies programme.',
-        desc: 'This postgraduate-level programme offers advanced Islamic studies for women seeking deeper scholarly development. Integrated with a postgraduate degree, it prepares graduates for leadership roles in education, community service, and Islamic scholarship.',
-        highlights: ['PG Degree + Mubashira Qualification', 'Advanced Islamic Research', 'Academic & Spiritual Excellence', 'Leadership Development'],
+        desc: 'ആലിമാ പഠനം കഴിഞ്ഞവർക്ക് M A English, M.com(Finance) തുടങ്ങിയ പി ജി കോഴ്സുകളോടുകൂടെ ഇസ്ലാമിക പി ജി കോഴസും ലഭിക്കുന്ന ബിരുദം.',
       },
       {
-        title: "Adawiyya Course", tag: "Women's Campus", number: '10',
+        title: "Adawiyya Course", tag: "Women's Campus", number: '09',
         img: 'public/programmes/women-quran.jpeg',
         lead: 'A specialized course uniquely designed for advanced Islamic scholarship among women.',
-        desc: 'The Adawiyya Course is a unique one-year intensive programme designed for women who wish to deepen their Islamic knowledge and emerge as community leaders. It focuses on advanced Islamic jurisprudence, Quranic exegesis, and leadership training.',
-        highlights: ['Advanced Islamic Jurisprudence', 'Quranic Exegesis & Tafsir', 'Community Leadership Training', 'One-Year Intensive Programme'],
+        desc: '+2 ഹാദിയ / തത്തുല്യ ഇസ്ലാമിക പഠനം പൂർത്തീകരിച്ച വിദ്യാർത്ഥികൾക്ക് മൂന്നുവർഷ ഇസ്ലാമിക ബിരുദമാണ്. നഴ്സറി ടീച്ചിംഗ്, മോണ്ടിസോറി ട്രെയിനിങ്, ഇസ്ലാമിക മദ്രസ ടീച്ചിംഗ്, ലീഡർഷിപ്പ് ട്രെയിനിങ് തുടങ്ങിയ തൊഴിൽ പഠനത്തോടു കൂടെയുള്ള പൂർണമായ ഇസ്ലാമിക വിദ്യാഭ്യാസം.',
       },
       {
-        title: 'ISRA Humanitarian Relief', heading: 'ISRA <span>Humanitarian Relief</span>', tag: 'Social Welfare', number: '11',
+        title: 'ISRA Humanitarian Relief', heading: 'ISRA <span>Humanitarian Relief</span>', tag: 'Social Welfare', number: '10',
         img: 'public/programmes/humanitarian-relief.jpeg',
         lead: 'ISRA Humanitarian Relief is the compassionate arm of Isra Vatanappally, responding swiftly and effectively to crises and human suffering.',
         desc: "From natural disaster response to ongoing support for vulnerable communities, ISRA Humanitarian Relief mobilizes volunteers, resources, and expertise to provide immediate aid — including food, shelter, medical assistance, and rehabilitation support. The wing operates with a deep commitment to the Islamic principle of Ihsan (excellence in doing good) and has responded to floods, pandemics, and other emergencies across Kerala and beyond.",
@@ -284,7 +271,7 @@ const Pages = {
         highlights: ['Natural Disaster Response & Relief', 'Medical Camps & Blood Donation Drives', 'Food & Shelter Distribution', 'Community Rehabilitation Support'],
       },
       {
-        title: 'ISRA Media', heading: 'ISRA <span>Media</span>', tag: 'Media &amp; Communications', number: '12',
+        title: 'ISRA Media', heading: 'ISRA <span>Media</span>', tag: 'Media &amp; Communications', number: '11',
         img: 'public/programmes/isra-media.png',
         lead: 'ISRA Media is the digital and creative communications wing of Isra Vatanappally, harnessing the power of modern media to educate, inspire, and connect.',
         desc: "Equipped with professional-grade production facilities, ISRA Media produces high-quality video content, documentaries, live event broadcasts, and social media campaigns that showcase the institution's achievements, amplify educational content, and engage a global audience. The team consists of talented young professionals and students trained in videography, graphic design, content writing, and digital marketing.",
@@ -292,7 +279,7 @@ const Pages = {
         highlights: ['Professional Video & Documentary Production', 'Social Media & Digital Campaigns', 'Live Event Broadcasting', 'Student Media Training Programme'],
       },
       {
-        title: 'Voluntary Service Initiatives', heading: 'Voluntary <span>Service Initiatives</span>', tag: 'Community Service', number: '13',
+        title: 'Voluntary Service Initiatives', heading: 'Voluntary <span>Service Initiatives</span>', tag: 'Community Service', number: '12',
         img: '',
         lead: "ISRA's Voluntary Service Initiatives cultivate a spirit of selfless service among students and alumni, embedding social responsibility into the institution's DNA.",
         desc: 'From organizing neighbourhood clean-up drives and environmental conservation projects to conducting free tutoring sessions and elderly care visits, ISRA volunteers are a force for positive change in the community. The programme instills values of empathy, teamwork, and civic duty, ensuring that every graduate carries with them a lifelong commitment to serving humanity.',
@@ -300,7 +287,7 @@ const Pages = {
         highlights: ['Environmental Conservation Projects', 'Community Clean-Up & Development', 'Elderly Care & Social Welfare Visits', 'Public Health Awareness Campaigns'],
       },
       {
-        title: 'SYNAPTICS', heading: 'SYNAPTICS <span>Technology Initiative</span>', tag: 'Technology & Innovation', number: '14',
+        title: 'SYNAPTICS', heading: 'SYNAPTICS <span>Technology Initiative</span>', tag: 'Technology & Innovation', number: '13',
         img: 'public/programmes/synaptics.jpeg',
         lead: 'SYNAPTICS is the technology initiative of ISRA Vatanappally, nurturing technical curiosity, digital skills, and a culture of innovation among students and the wider community.',
         desc: 'Bringing together students, mentors, and industry professionals, SYNAPTICS hosts workshops, hackathons, tech talks, and hands-on project labs across emerging fields such as artificial intelligence, robotics, programming, design, and digital media. The initiative bridges classical scholarship with modern technology, preparing learners to build purposeful solutions for society.',
@@ -331,11 +318,11 @@ const Pages = {
                 <h2>${prog.heading || `${prog.title.split(' ').slice(0, -1).join(' ')} <span>${prog.title.split(' ').pop()}</span>`}</h2>
                 <p class="lead">${prog.lead}</p>
                 ${[prog.desc, ...(prog.extra || [])].map(p => `<p>${p}</p>`).join('')}
-                <ul class="prog-highlights">
+                ${prog.highlights ? `<ul class="prog-highlights">
                   ${prog.highlights.map(h => `
                     <li><span class="check">✓</span> ${h}</li>
                   `).join('')}
-                </ul>
+                </ul>` : ''}
               </div>
             </div>
           </section>
