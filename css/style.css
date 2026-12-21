@@ -760,9 +760,20 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
 }
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
 .nav-brand-img {
   height: 48px;
-  width: auto;
+  width: 200px;
+  max-width: 55vw;
+  object-fit: cover;
+  object-position: center;
+  background: #ffffff;
+  padding: 2px 6px;
+  border-radius: 10px;
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 .nav-brand-img:hover {
@@ -2855,6 +2866,7 @@ body[data-route="/apply"] .main-header.scrolled {
   }
   .nav-brand-img {
     height: 36px;
+    width: 160px;
   }
 }
 
@@ -4057,6 +4069,7 @@ h1, h2, h3, h4, h5, h6, p, a, li, span {
   .main-header .nav-brand-img,
   .nav-brand-img {
     height: 32px;
+    width: 140px;
   }
   .hero-actions {
     padding: 0 0.5rem;
@@ -4129,5 +4142,78 @@ h1, h2, h3, h4, h5, h6, p, a, li, span {
     left: 0.75rem;
     padding: 0.65rem 0.9rem;
     font-size: 0.72rem;
+  }
+}
+
+/* ===== EXTRA RESPONSIVE REFINEMENTS ===== */
+@media (max-width: 1100px) {
+  .main-header .nav-links {
+    gap: 0.75rem;
+  }
+  .main-header .nav-link {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section-ref {
+    min-height: auto;
+    padding: 7.5rem 0 4.5rem;
+  }
+  .stats-section-ref,
+  .isra-activities-section-ref,
+  .graduates-section-ref,
+  .news-section-ref,
+  .donate-section-ref {
+    padding: 3.75rem 0;
+  }
+  .activity-card-content h3 {
+    font-size: 1.25rem;
+  }
+  .activity-card-overlay {
+    background: linear-gradient(to top, rgba(10, 31, 20, 0.96) 0%, rgba(10, 31, 20, 0.55) 45%, transparent 100%);
+  }
+  .donate-family-body,
+  .news-header,
+  .contact-item {
+    min-width: 0;
+  }
+  .adm-card,
+  .donate-card,
+  .ob-patrons-section {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .main-header,
+  .main-header.scrolled {
+    padding: 0.35rem 0.6rem;
+  }
+  .nav-brand-img {
+    width: 118px;
+    height: 30px;
+    padding: 1px 4px;
+  }
+  .hero-title-ref {
+    font-size: 2rem;
+  }
+  .section-header h2 {
+    font-size: 1.45rem;
+  }
+  .floating-btn {
+    padding: 0.55rem 0.8rem;
+    font-size: 0.68rem;
+  }
+  .admission-badge {
+    padding: 0.55rem 0.7rem;
+    font-size: 0.66rem;
+  }
+  .prog-detail-grid,
+  .prog-detail-grid-reverse {
+    padding: 0.8rem;
+  }
+  .prog-detail-content h2 {
+    font-size: 1.35rem;
   }
 }

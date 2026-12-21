@@ -288,7 +288,7 @@ const Pages = {
       },
       {
         title: 'SYNAPTICS', heading: 'SYNAPTICS <span>Technology Initiative</span>', tag: 'Technology & Innovation', number: '13',
-        img: 'public/programmes/synaptics-logo.png',
+        img: 'public/programmes/synaptics-logo.jpg',
         imgFit: 'contain',
         lead: 'SYNAPTICS is the technology initiative of ISRA Vatanappally, nurturing technical curiosity, digital skills, and a culture of innovation among students and the wider community.',
         desc: 'Bringing together students, mentors, and industry professionals, SYNAPTICS hosts workshops, hackathons, tech talks, and hands-on project labs across emerging fields such as artificial intelligence, robotics, programming, design, and digital media. The initiative bridges classical scholarship with modern technology, preparing learners to build purposeful solutions for society.',

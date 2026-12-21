@@ -1,5 +1,5 @@
 const Layout = {
-  LOGO_URL: 'https://res.cloudinary.com/detke30vn/image/upload/v1782287039/IsraArabicWhiteCalligraphy_sox0ku.png',
+  LOGO_URL: 'public/isra-arabic-calligraphy.jpeg',
 
   navLinks: [
     { href: '/', label: 'Home' },

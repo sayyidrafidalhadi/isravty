@@ -521,6 +521,7 @@ function initAdmissionForm() {
         'Institution: ' + (data.institution || ''),
         'Grade/Class Applied For: ' + (data.gradeApplied || ''),
         'Reason For Choosing Us: ' + (data.reason || ''),
+        '',
         '*Press send button to submit application please do not edit anything in the given information given here*',
         '*we will reach you soon for further process*',
       ];
