@@ -4211,47 +4211,55 @@ h1, h2, h3, h4, h5, h6, p, a, li, span {
 /* ===== HEADER NAV CONTAINMENT ===== */
 .main-header,
 .main-header.scrolled {
-  max-width: min(1380px, calc(100% - 1rem));
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  max-width: min(1320px, calc(100% - 2rem));
+  padding: 0.65rem clamp(1rem, 1.8vw, 1.75rem);
 }
-.nav-brand-img {
-  height: 30px;
+.nav-brand-img,
+.main-header .nav-brand-img {
+  height: 64px;
   width: auto;
-  max-width: 230px;
+  max-width: 300px;
   object-fit: contain;
+  display: block;
 }
 .main-header .header-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
   min-width: 0;
   flex-wrap: nowrap;
+  overflow: hidden;
 }
 .main-header .logo {
   flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 64px;
 }
 .main-header .top-menu {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   justify-content: flex-end;
+  align-items: center;
 }
 .main-header .nav-links {
   flex-wrap: nowrap;
   justify-content: flex-end;
   align-items: center;
-  gap: clamp(0.15rem, 0.45vw, 0.55rem);
+  gap: clamp(0.2rem, 0.55vw, 0.7rem);
   min-width: 0;
+  margin: 0;
+  padding: 0;
 }
 .main-header .nav-link {
-  padding: 0.45rem clamp(0.3rem, 0.45vw, 0.55rem);
-  font-size: 0.8rem;
-  font-weight: 600;
+  padding: 0.65rem clamp(0.45rem, 0.75vw, 0.95rem);
+  font-size: clamp(0.92rem, 1.05vw, 1.12rem);
+  font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.2;
-  border-radius: 8px;
+  border-radius: 10px;
   flex: 0 0 auto;
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
