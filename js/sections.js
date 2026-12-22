@@ -2,9 +2,7 @@ const Sections = {
   heroImages: [
     'public/hero/Hero1.png',
     'public/hero/Hero2.png',
-    'public/hero/Hero3.png',
-    'public/hero/Hero4.png',
-    'public/hero/Hero5.jpg'
+    'public/hero/Hero3.png'
   ],
 
   renderHero() {
